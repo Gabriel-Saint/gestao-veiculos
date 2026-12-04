@@ -36,10 +36,11 @@ model User {
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @updatedAt @map("updated_at")
 
-  fleet         Fleet?         @relation("FleetMembers", fields: [fleetId], references: [id], onDelete: Cascade)
-  ownedFleet    Fleet?         @relation("FleetOwner")
+  fleet         Fleet?            @relation("FleetMembers", fields: [fleetId], references: [id], onDelete: Cascade)
+  ownedFleet    Fleet?            @relation("FleetOwner")
   authTokens    AuthToken[]
   refreshTokens RefreshToken[]
+  readings      OdometerReading[]
 
   @@map("users")
 }
@@ -51,8 +52,9 @@ model Fleet {
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  owner   User   @relation("FleetOwner", fields: [ownerId], references: [id], onDelete: Cascade)
-  members User[] @relation("FleetMembers")
+  owner    User      @relation("FleetOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members  User[]    @relation("FleetMembers")
+  vehicles Vehicle[]
 
   @@map("fleets")
 }
@@ -87,4 +89,40 @@ model RefreshToken {
 
   @@index([userId])
   @@map("refresh_tokens")
+}
+
+model Vehicle {
+  id           String    @id @db.Uuid
+  fleetId      String    @map("fleet_id") @db.Uuid
+  plate        String
+  model        String
+  year         Int
+  currentKm    Int       @map("current_km")
+  licensingDue DateTime? @map("licensing_due") @db.Date
+  ipvaDue      DateTime? @map("ipva_due") @db.Date
+  insuranceDue DateTime? @map("insurance_due") @db.Date
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  fleet    Fleet             @relation(fields: [fleetId], references: [id], onDelete: Cascade)
+  readings OdometerReading[]
+
+  @@unique([fleetId, plate])
+  @@map("vehicles")
+}
+
+model OdometerReading {
+  id        String   @id @db.Uuid
+  vehicleId String   @map("vehicle_id") @db.Uuid
+  km        Int
+  readById  String?  @map("read_by") @db.Uuid
+  readAt    DateTime @map("read_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  readBy  User?   @relation(fields: [readById], references: [id], onDelete: SetNull)
+
+  @@unique([vehicleId, km])
+  @@map("odometer_readings")
 }
