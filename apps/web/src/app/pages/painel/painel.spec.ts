@@ -17,7 +17,7 @@ const veiculo = (attention: EstadoDocumento | null): VeiculoResumo => ({
 });
 
 describe('Painel', () => {
-  it('resume total, vencidos e vencendo da frota', async () => {
+  it('resume veículos e motoristas: total, vencidos e vencendo', async () => {
     TestBed.configureTestingModule({
       imports: [Painel],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
@@ -33,12 +33,16 @@ describe('Painel', () => {
         veiculo({ type: 'INSURANCE', dueDate: '2026-12-14', status: 'DUE_SOON', days: 10 }),
         veiculo({ type: 'LICENSING', dueDate: '2026-12-20', status: 'DUE_SOON', days: 16 }),
       ]);
+    const cnh = (status: string) => ({ number: '1', dueDate: '2027-01-01', status, days: 1 });
+    api
+      .expectOne('/api/drivers')
+      .flush([{ cnh: cnh('OVERDUE') }, { cnh: cnh('DUE_SOON') }, { cnh: cnh('OK') }]);
     await fixture.whenStable();
 
     const numeros = [...fixture.nativeElement.querySelectorAll('dd')].map((d: Element) =>
       d.textContent?.trim(),
     );
-    expect(numeros).toEqual(['4', '1', '2']);
+    expect(numeros).toEqual(['4', '1', '2', '3', '1', '1']);
     api.verify();
   });
 });

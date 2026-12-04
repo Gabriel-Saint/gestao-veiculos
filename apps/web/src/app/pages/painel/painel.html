@@ -3,32 +3,66 @@
 <p class="frota">Frota: <strong>{{ usuario.fleet.name }}</strong></p>
 }
 
-<mat-card appearance="outlined" class="veiculos">
-  <mat-card-header>
-    <span mat-card-avatar class="material-symbols-outlined" aria-hidden="true">directions_car</span>
-    <mat-card-title>Veículos</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    @if (resumo(); as r) {
-    <dl class="numeros">
-      <div>
-        <dt>Total</dt>
-        <dd>{{ r.total }}</dd>
-      </div>
-      <div class="vencidos">
-        <dt>Com documento vencido</dt>
-        <dd>{{ r.vencidos }}</dd>
-      </div>
-      <div class="vencendo">
-        <dt>Vencendo em 30 dias</dt>
-        <dd>{{ r.vencendo }}</dd>
-      </div>
-    </dl>
-    } @else {
-    <p>Carregando…</p>
-    }
-  </mat-card-content>
-  <mat-card-actions>
-    <a mat-button routerLink="/veiculos">Ver veículos</a>
-  </mat-card-actions>
-</mat-card>
+<div class="cartoes">
+  <mat-card appearance="outlined" class="veiculos">
+    <mat-card-header>
+      <span mat-card-avatar class="material-symbols-outlined" aria-hidden="true"
+        >directions_car</span
+      >
+      <mat-card-title>Veículos</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (resumo(); as r) {
+      <dl class="numeros">
+        <div>
+          <dt>Total</dt>
+          <dd>{{ r.total }}</dd>
+        </div>
+        <div class="vencidos">
+          <dt>Com documento vencido</dt>
+          <dd>{{ r.vencidos }}</dd>
+        </div>
+        <div class="vencendo">
+          <dt>Vencendo em 30 dias</dt>
+          <dd>{{ r.vencendo }}</dd>
+        </div>
+      </dl>
+      } @else {
+      <p>Carregando…</p>
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/veiculos">Ver veículos</a>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="motoristas">
+    <mat-card-header>
+      <span mat-card-avatar class="material-symbols-outlined" aria-hidden="true">badge</span>
+      <mat-card-title>Motoristas</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (resumoMotoristas(); as r) {
+      <dl class="numeros">
+        <div>
+          <dt>Total</dt>
+          <dd>{{ r.total }}</dd>
+        </div>
+        <div class="vencidos">
+          <dt>Com CNH vencida</dt>
+          <dd>{{ r.vencidas }}</dd>
+        </div>
+        <div class="vencendo">
+          <dt>CNH vencendo em 30 dias</dt>
+          <dd>{{ r.vencendo }}</dd>
+        </div>
+      </dl>
+      } @else {
+      <p>Carregando…</p>
+      }
+    </mat-card-content>
+    <mat-card-actions>
+      <a mat-button routerLink="/motoristas">Ver motoristas</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

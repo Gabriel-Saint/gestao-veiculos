@@ -3,9 +3,14 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
-.veiculos {
-  max-width: 640px;
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
 
+.veiculos,
+.motoristas {
   [mat-card-avatar] {
     display: grid;
     place-items: center;
