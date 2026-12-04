@@ -11,6 +11,11 @@ import {
   DRIVER_REPOSITORY,
   type DriverRepository,
 } from '../application/ports/driver-repository.js';
+import { CreateMaintenancePlan } from '../application/use-cases/create-maintenance-plan.js';
+import { DeleteMaintenancePlan } from '../application/use-cases/delete-maintenance-plan.js';
+import { ListMaintenancePlans } from '../application/use-cases/list-maintenance-plans.js';
+import { RegisterMaintenanceDone } from '../application/use-cases/register-maintenance-done.js';
+import { UpdateMaintenancePlan } from '../application/use-cases/update-maintenance-plan.js';
 import { GetDriver } from '../application/use-cases/get-driver.js';
 import { InviteDriver } from '../application/use-cases/invite-driver.js';
 import { ListDrivers } from '../application/use-cases/list-drivers.js';
@@ -73,6 +78,11 @@ const useCases = [
   UpdateDriver,
   RemoveDriver,
   ResendInvite,
+  ListMaintenancePlans,
+  CreateMaintenancePlan,
+  UpdateMaintenancePlan,
+  DeleteMaintenancePlan,
+  RegisterMaintenanceDone,
 ];
 
 @Module({

@@ -44,9 +44,9 @@ US4 = alertas no painel (P2).
 
 **Independent Test**: Strada em 49.600, óleo a cada 10.000, último 40.000 → "faltam 400 km".
 
-- [ ] T007 [P] [US1] Testar `CreateMaintenancePlan`, `ListMaintenancePlans`, `UpdateMaintenancePlan` e `DeleteMaintenancePlan` em `api/modules/fleet/application/use-cases/maintenance-plans.spec.ts`: cria com situação; tipo repetido no veículo → `PLAN_TYPE_TAKEN` (mesmo tipo em outro veículo aceito); `lastDoneKm` acima do km atual → `INVALID_DONE_KM`; data futura → `INVALID_DONE_DATE`; sem data vale hoje em Brasília; intervalo 499 → `INVALID_INTERVAL`; lista por `remainingKm`; veículo ou plano de outra frota → 404; excluir o veículo apaga os planos
-- [ ] T008 [US1] Implementar os quatro casos de uso em `api/modules/fleet/application/use-cases/` até T007 passar
-- [ ] T009 [US1] Adicionar `GET/POST /vehicles/:id/maintenance-plans`, `PATCH/DELETE /maintenance-plans/:id` (`UuidParamPipe(FleetErrors.planNotFound)`) em `maintenance.controller.ts`, com casos em `apps/api/test/maintenance.e2e-spec.ts` (201, 409, 400, 404 outra frota, 403 motorista, 204)
+- [x] T007 [P] [US1] Testar `CreateMaintenancePlan`, `ListMaintenancePlans`, `UpdateMaintenancePlan` e `DeleteMaintenancePlan` em `api/modules/fleet/application/use-cases/maintenance-plans.spec.ts`: cria com situação; tipo repetido no veículo → `PLAN_TYPE_TAKEN` (mesmo tipo em outro veículo aceito); `lastDoneKm` acima do km atual → `INVALID_DONE_KM`; data futura → `INVALID_DONE_DATE`; sem data vale hoje em Brasília; intervalo 499 → `INVALID_INTERVAL`; lista por `remainingKm`; veículo ou plano de outra frota → 404; excluir o veículo apaga os planos
+- [x] T008 [US1] Implementar os quatro casos de uso em `api/modules/fleet/application/use-cases/` até T007 passar
+- [x] T009 [US1] Adicionar `GET/POST /vehicles/:id/maintenance-plans`, `PATCH/DELETE /maintenance-plans/:id` (`UuidParamPipe(FleetErrors.planNotFound)`) em `maintenance.controller.ts`, com casos em `apps/api/test/maintenance.e2e-spec.ts` (201, 409, 400, 404 outra frota, 403 motorista, 204)
 - [ ] T010 [P] [US1] Criar `web/models/manutencao.model.ts` e `web/services/manutencao.service.ts` (`planos(veiculoId)` com `httpResource`; `criar`, `alterarIntervalo`, `excluir`, `registrarExecucao`)
 - [ ] T011 [US1] Criar `web/components/planos-manutencao/` (lista com tipo, "a cada X km", última em Y km · data, próxima, chip "faltam N km"/"atrasada há N km"; diálogo "Novo plano" com tipo, intervalo, última km e data; "Alterar intervalo"; "Excluir" com `confirmar-exclusao`) com `planos-manutencao.spec.ts`, usado em `web/pages/veiculo-detalhe/` só para o dono
 
@@ -58,8 +58,8 @@ US4 = alertas no painel (P2).
 
 **Independent Test**: plano atrasado, registrar aos 50.100 → próxima 60.100, "em dia".
 
-- [ ] T012 [P] [US2] Testar `RegisterMaintenanceDone` em `register-maintenance-done.spec.ts`: atualiza última km/data e situação; km menor que a última ou maior que o atual → `INVALID_DONE_KM` com os limites na mensagem; sem data vale hoje; data futura → `INVALID_DONE_DATE`; outra frota → `PLAN_NOT_FOUND`
-- [ ] T013 [US2] Implementar `RegisterMaintenanceDone` e `POST /maintenance-plans/:id/done` (200) até T012 passar, com caso em `maintenance.e2e-spec.ts`
+- [x] T012 [P] [US2] Testar `RegisterMaintenanceDone` em `register-maintenance-done.spec.ts`: atualiza última km/data e situação; km menor que a última ou maior que o atual → `INVALID_DONE_KM` com os limites na mensagem; sem data vale hoje; data futura → `INVALID_DONE_DATE`; outra frota → `PLAN_NOT_FOUND`
+- [x] T013 [US2] Implementar `RegisterMaintenanceDone` e `POST /maintenance-plans/:id/done` (200) até T012 passar, com caso em `maintenance.e2e-spec.ts`
 - [ ] T014 [US2] Adicionar ao `web/components/planos-manutencao/` o diálogo "Registrar execução" (km com mínimo = última e máximo = atual, data padrão hoje) com caso em `planos-manutencao.spec.ts`
 
 ---
