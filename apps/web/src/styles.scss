@@ -1,15 +1,36 @@
 @use '@angular/material' as mat;
 
+/* Tema único claro: fundo cinza claro, superfícies brancas, azul só onde chama ação. */
 html {
-  color-scheme: light dark;
+  color-scheme: light;
   @include mat.theme(
     (
       color: (
         primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        tertiary: mat.$orange-palette,
+        theme-type: light,
       ),
-      typography: Roboto,
-      density: 0,
+      typography: (
+        plain-family: 'Inter, system-ui, sans-serif',
+        brand-family: 'Inter, system-ui, sans-serif',
+      ),
+      density: -1,
+    )
+  );
+
+  /* cartões brancos sobre o fundo cinza */
+  @include mat.card-overrides(
+    (
+      outlined-container-color: #fff,
+      outlined-outline-color: #e3e7ee,
+      outlined-container-shape: 12px,
+    )
+  );
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 8px,
+      outlined-container-shape: 8px,
+      text-container-shape: 8px,
     )
   );
 }
@@ -21,56 +42,128 @@ body {
 
 body {
   margin: 0;
-  font-family: var(--mat-sys-body-large-font), sans-serif;
-  background: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+  font-family: Inter, system-ui, sans-serif;
+  background: #f4f6f9;
+  color: #1b2230;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Formulários de autenticação (telas públicas e alterar senha) */
-.cartao-auth {
-  width: min(420px, 100%);
+h1 {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 
-  form,
-  .campos {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
+a {
+  color: var(--mat-sys-primary);
+}
+
+/* ---------- Padrão das telas de autenticação ---------- */
+
+.auth {
+  width: min(400px, 100%);
+  margin: 0 auto;
+}
+
+.auth-titulo {
+  margin: 0 0 6px;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #111827;
+}
+
+.auth-sub {
+  margin: 0 0 28px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #5b6474;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 
   mat-form-field {
     width: 100%;
   }
+}
 
-  .acoes {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 8px;
-  }
+.auth-linha {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -4px;
+  font-size: 14px;
+}
 
-  .links {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-top: 16px;
-    font: var(--mat-sys-body-medium);
+.auth-botao.mat-mdc-unelevated-button {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+
+  .mat-mdc-progress-spinner {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+    --mat-progress-spinner-active-indicator-color: currentColor;
   }
+}
+
+.auth-rodape {
+  margin: 24px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: #5b6474;
+
+  a {
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.auth-texto {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #374151;
 }
 
 .aviso {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 12px;
+  margin: 0;
+  padding: 12px 14px;
   border-radius: 8px;
-  font: var(--mat-sys-body-medium);
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
+  font-size: 14px;
+  line-height: 1.5;
+  background: #e8f1fd;
+  color: #0b3d75;
 
   &.erro {
-    background: var(--mat-sys-error-container);
-    color: var(--mat-sys-on-error-container);
+    background: #fdecec;
+    color: #8a1c1c;
   }
+
+  .material-symbols-outlined {
+    font-size: 20px;
+  }
+}
+
+/* Formulário de autenticação dentro da área logada (ex.: alterar senha) */
+.auth-cartao {
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 32px;
+  border: 1px solid #e3e7ee;
+  border-radius: 12px;
+  background: #fff;
 }

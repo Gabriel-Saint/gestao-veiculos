@@ -1,48 +1,59 @@
-<mat-card appearance="outlined" class="cartao-auth">
-  <mat-card-header>
-    <mat-card-title>Criar conta</mat-card-title>
-    <mat-card-subtitle>Cadastre-se como dono da frota</mat-card-subtitle>
-  </mat-card-header>
-  <mat-card-content>
-    @if (enviadoPara(); as email) {
-    <p class="aviso" role="status">
-      <span class="material-symbols-outlined" aria-hidden="true">mark_email_read</span>
-      Enviamos um link de confirmação para {{ email }}. Abra o e-mail para ativar sua conta.
-    </p>
-    } @else {
-    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
-      <mat-form-field appearance="outline">
-        <mat-label>Nome</mat-label>
-        <input matInput formControlName="name" autocomplete="name" />
-        @if (form.controls.name.hasError('required')) {
-        <mat-error>Informe seu nome</mat-error>
-        }
-      </mat-form-field>
-      <mat-form-field appearance="outline">
-        <mat-label>E-mail</mat-label>
-        <input matInput type="email" formControlName="email" autocomplete="email" />
-        @if (form.controls.email.hasError('required')) {
-        <mat-error>Informe o e-mail</mat-error>
-        } @else if (form.controls.email.hasError('email')) {
-        <mat-error>E-mail inválido</mat-error>
-        }
-      </mat-form-field>
-      <app-campo-senha [controle]="form.controls.senha" />
-      <app-campo-senha
-        [controle]="form.controls.confirmacao"
-        rotulo="Confirme a senha"
-        [mostrarDica]="false"
-      />
-      @if (form.hasError('senhasDiferentes') && form.controls.confirmacao.touched) {
-      <p class="aviso erro" role="alert">As senhas não conferem</p>
-      } @if (erro(); as mensagem) {
-      <p class="aviso erro" role="alert">{{ mensagem }}</p>
+<section class="auth">
+  @if (enviadoPara(); as email) {
+  <h1 class="auth-titulo">Confira seu e-mail</h1>
+  <p class="auth-sub">Falta só um passo para ativar sua conta.</p>
+  <p class="aviso" role="status">
+    <span class="material-symbols-outlined" aria-hidden="true">mark_email_read</span>
+    <span
+      >Enviamos um link de confirmação para <strong>{{ email }}</strong>. Abra o e-mail e clique em
+      "Confirmar e-mail". Não chegou? Olhe a caixa de spam.</span
+    >
+  </p>
+  <p class="auth-rodape"><a routerLink="/login">Voltar ao login</a></p>
+  } @else {
+  <h1 class="auth-titulo">Criar conta</h1>
+  <p class="auth-sub">Comece a gerenciar sua frota</p>
+
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <mat-form-field>
+      <mat-label>Nome completo</mat-label>
+      <input matInput formControlName="name" autocomplete="name" />
+      @if (form.controls.name.hasError('required')) {
+      <mat-error>Informe seu nome</mat-error>
+      } @else if (form.controls.name.hasError('maxlength')) {
+      <mat-error>Use até 100 caracteres</mat-error>
       }
-      <div class="acoes">
-        <a mat-button routerLink="/login">Já tenho conta</a>
-        <button mat-flat-button type="submit" [disabled]="enviando()">Criar conta</button>
-      </div>
-    </form>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Nome da empresa</mat-label>
+      <input matInput formControlName="fleetName" autocomplete="organization" />
+      @if (form.controls.fleetName.hasError('required')) {
+      <mat-error>Informe o nome da empresa</mat-error>
+      } @else if (form.controls.fleetName.hasError('maxlength')) {
+      <mat-error>Use até 100 caracteres</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>E-mail</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.hasError('required')) {
+      <mat-error>Informe o e-mail</mat-error>
+      } @else if (form.controls.email.hasError('email')) {
+      <mat-error>E-mail inválido</mat-error>
+      }
+    </mat-form-field>
+    <app-campo-senha [controle]="form.controls.senha" [novaSenha]="true" />
+
+    @if (erro(); as mensagem) {
+    <p class="aviso erro" role="alert">{{ mensagem }}</p>
     }
-  </mat-card-content>
-</mat-card>
+    <button mat-flat-button class="auth-botao" type="submit" [disabled]="enviando()">
+      @if (enviando()) {
+      <mat-spinner diameter="18" aria-hidden="true" />
+      } {{ enviando() ? 'Criando conta…' : 'Criar conta' }}
+    </button>
+  </form>
+
+  <p class="auth-rodape">Já tem uma conta? <a routerLink="/login">Entrar</a></p>
+  }
+</section>

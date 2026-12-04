@@ -20,17 +20,17 @@ description: 'Lista de tarefas da feature 007-visual-profissional'
 
 ## Phase 1: Setup
 
-- [ ] T001 Trocar a fonte para Inter (400, 500, 600, 700) em `apps/web/src/index.html`
+- [x] T001 Trocar a fonte para Inter (400, 500, 600, 700) em `apps/web/src/index.html`
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T002 Tema único claro em `apps/web/src/styles.scss` (`color-scheme: light`, `theme-type: light`,
+- [x] T002 Tema único claro em `apps/web/src/styles.scss` (`color-scheme: light`, `theme-type: light`,
       `primary: mat.$azure-palette`, tipografia Inter, densidade -1, `body` `#f4f6f9`, cartões brancos) e
       classes globais do padrão de autenticação (`.auth`, `.auth-titulo` 26px/600, `.auth-sub` 14px cinza,
       `.auth-form`, `.auth-botao` 100% × 44px, `.auth-rodape`), conforme `contracts/ui-padroes.md`
-- [ ] T003 `MAT_FORM_FIELD_DEFAULT_OPTIONS` `{ appearance: 'outline', subscriptSizing: 'dynamic' }` em
+- [x] T003 `MAT_FORM_FIELD_DEFAULT_OPTIONS` `{ appearance: 'outline', subscriptSizing: 'dynamic' }` em
       `web/app.config.ts`
 
 **Checkpoint**: `ng test` passa; o sistema inteiro já está claro.
@@ -41,10 +41,10 @@ description: 'Lista de tarefas da feature 007-visual-profissional'
 
 (antes da US1 porque as telas públicas usam os componentes)
 
-- [ ] T004 [P] [US2] Criar `web/components/requisitos-senha/` (entrada `senha`; itens "Pelo menos 8
+- [x] T004 [P] [US2] Criar `web/components/requisitos-senha/` (entrada `senha`; itens "Pelo menos 8
       caracteres", "Uma letra", "Um número" com ✓ quando cumprido; `aria-live="polite"`) com
       `requisitos-senha.spec.ts` ("abc" → só letra; "abcdefg1" → três)
-- [ ] T005 [US2] Em `web/components/campo-senha/`: rótulo do botão `Mostrar {rótulo}`/`Ocultar {rótulo}`,
+- [x] T005 [US2] Em `web/components/campo-senha/`: rótulo do botão `Mostrar {rótulo}`/`Ocultar {rótulo}`,
       ícone `aria-hidden`, entrada `novaSenha` que mostra `app-requisitos-senha` no lugar da dica estática; spec
       novo `campo-senha.spec.ts` (rótulos e checklist)
 
@@ -52,17 +52,17 @@ description: 'Lista de tarefas da feature 007-visual-profissional'
 
 ## Phase 4: User Story 1 - Telas públicas com cara de produto (Priority: P1) 🎯 MVP
 
-- [ ] T006 [US1] Reescrever `web/layouts/layout-publico/` sem barra: painel da marca (logo, "Gestão de
+- [x] T006 [US1] Reescrever `web/layouts/layout-publico/` sem barra: painel da marca (logo, "Gestão de
       Veículos", frase de valor, três benefícios com ícone) e coluna do formulário centralizada; abaixo de 900px
       só o formulário com logo acima; spec `layout-publico.spec.ts` (sem `mat-toolbar`, marca presente)
-- [ ] T007 [US1] `web/pages/login/`: `h1` "Entrar", subtítulo "Acesse a sua frota", "Esqueci a senha" acima
+- [x] T007 [US1] `web/pages/login/`: `h1` "Entrar", subtítulo "Acesse a sua frota", "Esqueci a senha" acima
       do botão, botão "Entrar" de largura total com spinner, rodapé "Ainda não tem conta? Criar conta";
       ajustar `login.spec.ts`
-- [ ] T008 [US1] `web/pages/cadastro/`: `h1` "Criar conta", subtítulo "Comece a gerenciar sua frota", campos
+- [x] T008 [US1] `web/pages/cadastro/`: `h1` "Criar conta", subtítulo "Comece a gerenciar sua frota", campos
       "Nome completo", "Nome da empresa", "E-mail", senha nova com checklist (sem confirmação), botão de
       largura total com spinner, rodapé "Já tem uma conta? Entrar"; envia `fleetName`; spec novo
       `cadastro.spec.ts` (corpo enviado, spinner, mensagem de link enviado)
-- [ ] T009 [US1] `web/pages/{esqueci-senha, redefinir-senha, confirmar-email, aceitar-convite}/` no padrão
+- [x] T009 [US1] `web/pages/{esqueci-senha, redefinir-senha, confirmar-email, aceitar-convite}/` no padrão
       (`h1`, subtítulo, botão de largura total com spinner, link "Voltar ao login" no rodapé; redefinir e
       aceitar sem confirmação, com checklist); ajustar `aceitar-convite.spec.ts`
 

@@ -1,7 +1,28 @@
-<mat-toolbar>
-  <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
-  <span class="titulo">Gestão de Veículos</span>
-</mat-toolbar>
-<main>
-  <router-outlet />
-</main>
+<div class="tela">
+  <aside class="marca">
+    <div class="logo">
+      <span class="logo-icone material-symbols-outlined" aria-hidden="true">local_shipping</span>
+      <span class="logo-nome">Gestão de Veículos</span>
+    </div>
+    <div class="proposta">
+      <p class="frase">Controle documentos, manutenção e motoristas da sua frota em um só lugar.</p>
+      <ul class="beneficios">
+        @for (b of beneficios; track b.icone) {
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">{{ b.icone }}</span>
+          {{ b.texto }}
+        </li>
+        }
+      </ul>
+    </div>
+    <p class="rodape">Feito para frotas pequenas e médias</p>
+  </aside>
+
+  <main class="conteudo">
+    <div class="logo logo-compacto">
+      <span class="logo-icone material-symbols-outlined" aria-hidden="true">local_shipping</span>
+      <span class="logo-nome">Gestão de Veículos</span>
+    </div>
+    <router-outlet />
+  </main>
+</div>

@@ -37,7 +37,12 @@ export class AuthService {
     return this.accessToken;
   }
 
-  cadastrar(dados: { name: string; email: string; password: string }): Promise<Mensagem> {
+  cadastrar(dados: {
+    name: string;
+    fleetName?: string;
+    email: string;
+    password: string;
+  }): Promise<Mensagem> {
     return firstValueFrom(this.http.post<Mensagem>('/api/auth/register', dados));
   }
 

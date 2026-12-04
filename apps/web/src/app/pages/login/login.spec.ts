@@ -74,7 +74,7 @@ describe('Login', () => {
     await esperar();
     await fixture.whenStable();
     expect(fixture.nativeElement.textContent).toContain('E-mail ou senha inválidos');
-    expect(fixture.nativeElement.textContent).not.toContain('Reenviar confirmação');
+    expect(fixture.nativeElement.textContent).not.toContain('Reenviar e-mail de confirmação');
   });
 
   it('no 403 oferece reenviar a confirmação', async () => {
@@ -93,7 +93,7 @@ describe('Login', () => {
     expect(el.textContent).toContain('Confirme seu e-mail antes de entrar');
 
     const botao = Array.from(el.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Reenviar confirmação'),
+      b.textContent?.includes('Reenviar e-mail de confirmação'),
     )!;
     botao.click();
     const req = api.expectOne('/api/auth/resend-confirmation');

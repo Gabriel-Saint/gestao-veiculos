@@ -1,4 +1,4 @@
-<mat-form-field appearance="outline">
+<mat-form-field>
   <mat-label>{{ rotulo() }}</mat-label>
   <input
     matInput
@@ -11,19 +11,25 @@
     matSuffix
     type="button"
     (click)="visivel.set(!visivel())"
-    [attr.aria-label]="visivel() ? 'Ocultar senha' : 'Mostrar senha'"
+    [attr.aria-label]="rotuloBotao()"
+    [attr.aria-pressed]="visivel()"
   >
-    <span class="material-symbols-outlined">{{ visivel() ? 'visibility_off' : 'visibility' }}</span>
+    <span class="material-symbols-outlined" aria-hidden="true"
+      >{{ visivel() ? 'visibility_off' : 'visibility' }}</span
+    >
   </button>
-  @if (mostrarDica()) {
-  <mat-hint>{{ dica }}</mat-hint>
-  } @if (controle().hasError('required')) {
+  @if (controle().hasError('required')) {
   <mat-error>Informe a senha</mat-error>
-  } @else if (controle().hasError('minimo')) {
+  } @else if (!novaSenha()) { @if (controle().hasError('minimo')) {
   <mat-error>Use pelo menos 8 caracteres</mat-error>
   } @else if (controle().hasError('semLetra')) {
   <mat-error>Inclua pelo menos uma letra</mat-error>
   } @else if (controle().hasError('semNumero')) {
   <mat-error>Inclua pelo menos um número</mat-error>
+  } } @else {
+  <mat-error>A senha ainda não cumpre os requisitos abaixo</mat-error>
   }
 </mat-form-field>
+@if (novaSenha()) {
+<app-requisitos-senha [senha]="valor()" />
+}

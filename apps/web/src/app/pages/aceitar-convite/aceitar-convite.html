@@ -1,40 +1,29 @@
-<mat-card appearance="outlined" class="cartao-auth">
-  <mat-card-header>
-    <mat-card-title>Aceitar convite</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    @if (linkInvalido()) {
-    <p class="aviso erro" role="alert">Link inválido ou expirado. Peça um novo ao dono da frota.</p>
-    <div class="acoes">
-      <a mat-button routerLink="/login">Ir para o login</a>
-    </div>
-    } @else if (convite.hasValue()) { @let c = convite.value();
-    <p>
-      Olá, <strong>{{ c.name }}</strong>! Você foi convidado para dirigir na frota
-      <strong>{{ c.fleetName }}</strong>. Defina sua senha para entrar.
-    </p>
-    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
-      <app-campo-senha [controle]="form.controls.senha" rotulo="Senha" />
-      <app-campo-senha
-        [controle]="form.controls.confirmacao"
-        rotulo="Confirme a senha"
-        [mostrarDica]="false"
-      />
-      @if (form.hasError('senhasDiferentes') && form.controls.confirmacao.touched) {
-      <p class="aviso erro" role="alert">As senhas não conferem</p>
-      } @if (erro(); as mensagem) {
-      <p class="aviso erro" role="alert">{{ mensagem }}</p>
-      }
-      <div class="acoes">
-        <button mat-flat-button type="submit" [disabled]="enviando()">
-          Definir senha e entrar
-        </button>
-      </div>
-    </form>
-    } @else if (convite.error()) {
-    <p class="aviso erro" role="alert">Não foi possível abrir o convite. Tente de novo.</p>
-    } @else {
-    <mat-progress-bar mode="indeterminate" aria-label="Carregando convite" />
+<section class="auth">
+  <h1 class="auth-titulo">Aceitar convite</h1>
+  @if (linkInvalido()) {
+  <p class="auth-sub">Não foi possível abrir este convite.</p>
+  <p class="aviso erro" role="alert">Link inválido ou expirado. Peça um novo ao dono da frota.</p>
+  <p class="auth-rodape"><a routerLink="/login">Ir para o login</a></p>
+  } @else if (convite.hasValue()) { @let c = convite.value();
+  <p class="auth-sub">Defina sua senha para começar a dirigir na frota.</p>
+  <p class="auth-texto">
+    Olá, <strong>{{ c.name }}</strong>! Você foi convidado para a frota
+    <strong>{{ c.fleetName }}</strong>.
+  </p>
+  <form class="auth-form" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <app-campo-senha [controle]="form.controls.senha" rotulo="Senha" [novaSenha]="true" />
+    @if (erro(); as mensagem) {
+    <p class="aviso erro" role="alert">{{ mensagem }}</p>
     }
-  </mat-card-content>
-</mat-card>
+    <button mat-flat-button class="auth-botao" type="submit" [disabled]="enviando()">
+      @if (enviando()) {
+      <mat-spinner diameter="18" aria-hidden="true" />
+      } {{ enviando() ? 'Entrando…' : 'Definir senha e entrar' }}
+    </button>
+  </form>
+  } @else if (convite.error()) {
+  <p class="aviso erro" role="alert">Não foi possível abrir o convite. Tente de novo.</p>
+  } @else {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando convite" />
+  }
+</section>

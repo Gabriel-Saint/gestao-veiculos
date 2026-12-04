@@ -1,24 +1,27 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, type ValidatorFn, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
 import { CampoSenha } from '../../components/campo-senha/campo-senha';
 import { mensagemDoErro } from '../../services/api-erro';
 import { AuthService } from '../../services/auth.service';
-import { senhaForteValidator, senhasIguaisValidator } from '../../validators/senha-forte.validator';
+import { senhaForteValidator } from '../../validators/senha-forte.validator';
+
+const semSoEspacos: ValidatorFn = (c) =>
+  typeof c.value === 'string' && c.value.length > 0 && !c.value.trim() ? { required: true } : null;
 
 @Component({
   selector: 'app-cadastro',
   imports: [
     ReactiveFormsModule,
     RouterLink,
-    MatCardModule,
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
+    MatProgressSpinnerModule,
     CampoSenha,
   ],
   templateUrl: './cadastro.html',
@@ -27,15 +30,12 @@ import { senhaForteValidator, senhasIguaisValidator } from '../../validators/sen
 export class Cadastro {
   private readonly auth = inject(AuthService);
 
-  protected readonly form = inject(FormBuilder).nonNullable.group(
-    {
-      name: ['', [Validators.required, Validators.maxLength(100)]],
-      email: ['', [Validators.required, Validators.email]],
-      senha: ['', [Validators.required, senhaForteValidator]],
-      confirmacao: ['', Validators.required],
-    },
-    { validators: senhasIguaisValidator('senha', 'confirmacao') },
-  );
+  protected readonly form = inject(FormBuilder).nonNullable.group({
+    name: ['', [Validators.required, Validators.maxLength(100), semSoEspacos]],
+    fleetName: ['', [Validators.required, Validators.maxLength(100), semSoEspacos]],
+    email: ['', [Validators.required, Validators.email]],
+    senha: ['', [Validators.required, senhaForteValidator]],
+  });
   protected readonly enviando = signal(false);
   protected readonly erro = signal<string | null>(null);
   protected readonly enviadoPara = signal<string | null>(null);
@@ -45,11 +45,16 @@ export class Cadastro {
       this.form.markAllAsTouched();
       return;
     }
-    const { name, email, senha } = this.form.getRawValue();
+    const { name, fleetName, email, senha } = this.form.getRawValue();
     this.enviando.set(true);
     this.erro.set(null);
     try {
-      await this.auth.cadastrar({ name, email, password: senha });
+      await this.auth.cadastrar({
+        name: name.trim(),
+        fleetName: fleetName.trim(),
+        email,
+        password: senha,
+      });
       this.enviadoPara.set(email);
     } catch (e) {
       this.erro.set(mensagemDoErro(e));
