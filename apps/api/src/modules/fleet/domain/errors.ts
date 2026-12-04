@@ -31,4 +31,18 @@ export const FleetErrors = {
     ),
   vehicleNotFound: () =>
     new DomainError('VEHICLE_NOT_FOUND', 'Veículo não encontrado', 'not_found'),
+  invalidDriverName: () =>
+    new DomainError('INVALID_NAME', 'O nome precisa ter de 1 a 100 caracteres', 'validation'),
+  invalidCnh: () => new DomainError('INVALID_CNH', 'A CNH deve ter 11 dígitos', 'validation'),
+  invalidCnhDue: () => new DomainError('INVALID_CNH_DUE', 'Validade da CNH inválida', 'validation'),
+  emailTaken: () =>
+    new DomainError('EMAIL_TAKEN', 'Já existe uma conta com este e-mail', 'conflict'),
+  cnhTaken: () =>
+    new DomainError('CNH_TAKEN', 'Já existe um motorista com esta CNH na sua frota', 'conflict'),
+  driverNotFound: () =>
+    new DomainError('DRIVER_NOT_FOUND', 'Motorista não encontrado', 'not_found'),
+  driverAlreadyActive: () =>
+    new DomainError('DRIVER_ALREADY_ACTIVE', 'Este motorista já aceitou o convite', 'conflict'),
+  sessionEnded: () =>
+    new DomainError('SESSION_ENDED', 'Sessão expirada. Entre de novo.', 'unauthorized'),
 };

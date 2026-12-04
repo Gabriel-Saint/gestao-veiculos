@@ -1,12 +1,11 @@
-import { daysBetween } from '../../../shared/domain/local-date.js';
+import { DUE_SOON_DAYS, dueStatus } from './due-status.js';
+
+export { DUE_SOON_DAYS };
 
 export type DocumentType = 'LICENSING' | 'IPVA' | 'INSURANCE';
 export type DocumentStatus = 'NOT_SET' | 'OK' | 'DUE_SOON' | 'OVERDUE';
 
 export const DOCUMENT_TYPES: readonly DocumentType[] = ['LICENSING', 'IPVA', 'INSURANCE'];
-
-/** Janela de "vence em breve", em dias (a mesma do maior marco de aviso da 005). */
-export const DUE_SOON_DAYS = 30;
 
 export interface DocumentState {
   type: DocumentType;
@@ -23,9 +22,7 @@ export function documentStatus(
   today: string,
 ): DocumentState {
   if (!dueDate) return { type, dueDate: null, status: 'NOT_SET', days: null };
-  const days = daysBetween(today, dueDate);
-  const status: DocumentStatus = days < 0 ? 'OVERDUE' : days <= DUE_SOON_DAYS ? 'DUE_SOON' : 'OK';
-  return { type, dueDate, status, days };
+  return { type, ...dueStatus(dueDate, today) };
 }
 
 /** O documento que mais pede atenção (vencido antes de vencendo; o mais urgente), ou null. */
