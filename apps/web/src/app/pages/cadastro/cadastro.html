@@ -1,0 +1,48 @@
+<mat-card appearance="outlined" class="cartao-auth">
+  <mat-card-header>
+    <mat-card-title>Criar conta</mat-card-title>
+    <mat-card-subtitle>Cadastre-se como dono da frota</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    @if (enviadoPara(); as email) {
+    <p class="aviso" role="status">
+      <span class="material-symbols-outlined" aria-hidden="true">mark_email_read</span>
+      Enviamos um link de confirmação para {{ email }}. Abra o e-mail para ativar sua conta.
+    </p>
+    } @else {
+    <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <mat-form-field appearance="outline">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="name" autocomplete="name" />
+        @if (form.controls.name.hasError('required')) {
+        <mat-error>Informe seu nome</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.hasError('required')) {
+        <mat-error>Informe o e-mail</mat-error>
+        } @else if (form.controls.email.hasError('email')) {
+        <mat-error>E-mail inválido</mat-error>
+        }
+      </mat-form-field>
+      <app-campo-senha [controle]="form.controls.senha" />
+      <app-campo-senha
+        [controle]="form.controls.confirmacao"
+        rotulo="Confirme a senha"
+        [mostrarDica]="false"
+      />
+      @if (form.hasError('senhasDiferentes') && form.controls.confirmacao.touched) {
+      <p class="aviso erro" role="alert">As senhas não conferem</p>
+      } @if (erro(); as mensagem) {
+      <p class="aviso erro" role="alert">{{ mensagem }}</p>
+      }
+      <div class="acoes">
+        <a mat-button routerLink="/login">Já tenho conta</a>
+        <button mat-flat-button type="submit" [disabled]="enviando()">Criar conta</button>
+      </div>
+    </form>
+    }
+  </mat-card-content>
+</mat-card>

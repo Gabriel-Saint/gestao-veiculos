@@ -80,10 +80,10 @@ US4 = alterar senha logado.
 - [x] T022 [US1] Implementar `RegisterOwner`, `ConfirmEmail` e `ResendConfirmation` em `api/modules/identity/application/use-cases/` até T019–T021 passarem
 - [x] T023 [US1] Criar os schemas Zod `RegisterBody` (`name` 1–100 trim, `email`, `password`), `ConfirmEmailBody`, `EmailBody` em `api/modules/identity/infrastructure/http/auth.schemas.ts` e as rotas `POST /auth/register` (202), `/auth/confirm-email` (200), `/auth/resend-confirmation` (202) em `auth.controller.ts`, todas `@Public()`
 - [x] T024 [US1] Criar `apps/api/test/auth.e2e-spec.ts` (app com repositórios em memória e `FakeMailSender` via `overrideProvider`) cobrindo register 202 com a mesma mensagem para e-mail novo e existente, confirm-email 200/400 e resend 202
-- [ ] T025 [P] [US1] Criar `web/models/usuario.model.ts` (`Usuario`, `Sessao` do contrato) e `web/validators/senha-forte.validator.ts` (≥ 8, letra e número; erros `minlength`/`semLetra`/`semNumero`) + `senhasIguais` com teste `senha-forte.validator.spec.ts`
-- [ ] T026 [P] [US1] Criar `web/components/campo-senha/` (mat-form-field com botão mostrar/ocultar e dica da regra, `input()`/`model()`, `OnPush`)
-- [ ] T027 [US1] Criar `web/services/auth.service.ts` com `cadastrar`, `confirmarEmail`, `reenviarConfirmacao` (HttpClient, `firstValueFrom`)
-- [ ] T028 [US1] Criar as páginas `web/pages/cadastro/` (nome, e-mail, senha, confirmação; mensagem fixa após enviar) e `web/pages/confirmar-email/` (lê `token` da query; botão "Confirmar e-mail"; sucesso → link para `/login`; erro → formulário de reenvio) e as rotas públicas no `app.routes.ts`
+- [x] T025 [P] [US1] Criar `web/models/usuario.model.ts` (`Usuario`, `Sessao` do contrato) e `web/validators/senha-forte.validator.ts` (≥ 8, letra e número; erros `minlength`/`semLetra`/`semNumero`) + `senhasIguais` com teste `senha-forte.validator.spec.ts`
+- [x] T026 [P] [US1] Criar `web/components/campo-senha/` (mat-form-field com botão mostrar/ocultar e dica da regra, `input()`/`model()`, `OnPush`)
+- [x] T027 [US1] Criar `web/services/auth.service.ts` com `cadastrar`, `confirmarEmail`, `reenviarConfirmacao` (HttpClient, `firstValueFrom`)
+- [x] T028 [US1] Criar as páginas `web/pages/cadastro/` (nome, e-mail, senha, confirmação; mensagem fixa após enviar) e `web/pages/confirmar-email/` (lê `token` da query; botão "Confirmar e-mail"; sucesso → link para `/login`; erro → formulário de reenvio) e as rotas públicas no `app.routes.ts`
 
 **Checkpoint**: conta criada e confirmada pela interface; ainda sem login.
 

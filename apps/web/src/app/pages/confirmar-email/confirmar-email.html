@@ -1,0 +1,43 @@
+<mat-card appearance="outlined" class="cartao-auth">
+  <mat-card-header>
+    <mat-card-title>Confirmar e-mail</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @switch (estado()) { @case ('confirmado') {
+    <p class="aviso" role="status">
+      <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+      E-mail confirmado. Você já pode entrar.
+    </p>
+    <div class="acoes"><a mat-flat-button routerLink="/login">Entrar</a></div>
+    } @case ('erro') {
+    <p class="aviso erro" role="alert">{{ erro() }}</p>
+    <p>Informe seu e-mail para receber um novo link:</p>
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input matInput type="email" [formControl]="email" autocomplete="email" />
+      @if (email.hasError('email')) {
+      <mat-error>E-mail inválido</mat-error>
+      }
+    </mat-form-field>
+    <div class="acoes">
+      <button mat-flat-button type="button" (click)="reenviar()">Enviar novo link</button>
+    </div>
+    } @case ('reenviado') {
+    <p class="aviso" role="status">
+      Se houver uma conta pendente com esse e-mail, enviamos um novo link.
+    </p>
+    } @default {
+    <p>Clique no botão para ativar sua conta.</p>
+    <div class="acoes">
+      <button
+        mat-flat-button
+        type="button"
+        (click)="confirmar()"
+        [disabled]="estado() === 'enviando'"
+      >
+        Confirmar e-mail
+      </button>
+    </div>
+    } }
+  </mat-card-content>
+</mat-card>
