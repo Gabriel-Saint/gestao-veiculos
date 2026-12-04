@@ -1,6 +1,7 @@
 <!--
 Sync Impact Report
-- Versão: (template) → 1.0.0 — primeira ratificação
+- Versão: 1.0.0 → 1.0.1 (PATCH: esclarecimentos no fluxo de desenvolvimento)
+- Modificado: "Fluxo de desenvolvimento" — escopo `specs` incluído; branches no padrão do Spec Kit
 - Princípios definidos:
   I. Backend hexagonal
   II. Frontend Angular moderno
@@ -116,10 +117,11 @@ Prisma por outro ORM muda só um adaptador.
 - Features em ordem: `001-fundacao`, `002-identidade`, `003-veiculos`, `004-motoristas`,
   `005-manutencao-alertas`, `006-email-ses`. Cada uma termina com algo rodando de ponta a ponta.
 - Conventional Commits em português, `tipo(escopo): descrição` no imperativo, até 72 caracteres,
-  sem ponto final; escopos `api`, `web`, `identity`, `fleet`, `alerts`, `mail`, `db`.
+  sem ponto final; escopos `api`, `web`, `identity`, `fleet`, `alerts`, `mail`, `db`, `specs`.
 - Commits MUST NOT ter `Co-Authored-By` nem outro trailer de coautoria (commitlint recusa).
 - Um commit por tarefa ou mudança lógica; migration no mesmo commit da mudança de schema.
-- Branch por etapa (`feat/...`, `fix/...`); `main` sempre rodando.
+- Uma branch por feature no padrão do Spec Kit (`NNN-nome`); `feat/...` e `fix/...` só para mudanças
+  fora de uma spec; `main` sempre rodando.
 
 ## Governance
 
@@ -131,4 +133,4 @@ Prisma por outro ORM muda só um adaptador.
   e revisão das specs abertas.
 - Fonte de contexto: `docs/plano-do-projeto.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
+**Version**: 1.0.1 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
