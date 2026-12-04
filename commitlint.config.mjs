@@ -15,7 +15,11 @@ export default {
     'header-max-length': [2, 'always', 72],
     'subject-case': [0],
     'subject-full-stop': [2, 'never', '.'],
-    'scope-enum': [2, 'always', ['api', 'web', 'identity', 'fleet', 'alerts', 'mail', 'db', 'specs']],
+    'scope-enum': [
+      2,
+      'always',
+      ['api', 'web', 'identity', 'fleet', 'alerts', 'mail', 'db', 'specs'],
+    ],
     'sem-coautoria': [2, 'always'],
   },
 };

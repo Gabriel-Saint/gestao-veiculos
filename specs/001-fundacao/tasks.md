@@ -135,9 +135,9 @@ comando, US3 = padrão de commits).
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T041 [P] Escrever o `README.md` da raiz: pré-requisitos, `npm install`, `infra/setup-db.sh`, `npm run mailpit`, `.env`, `npm run dev`, e-mail de teste, como liberar as portas 1025/8025 se estiverem ocupadas e os comandos de teste (FR-015)
-- [ ] T042 [P] Rodar `npm run lint -w api` e `npx prettier --check .` e corrigir o que aparecer
-- [ ] T043 Rodar `npm test` na raiz (API unit + e2e, web, commits) e confirmar que passa sem Docker (SC-006)
+- [x] T041 [P] Escrever o `README.md` da raiz: pré-requisitos, `npm install`, `infra/setup-db.sh`, `npm run mailpit`, `.env`, `npm run dev`, e-mail de teste, como liberar as portas 1025/8025 se estiverem ocupadas e os comandos de teste (FR-015)
+- [x] T042 [P] Rodar `npm run lint -w api` e `npx prettier --check .` e corrigir o que aparecer
+- [x] T043 Rodar `npm test` na raiz (API unit + e2e, web, commits) e confirmar que passa sem Docker (SC-006)
 - [ ] T044 Com Docker, Postgres e Mailpit no ar, rodar `npm run test:e2e:db -w api` e validar à mão o `quickstart.md` (seções 1 a 4), registrando o resultado na seção "Validação" no fim de `specs/001-fundacao/quickstart.md`
 - [ ] T045 Mudar o status para `Implemented` em `specs/001-fundacao/spec.md`
 

@@ -29,7 +29,9 @@ for (const [mensagem, esperado] of casos) {
   if (!ok) falhas++;
   const titulo = mensagem.split('\n')[0].slice(0, 50);
   const motivo = errors.map((e) => e.name).join(', ');
-  console.log(`${ok ? '✓' : '✗'} ${esperado ? 'aceita ' : 'recusa '} ${titulo}${motivo ? `  (${motivo})` : ''}`);
+  console.log(
+    `${ok ? '✓' : '✗'} ${esperado ? 'aceita ' : 'recusa '} ${titulo}${motivo ? `  (${motivo})` : ''}`,
+  );
 }
 
 if (falhas) {
