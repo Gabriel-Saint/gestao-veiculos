@@ -54,6 +54,12 @@ export const routes: Routes = [
         title: 'Painel · Gestão de Veículos',
         loadComponent: () => import('./pages/painel/painel').then((m) => m.Painel),
       },
+      {
+        path: 'alterar-senha',
+        title: 'Alterar senha · Gestão de Veículos',
+        loadComponent: () =>
+          import('./pages/alterar-senha/alterar-senha').then((m) => m.AlterarSenha),
+      },
     ],
   },
   { path: '**', redirectTo: 'painel' },

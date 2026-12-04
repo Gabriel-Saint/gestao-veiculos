@@ -146,7 +146,7 @@ US4 = alterar senha logado.
 
 - [x] T046 [P] [US4] Testar `ChangePassword` em `change-password.spec.ts`: senha atual certa troca a senha, revoga as outras sessões e mantém a do `actor.sessionId`, envia "Sua senha foi alterada"; atual errada → `WRONG_CURRENT_PASSWORD`; nova igual à atual → `SAME_PASSWORD`; fraca → `WEAK_PASSWORD`
 - [x] T047 [US4] Implementar `ChangePassword`, `ChangePasswordBody` e `POST /auth/change-password` (204, logado) e os casos no `apps/api/test/auth.e2e-spec.ts`
-- [ ] T048 [US4] Criar `web/pages/alterar-senha/` (atual, nova, confirmação; erros do contrato; sucesso → snackbar e `/painel`) com rota protegida
+- [x] T048 [US4] Criar `web/pages/alterar-senha/` (atual, nova, confirmação; erros do contrato; sucesso → snackbar e `/painel`) com rota protegida
 
 ---
 

@@ -1,0 +1,31 @@
+<mat-card appearance="outlined" class="cartao-auth">
+  <mat-card-header>
+    <mat-card-title>Alterar senha</mat-card-title>
+    <mat-card-subtitle>As outras sessões abertas serão encerradas</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <app-campo-senha
+        [controle]="form.controls.atual"
+        rotulo="Senha atual"
+        autocomplete="current-password"
+        [mostrarDica]="false"
+      />
+      <app-campo-senha [controle]="form.controls.nova" rotulo="Nova senha" />
+      <app-campo-senha
+        [controle]="form.controls.confirmacao"
+        rotulo="Confirme a nova senha"
+        [mostrarDica]="false"
+      />
+      @if (form.hasError('senhasDiferentes') && form.controls.confirmacao.touched) {
+      <p class="aviso erro" role="alert">As senhas não conferem</p>
+      } @if (erro(); as mensagem) {
+      <p class="aviso erro" role="alert">{{ mensagem }}</p>
+      }
+      <div class="acoes">
+        <a mat-button routerLink="/painel">Cancelar</a>
+        <button mat-flat-button type="submit" [disabled]="enviando()">Salvar</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
