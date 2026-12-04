@@ -116,7 +116,7 @@ veículos", registrar 46.000 km e, como dono, ver a leitura com o nome "Carlos" 
    histórico mostra a leitura com autor "Carlos"; leituras menores ou iguais seguem a regra da 003.
 3. **Given** o Gol não atribuído a Carlos, **When** ele tenta abrir o Gol ou registrar leitura nele pelo
    endereço, **Then** recebe a mesma resposta de "Veículo não encontrado".
-4. **Given** Carlos conectado, **When** ele tenta cadastrar, editar ou excluir veículo, ver vencimentos de
+4. **Given** Carlos conectado, **When** ele tenta cadastrar, editar ou excluir veículo
    ou listar/convidar motoristas, **Then** é recusado com "Acesso permitido só ao dono da frota" e a
    interface não mostra essas ações.
 5. **Given** Carlos sem veículos atribuídos, **When** ele entra, **Then** vê "Nenhum veículo atribuído a
@@ -184,8 +184,8 @@ veículo seu a Carlos nem um veículo de A a um motorista seu.
   interface volta ao login.
 - **Atribuição com lista de veículos**: o formulário salva o conjunto completo de veículos marcados;
   veículos repetidos contam uma vez; um veículo inexistente ou de outra frota recusa a operação inteira.
-- **Motorista pede "esqueci a senha"** depois de ativo: segue o fluxo normal da 002. Enquanto pendente,
-  deve usar o convite.
+- **Motorista pede "esqueci a senha"** depois de ativo: segue o fluxo normal da 002. Se ainda pendente, o
+  link de redefinição também ativa a conta, como já acontece com o dono (prova a posse do e-mail).
 - **Motorista altera a própria senha**: segue o fluxo da 002.
 - **Dono acessa "Meus veículos"**: o dono continua usando a lista completa de veículos; "Meus veículos" é a
   tela inicial do motorista.
