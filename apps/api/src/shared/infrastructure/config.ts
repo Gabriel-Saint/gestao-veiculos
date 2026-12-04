@@ -5,6 +5,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   DATABASE_URL: z.url(),
   JWT_SECRET: z.string().min(16, 'precisa de pelo menos 16 caracteres'),
+  JWT_ACCESS_TTL: z.coerce.number().int().positive().default(900),
+  JWT_REFRESH_DAYS: z.coerce.number().int().positive().default(7),
   APP_URL: z.url().default('http://localhost:4200'),
   // `ses` entra na feature 006-email-ses
   MAIL_DRIVER: z.enum(['smtp']).default('smtp'),

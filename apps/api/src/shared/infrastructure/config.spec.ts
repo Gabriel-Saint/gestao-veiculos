@@ -13,6 +13,8 @@ describe('validateEnv', () => {
     expect(env.MAIL_DRIVER).toBe('smtp');
     expect(env.SMTP_PORT).toBe(1025);
     expect(env.APP_URL).toBe('http://localhost:4200');
+    expect(env.JWT_ACCESS_TTL).toBe(900);
+    expect(env.JWT_REFRESH_DAYS).toBe(7);
   });
 
   it('recusa DATABASE_URL ausente citando a variável', () => {
@@ -33,5 +35,10 @@ describe('validateEnv', () => {
     for (const name of ['DATABASE_URL', 'JWT_SECRET', 'MAIL_DRIVER', 'SMTP_PORT']) {
       expect(message).toContain(name);
     }
+  });
+
+  it('recusa duração de sessão inválida', () => {
+    expect(() => validateEnv({ ...base, JWT_ACCESS_TTL: '0' })).toThrow(/JWT_ACCESS_TTL/);
+    expect(() => validateEnv({ ...base, JWT_REFRESH_DAYS: 'sete' })).toThrow(/JWT_REFRESH_DAYS/);
   });
 });
