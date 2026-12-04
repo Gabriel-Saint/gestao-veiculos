@@ -1,0 +1,34 @@
+@if (auth.usuario(); as usuario) {
+<h1>Olá, {{ usuario.name }}</h1>
+<p class="frota">Frota: <strong>{{ usuario.fleet.name }}</strong></p>
+}
+
+<mat-card appearance="outlined" class="veiculos">
+  <mat-card-header>
+    <span mat-card-avatar class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+    <mat-card-title>Veículos</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (resumo(); as r) {
+    <dl class="numeros">
+      <div>
+        <dt>Total</dt>
+        <dd>{{ r.total }}</dd>
+      </div>
+      <div class="vencidos">
+        <dt>Com documento vencido</dt>
+        <dd>{{ r.vencidos }}</dd>
+      </div>
+      <div class="vencendo">
+        <dt>Vencendo em 30 dias</dt>
+        <dd>{{ r.vencendo }}</dd>
+      </div>
+    </dl>
+    } @else {
+    <p>Carregando…</p>
+    }
+  </mat-card-content>
+  <mat-card-actions>
+    <a mat-button routerLink="/veiculos">Ver veículos</a>
+  </mat-card-actions>
+</mat-card>

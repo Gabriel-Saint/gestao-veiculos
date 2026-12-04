@@ -1,0 +1,44 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import type { EstadoDocumento, VeiculoResumo } from '../../models/veiculo.model';
+import { Painel } from './painel';
+
+const veiculo = (attention: EstadoDocumento | null): VeiculoResumo => ({
+  id: crypto.randomUUID(),
+  plate: 'ABC1D23',
+  plateDisplay: 'ABC1D23',
+  model: 'X',
+  year: 2022,
+  currentKm: 0,
+  documents: [],
+  attention,
+});
+
+describe('Painel', () => {
+  it('resume total, vencidos e vencendo da frota', async () => {
+    TestBed.configureTestingModule({
+      imports: [Painel],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    const api = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(Painel);
+    TestBed.tick();
+    api
+      .expectOne('/api/vehicles')
+      .flush([
+        veiculo(null),
+        veiculo({ type: 'IPVA', dueDate: '2026-12-03', status: 'OVERDUE', days: -1 }),
+        veiculo({ type: 'INSURANCE', dueDate: '2026-12-14', status: 'DUE_SOON', days: 10 }),
+        veiculo({ type: 'LICENSING', dueDate: '2026-12-20', status: 'DUE_SOON', days: 16 }),
+      ]);
+    await fixture.whenStable();
+
+    const numeros = [...fixture.nativeElement.querySelectorAll('dd')].map((d: Element) =>
+      d.textContent?.trim(),
+    );
+    expect(numeros).toEqual(['4', '1', '2']);
+    api.verify();
+  });
+});

@@ -1,0 +1,46 @@
+.frota {
+  margin: -8px 0 24px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.veiculos {
+  max-width: 640px;
+
+  [mat-card-avatar] {
+    display: grid;
+    place-items: center;
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 8px 0 0;
+
+  div {
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--mat-sys-surface-container);
+  }
+
+  dt {
+    font: var(--mat-sys-label-medium);
+    color: var(--mat-sys-on-surface-variant);
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font: var(--mat-sys-headline-medium);
+  }
+
+  .vencidos dd {
+    color: var(--mat-sys-error);
+  }
+
+  .vencendo dd {
+    color: var(--mat-sys-tertiary);
+  }
+}
