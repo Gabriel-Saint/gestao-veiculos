@@ -22,7 +22,7 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 
 ## Phase 1: Setup
 
-- [ ] T001 Registrar o locale `pt` (`registerLocaleData(localePt)`) e `{ provide: LOCALE_ID, useValue: 'pt-BR' }` em `web/app.config.ts`, para `number` e `date` no formato brasileiro (R12)
+- [x] T001 Registrar o locale `pt` (`registerLocaleData(localePt)`) e `{ provide: LOCALE_ID, useValue: 'pt-BR' }` em `web/app.config.ts`, para `number` e `date` no formato brasileiro (R12)
 
 ---
 
@@ -30,7 +30,7 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 
 **Purpose**: tabelas, domínio do veículo, porta, guard de papel e esqueleto do módulo `fleet`.
 
-- [ ] T002 Adicionar `Vehicle` (`vehicles`: `fleet_id` FK cascade, `plate` text, `model` text, `year` int, `current_km` int, `licensing_due`/`ipva_due`/`insurance_due` `@db.Date` opcionais, `UNIQUE (fleet_id, plate)`) e `OdometerReading` (`odometer_readings`: `vehicle_id` FK cascade, `km` int, `read_by` FK `users` `SET NULL`, `read_at` timestamptz, `UNIQUE (vehicle_id, km)`) em `apps/api/prisma/schema.prisma`, todas com `id uuid`, `created_at`, `updated_at`, e gerar `apps/api/prisma/migrations/<ts>_veiculos/migration.sql` (diff a partir da migration da 002)
+- [x] T002 Adicionar `Vehicle` (`vehicles`: `fleet_id` FK cascade, `plate` text, `model` text, `year` int, `current_km` int, `licensing_due`/`ipva_due`/`insurance_due` `@db.Date` opcionais, `UNIQUE (fleet_id, plate)`) e `OdometerReading` (`odometer_readings`: `vehicle_id` FK cascade, `km` int, `read_by` FK `users` `SET NULL`, `read_at` timestamptz, `UNIQUE (vehicle_id, km)`) em `apps/api/prisma/schema.prisma`, todas com `id uuid`, `created_at`, `updated_at`, e gerar `apps/api/prisma/migrations/<ts>_veiculos/migration.sql` (diff a partir da migration da 002)
 - [ ] T003 [P] Criar `api/shared/domain/local-date.ts` (`localDate(now, 'America/Sao_Paulo')` → `"YYYY-MM-DD"` via `Intl.DateTimeFormat`, `daysBetween(a, b)`, `yearOf(date)`) com `local-date.spec.ts` (23h de Brasília = 02h UTC do dia seguinte continua no mesmo dia)
 - [ ] T004 [P] Criar `api/shared/infrastructure/http/roles.decorator.ts` (`@Roles(...roles)`) e `roles.guard.ts` (sem metadado passa; papel fora da lista → `DomainError('FORBIDDEN_ROLE', 'Acesso permitido só ao dono da frota', 'forbidden')`) com `roles.guard.spec.ts`, e registrar como `APP_GUARD` logo depois do `JwtAuthGuard` em `api/modules/identity/infrastructure/identity.module.ts`
 - [ ] T005 [P] Criar `api/shared/infrastructure/http/uuid-param.pipe.ts` (`UuidParamPipe(notFound: () => DomainError)`: id que não é UUID lança o erro recebido) com `uuid-param.pipe.spec.ts`
