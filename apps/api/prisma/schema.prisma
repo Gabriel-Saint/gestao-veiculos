@@ -1,0 +1,11 @@
+// As tabelas entram a partir da feature 002-identidade, cada uma com sua migration.
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
