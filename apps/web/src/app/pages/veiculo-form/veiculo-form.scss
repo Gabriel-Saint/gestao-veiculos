@@ -1,0 +1,60 @@
+.cartao {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+
+  &.tres {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    &,
+    &.tres {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 8px 0 0;
+
+  legend {
+    font: var(--mat-sys-title-small);
+    margin-bottom: 8px;
+  }
+}
+
+.km-leitura {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 16px;
+
+  .dica {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}

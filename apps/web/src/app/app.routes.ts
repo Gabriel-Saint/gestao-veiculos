@@ -55,6 +55,27 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/painel/painel').then((m) => m.Painel),
       },
       {
+        path: 'veiculos',
+        title: 'Veículos · Gestão de Veículos',
+        loadComponent: () => import('./pages/veiculos/veiculos').then((m) => m.Veiculos),
+      },
+      {
+        path: 'veiculos/novo',
+        title: 'Novo veículo · Gestão de Veículos',
+        loadComponent: () => import('./pages/veiculo-form/veiculo-form').then((m) => m.VeiculoForm),
+      },
+      {
+        path: 'veiculos/:id',
+        title: 'Veículo · Gestão de Veículos',
+        loadComponent: () =>
+          import('./pages/veiculo-detalhe/veiculo-detalhe').then((m) => m.VeiculoDetalhe),
+      },
+      {
+        path: 'veiculos/:id/editar',
+        title: 'Editar veículo · Gestão de Veículos',
+        loadComponent: () => import('./pages/veiculo-form/veiculo-form').then((m) => m.VeiculoForm),
+      },
+      {
         path: 'alterar-senha',
         title: 'Alterar senha · Gestão de Veículos',
         loadComponent: () =>

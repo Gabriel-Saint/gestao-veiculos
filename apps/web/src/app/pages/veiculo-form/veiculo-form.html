@@ -1,0 +1,84 @@
+@if (naoEncontrado()) {
+<mat-card appearance="outlined" class="cartao">
+  <mat-card-content>
+    <p class="aviso erro" role="alert">Veículo não encontrado</p>
+    <a mat-button routerLink="/veiculos">Voltar para a lista</a>
+  </mat-card-content>
+</mat-card>
+} @else {
+<mat-card appearance="outlined" class="cartao">
+  <mat-card-header>
+    <mat-card-title>{{ edicao() ? 'Editar veículo' : 'Novo veículo' }}</mat-card-title>
+  </mat-card-header>
+  @if (edicao() && atual.isLoading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando veículo" />
+  }
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <div class="linha">
+        <app-campo-placa [controle]="form.controls.placa" />
+        <mat-form-field appearance="outline">
+          <mat-label>Ano</mat-label>
+          <input matInput type="number" formControlName="ano" min="1950" [max]="anoMaximo" />
+          @if (form.controls.ano.invalid) {
+          <mat-error>Ano entre 1950 e {{ anoMaximo }}</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Modelo</mat-label>
+        <input matInput formControlName="modelo" placeholder="Ex.: Fiat Strada" />
+        @if (form.controls.modelo.hasError('required')) {
+        <mat-error>Informe o modelo</mat-error>
+        } @else if (form.controls.modelo.hasError('maxlength')) {
+        <mat-error>Até 100 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      @if (edicao()) {
+      <p class="km-leitura">
+        <span class="material-symbols-outlined" aria-hidden="true">speed</span>
+        Quilometragem atual: <strong>{{ form.controls.km.value | number }} km</strong>
+        <span class="dica">— muda por uma nova leitura do hodômetro</span>
+      </p>
+      } @else {
+      <mat-form-field appearance="outline">
+        <mat-label>Quilometragem atual</mat-label>
+        <input matInput type="number" formControlName="km" min="0" step="1" />
+        <span matTextSuffix>km</span>
+        @if (form.controls.km.invalid) {
+        <mat-error>Número inteiro entre 0 e 9.999.999</mat-error>
+        }
+      </mat-form-field>
+      }
+
+      <fieldset>
+        <legend>Vencimentos (opcionais)</legend>
+        <div class="linha tres">
+          <mat-form-field appearance="outline">
+            <mat-label>Licenciamento</mat-label>
+            <input matInput type="date" formControlName="licenciamento" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>IPVA</mat-label>
+            <input matInput type="date" formControlName="ipva" />
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Seguro</mat-label>
+            <input matInput type="date" formControlName="seguro" />
+          </mat-form-field>
+        </div>
+      </fieldset>
+
+      @if (erro(); as mensagem) {
+      <p class="aviso erro" role="alert">{{ mensagem }}</p>
+      }
+      <div class="acoes">
+        <a mat-button [routerLink]="edicao() ? ['/veiculos', id()] : '/veiculos'">Cancelar</a>
+        <button mat-flat-button type="submit" [disabled]="enviando()">Salvar</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+}
