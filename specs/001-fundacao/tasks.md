@@ -123,11 +123,11 @@ comando, US3 = padrão de commits).
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T039 [US3] Instalar `@commitlint/lint` e `@commitlint/load` em `devDependencies` da raiz e criar `scripts/test-commitlint.mjs`, que roda o `@commitlint/lint` com `commitlint.config.mjs` sobre cada linha da tabela de `contracts/commit-message.md` (aceitas e recusadas, incluindo `Co-Authored-By` e linha de corpo com mais de 100 caracteres) e sai com código 1 se algum resultado divergir
+- [x] T039 [US3] Instalar `@commitlint/lint` e `@commitlint/load` em `devDependencies` da raiz e criar `scripts/test-commitlint.mjs`, que roda o `@commitlint/lint` com `commitlint.config.mjs` sobre cada linha da tabela de `contracts/commit-message.md` (aceitas e recusadas, incluindo `Co-Authored-By` e linha de corpo com mais de 100 caracteres) e sai com código 1 se algum resultado divergir
 
 ### Implementation for User Story 3
 
-- [ ] T040 [US3] Adicionar o script `test:commits` em `package.json` e incluí-lo no script `test` da raiz
+- [x] T040 [US3] Adicionar o script `test:commits` em `package.json` e incluí-lo no script `test` da raiz
 
 **Checkpoint**: as três histórias funcionam de forma independente.
 
