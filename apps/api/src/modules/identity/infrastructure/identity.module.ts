@@ -15,6 +15,10 @@ import { SESSION_REPOSITORY } from '../application/ports/session-repository.js';
 import { TOKEN_GENERATOR } from '../application/ports/token-generator.js';
 import { USER_REPOSITORY } from '../application/ports/user-repository.js';
 import { ConfirmEmail } from '../application/use-cases/confirm-email.js';
+import { GetCurrentUser } from '../application/use-cases/get-current-user.js';
+import { Login } from '../application/use-cases/login.js';
+import { Logout } from '../application/use-cases/logout.js';
+import { RefreshSession } from '../application/use-cases/refresh-session.js';
 import { RegisterOwner } from '../application/use-cases/register-owner.js';
 import { ResendConfirmation } from '../application/use-cases/resend-confirmation.js';
 import { AuthController } from './http/auth.controller.js';
@@ -105,7 +109,15 @@ const depsProvider: Provider = {
   },
 };
 
-const useCases = [RegisterOwner, ConfirmEmail, ResendConfirmation];
+const useCases = [
+  RegisterOwner,
+  ConfirmEmail,
+  ResendConfirmation,
+  Login,
+  RefreshSession,
+  Logout,
+  GetCurrentUser,
+];
 const useCaseProviders: Provider[] = useCases.map((UseCase) => ({
   provide: UseCase,
   inject: [IDENTITY_DEPS],

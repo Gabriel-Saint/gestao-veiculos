@@ -97,15 +97,15 @@ US4 = alterar senha logado.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T029 [P] [US2] Testar `Login` em `login.spec.ts`: conta ativa recebe access token + refresh `<sid>.<segredo>` e cria sessão de 7 dias; senha errada e e-mail inexistente → `INVALID_CREDENTIALS` (o hasher é chamado nos dois casos); conta pendente com senha certa → `EMAIL_NOT_CONFIRMED`
-- [ ] T030 [P] [US2] Testar `RefreshSession` em `refresh-session.spec.ts`: rotaciona (antiga revogada com `replacedById`, nova ativa); formato inválido, segredo errado, expirada ou revogada por logout → `INVALID_SESSION`; reuso da antiga até 10 s após a rotação gera nova sessão; após 10 s → `INVALID_SESSION`
-- [ ] T031 [P] [US2] Testar `Logout` e `GetCurrentUser` em `logout.spec.ts` e `get-current-user.spec.ts`: logout revoga só a sessão do cookie e ignora cookie inválido; `me` devolve `{ id, name, email, role, fleet: { id, name } }`
+- [x] T029 [P] [US2] Testar `Login` em `login.spec.ts`: conta ativa recebe access token + refresh `<sid>.<segredo>` e cria sessão de 7 dias; senha errada e e-mail inexistente → `INVALID_CREDENTIALS` (o hasher é chamado nos dois casos); conta pendente com senha certa → `EMAIL_NOT_CONFIRMED`
+- [x] T030 [P] [US2] Testar `RefreshSession` em `refresh-session.spec.ts`: rotaciona (antiga revogada com `replacedById`, nova ativa); formato inválido, segredo errado, expirada ou revogada por logout → `INVALID_SESSION`; reuso da antiga até 10 s após a rotação gera nova sessão; após 10 s → `INVALID_SESSION`
+- [x] T031 [P] [US2] Testar `Logout` e `GetCurrentUser` em `logout.spec.ts` e `get-current-user.spec.ts`: logout revoga só a sessão do cookie e ignora cookie inválido; `me` devolve `{ id, name, email, role, fleet: { id, name } }`
 
 ### Implementation for User Story 2
 
-- [ ] T032 [US2] Implementar `SessionIssuer` em `api/modules/identity/application/session-issuer.ts` e os casos de uso `Login`, `RefreshSession`, `Logout`, `GetCurrentUser` até T029–T031 passarem
-- [ ] T033 [US2] Criar `api/modules/identity/infrastructure/http/refresh-cookie.ts` (nome `rt`, `httpOnly`, `sameSite: 'lax'`, `path: '/api/auth'`, `secure` em produção, `maxAge` 7 dias; `set`/`clear`/`read`) e as rotas `POST /auth/login`, `/auth/refresh` (401 limpa o cookie), `/auth/logout` (204), `GET /auth/me` em `auth.controller.ts`
-- [ ] T034 [US2] Ampliar `apps/api/test/auth.e2e-spec.ts`: login 200 com `Set-Cookie` httpOnly; refresh troca o cookie; logout 204 e refresh seguinte 401; `/auth/me` sem token 401 e com token 200
+- [x] T032 [US2] Implementar `SessionIssuer` em `api/modules/identity/application/session-issuer.ts` e os casos de uso `Login`, `RefreshSession`, `Logout`, `GetCurrentUser` até T029–T031 passarem
+- [x] T033 [US2] Criar `api/modules/identity/infrastructure/http/refresh-cookie.ts` (nome `rt`, `httpOnly`, `sameSite: 'lax'`, `path: '/api/auth'`, `secure` em produção, `maxAge` 7 dias; `set`/`clear`/`read`) e as rotas `POST /auth/login`, `/auth/refresh` (401 limpa o cookie), `/auth/logout` (204), `GET /auth/me` em `auth.controller.ts`
+- [x] T034 [US2] Ampliar `apps/api/test/auth.e2e-spec.ts`: login 200 com `Set-Cookie` httpOnly; refresh troca o cookie; logout 204 e refresh seguinte 401; `/auth/me` sem token 401 e com token 200
 - [ ] T035 [US2] Ampliar `web/services/auth.service.ts` com `usuario = signal<Usuario | null>`, token em memória, `entrar`, `renovar` (promise compartilhada), `sair`, `restaurarSessao` e registrar `provideAppInitializer(() => inject(AuthService).restaurarSessao())` em `web/app.config.ts`
 - [ ] T036 [P] [US2] Testar e implementar `web/interceptors/auth.interceptor.ts` (`auth.interceptor.spec.ts`): anexa Bearer em `/api/*` exceto rotas públicas de auth; no 401 faz um único refresh para chamadas simultâneas e repete; se o refresh falhar, limpa a sessão e navega para `/login?returnUrl=`
 - [ ] T037 [P] [US2] Testar e implementar `web/guards/auth.guard.ts` (`auth.guard.spec.ts`): logado passa; sem sessão redireciona para `/login?returnUrl=<url>`

@@ -56,4 +56,72 @@ describe('/api/auth', () => {
       expect(a.body).toEqual(b.body);
     });
   });
+
+  describe('sessão (US2)', () => {
+    const cookieOf = (res: request.Response) =>
+      ([] as string[]).concat(res.headers['set-cookie'] ?? []).find((c) => c.startsWith('rt='));
+
+    it('/auth/me sem token responde 401 UNAUTHENTICATED', async () => {
+      const res = await http().get('/api/auth/me').expect(401);
+      expect(res.body.code).toBe('UNAUTHENTICATED');
+    });
+
+    it('login falho responde 401 com a mesma mensagem para senha errada e e-mail inexistente', async () => {
+      const a = await http()
+        .post('/api/auth/login')
+        .send({ email: ana.email, password: 'errada123' })
+        .expect(401);
+      const b = await http()
+        .post('/api/auth/login')
+        .send({ email: 'ninguem@exemplo.com', password: 'errada123' })
+        .expect(401);
+      expect(a.body).toEqual(b.body);
+      expect(a.body.message).toBe('E-mail ou senha inválidos');
+    });
+
+    it('login, me, refresh e logout com cookie httpOnly', async () => {
+      const agent = request.agent(t.app.getHttpServer());
+
+      const login = await agent
+        .post('/api/auth/login')
+        .send({ email: ana.email, password: ana.password })
+        .expect(200);
+      const cookie = cookieOf(login)!;
+      expect(cookie).toMatch(/HttpOnly/i);
+      expect(cookie).toContain('Path=/api/auth');
+      expect(cookie).toMatch(/SameSite=Lax/i);
+      expect(login.body.user).toMatchObject({ email: ana.email, fleet: { name: 'Frota de Ana' } });
+      expect(login.body).not.toHaveProperty('refreshToken');
+
+      const me = await agent
+        .get('/api/auth/me')
+        .set('Authorization', `Bearer ${login.body.accessToken}`)
+        .expect(200);
+      expect(me.body.name).toBe('Ana');
+
+      const refreshed = await agent.post('/api/auth/refresh').expect(200);
+      expect(cookieOf(refreshed)).not.toBe(cookie);
+
+      await agent.post('/api/auth/logout').expect(204);
+      const after = await agent.post('/api/auth/refresh').expect(401);
+      expect(after.body.code).toBe('INVALID_SESSION');
+    });
+
+    it('refresh sem cookie responde 401 e limpa o cookie', async () => {
+      const res = await http().post('/api/auth/refresh').expect(401);
+      expect(cookieOf(res)).toMatch(/rt=;/);
+    });
+
+    it('conta pendente com senha certa recebe 403 EMAIL_NOT_CONFIRMED', async () => {
+      await http()
+        .post('/api/auth/register')
+        .send({ name: 'Bia', email: 'bia@exemplo.com', password: 'segredo123' })
+        .expect(202);
+      const res = await http()
+        .post('/api/auth/login')
+        .send({ email: 'bia@exemplo.com', password: 'segredo123' })
+        .expect(403);
+      expect(res.body.code).toBe('EMAIL_NOT_CONFIRMED');
+    });
+  });
 });

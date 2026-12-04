@@ -8,6 +8,9 @@ const token = z.string().min(1).max(200);
 export const RegisterBody = z.object({ name: z.string().max(200), email, password });
 export type RegisterBody = z.infer<typeof RegisterBody>;
 
+export const LoginBody = z.object({ email, password });
+export type LoginBody = z.infer<typeof LoginBody>;
+
 export const TokenBody = z.object({ token });
 export type TokenBody = z.infer<typeof TokenBody>;
 
