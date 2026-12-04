@@ -1,4 +1,3 @@
-// As tabelas entram a partir da feature 002-identidade, cada uma com sua migration.
 generator client {
   provider            = "prisma-client"
   output              = "../src/generated/prisma"
@@ -8,4 +7,84 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  OWNER
+  DRIVER
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+}
+
+enum AuthTokenType {
+  CONFIRM_EMAIL
+  RESET_PASSWORD
+  INVITE
+}
+
+model User {
+  id           String     @id @db.Uuid
+  name         String
+  email        String     @unique
+  passwordHash String?    @map("password_hash")
+  role         Role
+  status       UserStatus
+  fleetId      String?    @map("fleet_id") @db.Uuid
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  fleet         Fleet?         @relation("FleetMembers", fields: [fleetId], references: [id], onDelete: Cascade)
+  ownedFleet    Fleet?         @relation("FleetOwner")
+  authTokens    AuthToken[]
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+model Fleet {
+  id        String   @id @db.Uuid
+  name      String
+  ownerId   String   @unique @map("owner_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  owner   User   @relation("FleetOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members User[] @relation("FleetMembers")
+
+  @@map("fleets")
+}
+
+model AuthToken {
+  id        String        @id @db.Uuid
+  userId    String        @map("user_id") @db.Uuid
+  type      AuthTokenType
+  tokenHash String        @unique @map("token_hash")
+  expiresAt DateTime      @map("expires_at")
+  usedAt    DateTime?     @map("used_at")
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@map("auth_tokens")
+}
+
+model RefreshToken {
+  id           String    @id @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  tokenHash    String    @map("token_hash")
+  expiresAt    DateTime  @map("expires_at")
+  revokedAt    DateTime? @map("revoked_at")
+  replacedById String?   @map("replaced_by_id") @db.Uuid
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
 }
