@@ -2,6 +2,7 @@ import { Module, type Provider } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtModule, JwtService } from '@nestjs/jwt';
+import { RolesGuard } from '../../../shared/infrastructure/http/roles.guard.js';
 import { CLOCK } from '../../../shared/application/ports/clock.js';
 import { ID_GENERATOR } from '../../../shared/application/ports/id-generator.js';
 import type { Env } from '../../../shared/infrastructure/config.js';
@@ -143,6 +144,8 @@ const useCaseProviders: Provider[] = useCases.map((UseCase) => ({
     depsProvider,
     ...useCaseProviders,
     { provide: APP_GUARD, useClass: JwtAuthGuard },
+    // roda depois do JWT, que põe o actor na requisição
+    { provide: APP_GUARD, useClass: RolesGuard },
   ],
 })
 export class IdentityModule {}
