@@ -13,22 +13,24 @@ export class SafeMailSender implements MailSender {
     private readonly retryDelayMs = 1000,
   ) {}
 
-  async send(msg: MailMessage): Promise<void> {
+  /** `true` se entregou; `false` se esgotou as tentativas. Nunca rejeita. */
+  async send(msg: MailMessage): Promise<boolean> {
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
         await this.inner.send(msg);
         this.logger.log(`Enviado "${msg.subject}" para ${msg.to}`);
-        return;
+        return true;
       } catch (error) {
         const reason = describe(error);
         if (attempt === 2) {
           this.logger.error(`Falha ao enviar "${msg.subject}" para ${msg.to}: ${reason}`);
-          return;
+          return false;
         }
         this.logger.warn(`Tentativa ${attempt} falhou (${reason}); tentando de novo`);
         await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs));
       }
     }
+    return false;
   }
 }
 

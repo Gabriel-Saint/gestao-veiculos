@@ -30,6 +30,15 @@ export class InMemoryUserRepository implements UserRepository {
   async findFleetName(fleetId: string) {
     return this.fleets.get(fleetId)?.name ?? null;
   }
+
+  async listActiveOwners() {
+    return [...this.fleets.values()].flatMap((f) => {
+      const u = this.users.get(f.ownerId);
+      return u && u.role === 'OWNER' && u.status === 'ACTIVE'
+        ? [{ userId: u.id, name: u.name, email: u.email, fleetId: f.id, fleetName: f.name }]
+        : [];
+    });
+  }
 }
 
 const clone = (u: User) =>

@@ -8,15 +8,15 @@ describe('SafeMailSender', () => {
     const fake = new FakeMailSender();
     fake.failNext = true;
 
-    await new SafeMailSender(fake, 0).send(msg);
+    await expect(new SafeMailSender(fake, 0).send(msg)).resolves.toBe(true);
 
     expect(fake.sent).toEqual([msg]);
   });
 
-  it('nunca rejeita, mesmo falhando sempre, e tenta exatamente 2 vezes', async () => {
+  it('nunca rejeita (devolve false), mesmo falhando sempre, e tenta exatamente 2 vezes', async () => {
     const failing = { send: vi.fn().mockRejectedValue(new Error('SMTP fora do ar')) };
 
-    await expect(new SafeMailSender(failing, 0).send(msg)).resolves.toBeUndefined();
+    await expect(new SafeMailSender(failing, 0).send(msg)).resolves.toBe(false);
     expect(failing.send).toHaveBeenCalledTimes(2);
   });
 

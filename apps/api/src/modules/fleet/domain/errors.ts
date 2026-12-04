@@ -43,6 +43,32 @@ export const FleetErrors = {
     new DomainError('DRIVER_NOT_FOUND', 'Motorista não encontrado', 'not_found'),
   driverAlreadyActive: () =>
     new DomainError('DRIVER_ALREADY_ACTIVE', 'Este motorista já aceitou o convite', 'conflict'),
+  invalidInterval: () =>
+    new DomainError(
+      'INVALID_INTERVAL',
+      'O intervalo deve ser entre 500 e 200.000 km',
+      'validation',
+    ),
+  invalidDoneKm: (min: number, max: number) =>
+    new DomainError(
+      'INVALID_DONE_KM',
+      `A quilometragem da execução deve ficar entre ${formatKm(min)} e ${formatKm(max)}`,
+      'validation',
+    ),
+  invalidDoneDate: () =>
+    new DomainError(
+      'INVALID_DONE_DATE',
+      'A data da execução deve ser válida e não pode ser no futuro',
+      'validation',
+    ),
+  planTypeTaken: (name: string) =>
+    new DomainError(
+      'PLAN_TYPE_TAKEN',
+      `Este veículo já tem um plano de ${name.toLowerCase()}`,
+      'conflict',
+    ),
+  planNotFound: () =>
+    new DomainError('PLAN_NOT_FOUND', 'Plano de manutenção não encontrado', 'not_found'),
   sessionEnded: () =>
     new DomainError('SESSION_ENDED', 'Sessão expirada. Entre de novo.', 'unauthorized'),
 };

@@ -18,6 +18,12 @@ import { RemoveDriver } from '../application/use-cases/remove-driver.js';
 import { ResendInvite } from '../application/use-cases/resend-invite.js';
 import { UpdateDriver } from '../application/use-cases/update-driver.js';
 import { DriversController } from './http/drivers.controller.js';
+import { MaintenanceController } from './http/maintenance.controller.js';
+import { PrismaMaintenancePlanRepository } from './persistence/prisma-maintenance-plan.repository.js';
+import {
+  MAINTENANCE_PLAN_REPOSITORY,
+  type MaintenancePlanRepository,
+} from '../application/ports/maintenance-plan-repository.js';
 import { PrismaDriverRepository } from './persistence/prisma-driver.repository.js';
 import {
   VEHICLE_REPOSITORY,
@@ -35,14 +41,22 @@ import { PrismaVehicleRepository } from './persistence/prisma-vehicle.repository
 
 const depsProvider: Provider = {
   provide: FLEET_DEPS,
-  inject: [VEHICLE_REPOSITORY, DRIVER_REPOSITORY, DRIVER_INVITATIONS, CLOCK, ID_GENERATOR],
+  inject: [
+    VEHICLE_REPOSITORY,
+    DRIVER_REPOSITORY,
+    DRIVER_INVITATIONS,
+    MAINTENANCE_PLAN_REPOSITORY,
+    CLOCK,
+    ID_GENERATOR,
+  ],
   useFactory: (
     vehicles: VehicleRepository,
     drivers: DriverRepository,
     invitations: DriverInvitations,
+    plans: MaintenancePlanRepository,
     clock: Clock,
     ids: IdGenerator,
-  ): FleetDeps => ({ vehicles, drivers, invitations, clock, ids }),
+  ): FleetDeps => ({ vehicles, drivers, invitations, plans, clock, ids }),
 };
 
 const useCases = [
@@ -63,10 +77,11 @@ const useCases = [
 
 @Module({
   imports: [IdentityModule],
-  controllers: [VehiclesController, DriversController],
+  controllers: [VehiclesController, DriversController, MaintenanceController],
   providers: [
     { provide: VEHICLE_REPOSITORY, useClass: PrismaVehicleRepository },
     { provide: DRIVER_REPOSITORY, useClass: PrismaDriverRepository },
+    { provide: MAINTENANCE_PLAN_REPOSITORY, useClass: PrismaMaintenancePlanRepository },
     depsProvider,
     ...useCases.map((UseCase): Provider => ({
       provide: UseCase,
@@ -74,5 +89,6 @@ const useCases = [
       useFactory: (deps: FleetDeps) => new UseCase(deps),
     })),
   ],
+  exports: [VEHICLE_REPOSITORY, DRIVER_REPOSITORY, MAINTENANCE_PLAN_REPOSITORY],
 })
 export class FleetModule {}

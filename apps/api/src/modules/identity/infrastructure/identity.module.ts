@@ -156,6 +156,6 @@ const useCaseProviders: Provider[] = useCases.map((UseCase) => ({
     // roda depois do JWT, que põe o actor na requisição
     { provide: APP_GUARD, useClass: RolesGuard },
   ],
-  exports: [DRIVER_INVITATIONS],
+  exports: [DRIVER_INVITATIONS, USER_REPOSITORY],
 })
 export class IdentityModule {}

@@ -53,6 +53,32 @@ export class PrismaUserRepository implements UserRepository {
     });
     return fleet?.name ?? null;
   }
+
+  async listActiveOwners() {
+    const rows = await this.prisma.user.findMany({
+      where: { role: 'OWNER', status: 'ACTIVE', ownedFleet: { isNot: null } },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        ownedFleet: { select: { id: true, name: true } },
+      },
+      orderBy: { createdAt: 'asc' },
+    });
+    return rows.flatMap((r) =>
+      r.ownedFleet
+        ? [
+            {
+              userId: r.id,
+              name: r.name,
+              email: r.email,
+              fleetId: r.ownedFleet.id,
+              fleetName: r.ownedFleet.name,
+            },
+          ]
+        : [],
+    );
+  }
 }
 
 function toDomain(row: UserRow): User {

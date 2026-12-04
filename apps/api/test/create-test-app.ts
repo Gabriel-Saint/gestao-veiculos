@@ -5,6 +5,7 @@ import type { InMemorySessionRepository } from '../src/modules/identity/testing/
 import type { InMemoryUserRepository } from '../src/modules/identity/testing/in-memory-user.repository.js';
 import type { InMemoryVehicleRepository } from '../src/modules/fleet/testing/in-memory-vehicle.repository.js';
 import type { InMemoryDriverRepository } from '../src/modules/fleet/testing/in-memory-driver.repository.js';
+import type { InMemoryMaintenancePlanRepository } from '../src/modules/fleet/testing/in-memory-maintenance-plan.repository.js';
 import type { Actor } from '../src/shared/application/actor.js';
 
 export interface TestApp {
@@ -15,6 +16,7 @@ export interface TestApp {
   sessions: InMemorySessionRepository;
   vehicles: InMemoryVehicleRepository;
   drivers: InMemoryDriverRepository;
+  plans: InMemoryMaintenancePlanRepository;
   /** Access token válido para qualquer ator (ex.: um motorista, que ainda não tem cadastro). */
   tokenFor(actor: Actor): string;
 }
@@ -53,6 +55,10 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
     await import('../src/modules/fleet/application/ports/driver-repository.js');
   const { InMemoryDriverRepository } =
     await import('../src/modules/fleet/testing/in-memory-driver.repository.js');
+  const { MAINTENANCE_PLAN_REPOSITORY } =
+    await import('../src/modules/fleet/application/ports/maintenance-plan-repository.js');
+  const { InMemoryMaintenancePlanRepository } =
+    await import('../src/modules/fleet/testing/in-memory-maintenance-plan.repository.js');
   const { User } = await import('../src/modules/identity/domain/user.js');
   const { JwtService } = await import('@nestjs/jwt');
 
@@ -96,6 +102,7 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
     statusOf: (userId) => users.users.get(userId)?.status,
   });
   vehicles.assignedUsers = (vehicleId) => drivers.assignedUsers(vehicleId);
+  const plans = new InMemoryMaintenancePlanRepository(vehicles);
   const prisma = {
     $queryRaw: vi.fn().mockResolvedValue([{ '?column?': 1 }]),
     $disconnect: vi.fn(),
@@ -117,6 +124,8 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
     .useValue(vehicles)
     .overrideProvider(DRIVER_REPOSITORY)
     .useValue(drivers)
+    .overrideProvider(MAINTENANCE_PLAN_REPOSITORY)
+    .useValue(plans)
     .compile();
 
   const app = moduleRef.createNestApplication({ logger: false });
@@ -125,7 +134,7 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
   const jwt = app.get(JwtService);
   const tokenFor = (a: Actor) =>
     jwt.sign({ sub: a.userId, role: a.role, fleetId: a.fleetId, sid: a.sessionId });
-  return { app, mail, prisma, users, sessions, vehicles, drivers, tokenFor };
+  return { app, mail, prisma, users, sessions, vehicles, drivers, plans, tokenFor };
 }
 
 function props(u: {

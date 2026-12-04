@@ -4,13 +4,17 @@ import type { MailMessage, MailSender } from '../application/ports/mail-sender.j
 export class FakeMailSender implements MailSender {
   readonly sent: MailMessage[] = [];
   failNext = false;
+  /** Simula o `SafeMailSender` esgotando as tentativas: devolve `false` sem guardar. */
+  refuse = false;
 
-  async send(msg: MailMessage): Promise<void> {
+  async send(msg: MailMessage): Promise<boolean> {
     if (this.failNext) {
       this.failNext = false;
       throw new Error('falha simulada de envio');
     }
+    if (this.refuse) return false;
     this.sent.push(msg);
+    return true;
   }
 
   last(): MailMessage | undefined {

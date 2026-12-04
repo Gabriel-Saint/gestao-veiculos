@@ -6,7 +6,8 @@ export interface MailMessage {
 }
 
 export interface MailSender {
-  send(msg: MailMessage): Promise<void>;
+  /** `false` = não entregou (quem decora com retentativas informa a falha em vez de lançar). */
+  send(msg: MailMessage): Promise<boolean | void>;
 }
 
 export const MAIL_SENDER = Symbol('MailSender');

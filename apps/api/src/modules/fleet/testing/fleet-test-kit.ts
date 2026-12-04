@@ -3,6 +3,7 @@ import { FixedClock } from '../../../shared/testing/fixed-clock.js';
 import { SequentialIds } from '../../../shared/testing/sequential-ids.js';
 import { FakeDriverInvitations } from './fake-driver-invitations.js';
 import { InMemoryDriverRepository } from './in-memory-driver.repository.js';
+import { InMemoryMaintenancePlanRepository } from './in-memory-maintenance-plan.repository.js';
 import { InMemoryVehicleRepository } from './in-memory-vehicle.repository.js';
 
 export const donoA: Actor = {
@@ -42,6 +43,7 @@ export function fleetTestKit(now = '2026-12-04T15:00:00Z') {
     vehicles,
     drivers,
     invitations: new FakeDriverInvitations(),
+    plans: new InMemoryMaintenancePlanRepository(vehicles),
   };
 }
 
