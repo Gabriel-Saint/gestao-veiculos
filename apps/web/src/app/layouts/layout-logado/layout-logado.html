@@ -3,6 +3,12 @@
   <a class="titulo" routerLink="/painel"
     >{{ auth.usuario()?.fleet?.name ?? 'Gestão de Veículos' }}</a
   >
+  <nav class="nav">
+    <a mat-button routerLink="/veiculos" routerLinkActive="ativo">
+      <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+      Veículos
+    </a>
+  </nav>
   <span class="espaco"></span>
   <button mat-button [matMenuTriggerFor]="menuUsuario" aria-label="Menu do usuário">
     <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>

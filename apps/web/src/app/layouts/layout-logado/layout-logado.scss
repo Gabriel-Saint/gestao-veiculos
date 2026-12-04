@@ -9,6 +9,14 @@ mat-toolbar {
   text-decoration: none;
 }
 
+.nav {
+  margin-left: 16px;
+
+  .ativo {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+}
+
 .espaco {
   flex: 1;
 }
