@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { validateEnv } from './shared/infrastructure/config.js';
 import { IdentityModule } from './modules/identity/infrastructure/identity.module.js';
 import { MailModule } from './modules/mail/infrastructure/mail.module.js';
+import { validateEnv } from './shared/infrastructure/config.js';
 import { SharedModule } from './shared/infrastructure/shared.module.js';
 
 @Module({
@@ -10,6 +10,7 @@ import { SharedModule } from './shared/infrastructure/shared.module.js';
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     SharedModule,
     MailModule,
+    IdentityModule,
   ],
 })
 export class AppModule {}

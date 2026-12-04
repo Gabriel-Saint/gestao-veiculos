@@ -71,15 +71,15 @@ US4 = alterar senha logado.
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T019 [P] [US1] Testar `RegisterOwner` em `api/modules/identity/application/use-cases/register-owner.spec.ts`: e-mail novo cria usuário `PENDING` + frota "Frota de {nome}" e envia "Confirme seu e-mail" com link `APP_URL/confirmar-email?token=`; e-mail de conta pendente reenvia confirmação e invalida o token anterior; e-mail de conta ativa envia "Você já tem uma conta" e não cria nada; senha fraca → `WEAK_PASSWORD`; e-mail com maiúsculas é o mesmo
-- [ ] T020 [P] [US1] Testar `ConfirmEmail` em `confirm-email.spec.ts`: token válido ativa a conta e marca uso; token usado, expirado (24 h + 1 s no `FixedClock`), inexistente ou de outro tipo → `INVALID_TOKEN`
-- [ ] T021 [P] [US1] Testar `ResendConfirmation` em `resend-confirmation.spec.ts`: conta pendente recebe novo link e o antigo deixa de valer; conta ativa ou inexistente não recebe nada e o caso de uso não lança
+- [x] T019 [P] [US1] Testar `RegisterOwner` em `api/modules/identity/application/use-cases/register-owner.spec.ts`: e-mail novo cria usuário `PENDING` + frota "Frota de {nome}" e envia "Confirme seu e-mail" com link `APP_URL/confirmar-email?token=`; e-mail de conta pendente reenvia confirmação e invalida o token anterior; e-mail de conta ativa envia "Você já tem uma conta" e não cria nada; senha fraca → `WEAK_PASSWORD`; e-mail com maiúsculas é o mesmo
+- [x] T020 [P] [US1] Testar `ConfirmEmail` em `confirm-email.spec.ts`: token válido ativa a conta e marca uso; token usado, expirado (24 h + 1 s no `FixedClock`), inexistente ou de outro tipo → `INVALID_TOKEN`
+- [x] T021 [P] [US1] Testar `ResendConfirmation` em `resend-confirmation.spec.ts`: conta pendente recebe novo link e o antigo deixa de valer; conta ativa ou inexistente não recebe nada e o caso de uso não lança
 
 ### Implementation for User Story 1
 
-- [ ] T022 [US1] Implementar `RegisterOwner`, `ConfirmEmail` e `ResendConfirmation` em `api/modules/identity/application/use-cases/` até T019–T021 passarem
-- [ ] T023 [US1] Criar os schemas Zod `RegisterBody` (`name` 1–100 trim, `email`, `password`), `ConfirmEmailBody`, `EmailBody` em `api/modules/identity/infrastructure/http/auth.schemas.ts` e as rotas `POST /auth/register` (202), `/auth/confirm-email` (200), `/auth/resend-confirmation` (202) em `auth.controller.ts`, todas `@Public()`
-- [ ] T024 [US1] Criar `apps/api/test/auth.e2e-spec.ts` (app com repositórios em memória e `FakeMailSender` via `overrideProvider`) cobrindo register 202 com a mesma mensagem para e-mail novo e existente, confirm-email 200/400 e resend 202
+- [x] T022 [US1] Implementar `RegisterOwner`, `ConfirmEmail` e `ResendConfirmation` em `api/modules/identity/application/use-cases/` até T019–T021 passarem
+- [x] T023 [US1] Criar os schemas Zod `RegisterBody` (`name` 1–100 trim, `email`, `password`), `ConfirmEmailBody`, `EmailBody` em `api/modules/identity/infrastructure/http/auth.schemas.ts` e as rotas `POST /auth/register` (202), `/auth/confirm-email` (200), `/auth/resend-confirmation` (202) em `auth.controller.ts`, todas `@Public()`
+- [x] T024 [US1] Criar `apps/api/test/auth.e2e-spec.ts` (app com repositórios em memória e `FakeMailSender` via `overrideProvider`) cobrindo register 202 com a mesma mensagem para e-mail novo e existente, confirm-email 200/400 e resend 202
 - [ ] T025 [P] [US1] Criar `web/models/usuario.model.ts` (`Usuario`, `Sessao` do contrato) e `web/validators/senha-forte.validator.ts` (≥ 8, letra e número; erros `minlength`/`semLetra`/`semNumero`) + `senhasIguais` com teste `senha-forte.validator.spec.ts`
 - [ ] T026 [P] [US1] Criar `web/components/campo-senha/` (mat-form-field com botão mostrar/ocultar e dica da regra, `input()`/`model()`, `OnPush`)
 - [ ] T027 [US1] Criar `web/services/auth.service.ts` com `cadastrar`, `confirmarEmail`, `reenviarConfirmacao` (HttpClient, `firstValueFrom`)
