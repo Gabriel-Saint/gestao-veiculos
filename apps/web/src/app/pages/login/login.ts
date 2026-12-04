@@ -10,8 +10,8 @@ import { codigoDoErro, mensagemDoErro } from '../../services/api-erro';
 import { AuthService } from '../../services/auth.service';
 
 /** Só aceita caminhos internos, para o `returnUrl` não virar redirecionamento aberto. */
-function destinoSeguro(url: string | undefined): string {
-  return url && url.startsWith('/') && !url.startsWith('//') ? url : '/painel';
+function destinoSeguro(url: string | undefined, padrao: string): string {
+  return url && url.startsWith('/') && !url.startsWith('//') ? url : padrao;
 }
 
 @Component({
@@ -56,7 +56,7 @@ export class Login {
     this.reenvio.set(null);
     try {
       await this.auth.entrar(email, senha);
-      await this.router.navigateByUrl(destinoSeguro(this.returnUrl()));
+      await this.router.navigateByUrl(destinoSeguro(this.returnUrl(), this.auth.inicio()));
     } catch (e) {
       this.naoConfirmado.set(codigoDoErro(e) === 'EMAIL_NOT_CONFIRMED');
       this.erro.set(mensagemDoErro(e));
