@@ -1,0 +1,15 @@
+mat-card {
+  width: min(480px, 100%);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-primary);
+
+  &.ruim {
+    color: var(--mat-sys-error);
+  }
+}

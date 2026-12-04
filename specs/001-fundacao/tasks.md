@@ -98,18 +98,18 @@ comando, US3 = padrão de commits).
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T032 [P] [US2] Testar o health em `apps/api/test/health.e2e-spec.ts` com `PrismaService` simulado: `$queryRaw` resolve → 200 `{ status: 'ok', database: 'up' }`; rejeita → 503 `{ status: 'degraded', database: 'down' }`
-- [ ] T033 [P] [US2] Testar a página inicial em `apps/web/src/app/pages/inicio/inicio.spec.ts` com `provideHttpClientTesting`: renderiza "API: ok · banco: up" para a resposta 200 e uma mensagem de indisponível para o erro
+- [x] T032 [P] [US2] Testar o health em `apps/api/test/health.e2e-spec.ts` com `PrismaService` simulado: `$queryRaw` resolve → 200 `{ status: 'ok', database: 'up' }`; rejeita → 503 `{ status: 'degraded', database: 'down' }`
+- [x] T033 [P] [US2] Testar a página inicial em `apps/web/src/app/pages/inicio/inicio.spec.ts` com `provideHttpClientTesting`: renderiza "API: ok · banco: up" para a resposta 200 e uma mensagem de indisponível para o erro
 
 ### Implementation for User Story 2
 
-- [ ] T034 [US2] Implementar `HealthController` (`GET /health`, roda `SELECT 1` via `PrismaService.$queryRaw`, devolve 200 ou 503 conforme `contracts/http-api.md`) em `apps/api/src/shared/infrastructure/health.controller.ts` e registrar no `SharedModule`
-- [ ] T035 [P] [US2] Criar a interface `Saude` (`status: 'ok' | 'degraded'`, `database: 'up' | 'down'`) em `apps/web/src/app/models/saude.model.ts`
-- [ ] T036 [US2] Criar `SaudeService` com `httpResource<Saude>(() => '/api/health')` em `apps/web/src/app/services/saude.service.ts`
-- [ ] T037 [US2] Criar a página `inicio` (`mat-card`, `@if`/`@else` para carregando, ok e erro, `OnPush`) em `apps/web/src/app/pages/inicio/inicio.ts` e `inicio.html`
-- [ ] T038 [US2] Configurar as rotas com lazy loading (`''` → `layout-publico` com filho `inicio` via `loadComponent`) em `apps/web/src/app/app.routes.ts`
-- [ ] T046 [P] [US2] Criar `apps/api/vitest.config.e2e-db.ts` (inclui `**/*.db-e2e-spec.ts` e carrega `apps/api/.env.test`), `apps/api/.env.test.example` com `DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos_test` e o script `test:e2e:db` em `apps/api/package.json`; ignorar `*.db-e2e-spec.ts` em `apps/api/vitest.config.e2e.ts`
-- [ ] T047 [US2] Testar `GET /api/health` contra o banco real em `apps/api/test/health.db-e2e-spec.ts`: 200 `{ status: 'ok', database: 'up' }` (depende de T034 e T046; princípio V)
+- [x] T034 [US2] Implementar `HealthController` (`GET /health`, roda `SELECT 1` via `PrismaService.$queryRaw`, devolve 200 ou 503 conforme `contracts/http-api.md`) em `apps/api/src/shared/infrastructure/health.controller.ts` e registrar no `SharedModule`
+- [x] T035 [P] [US2] Criar a interface `Saude` (`status: 'ok' | 'degraded'`, `database: 'up' | 'down'`) em `apps/web/src/app/models/saude.model.ts`
+- [x] T036 [US2] Criar `SaudeService` com `httpResource<Saude>(() => '/api/health')` em `apps/web/src/app/services/saude.service.ts`
+- [x] T037 [US2] Criar a página `inicio` (`mat-card`, `@if`/`@else` para carregando, ok e erro, `OnPush`) em `apps/web/src/app/pages/inicio/inicio.ts` e `inicio.html`
+- [x] T038 [US2] Configurar as rotas com lazy loading (`''` → `layout-publico` com filho `inicio` via `loadComponent`) em `apps/web/src/app/app.routes.ts`
+- [x] T046 [P] [US2] Criar `apps/api/vitest.config.e2e-db.ts` (inclui `**/*.db-e2e-spec.ts` e carrega `apps/api/.env.test`), `apps/api/.env.test.example` com `DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos_test` e o script `test:e2e:db` em `apps/api/package.json`; ignorar `*.db-e2e-spec.ts` em `apps/api/vitest.config.e2e.ts`
+- [x] T047 [US2] Testar `GET /api/health` contra o banco real em `apps/api/test/health.db-e2e-spec.ts`: 200 `{ status: 'ok', database: 'up' }` (depende de T034 e T046; princípio V)
 
 **Checkpoint**: US1 e US2 funcionam juntas; `npm run dev` mostra a tela inicial com o estado da API.
 

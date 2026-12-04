@@ -1,0 +1,23 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>Bem-vindo</mat-card-title>
+    <mat-card-subtitle>Ambiente local do Gestão de Veículos</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    @if (saude.carregando()) {
+    <mat-spinner diameter="24" aria-label="Verificando a API" />
+    } @else if (saude.saude(); as s) {
+    <p class="status" [class.ruim]="s.database === 'down'">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        {{ s.database === 'up' ? 'check_circle' : 'error' }}
+      </span>
+      API: ok · banco: {{ s.database }}
+    </p>
+    } @else {
+    <p class="status ruim">
+      <span class="material-symbols-outlined" aria-hidden="true">cloud_off</span>
+      API indisponível. Rode <code>npm run dev:api</code>.
+    </p>
+    }
+  </mat-card-content>
+</mat-card>
