@@ -29,4 +29,4 @@ npm run test:e2e:db -w api    # banco _test: placa única e leituras concorrente
 
 ## Validação
 
-_A preencher na execução (T-final de `tasks.md`)._
+_A preencher na execução da T040 de `tasks.md`._
