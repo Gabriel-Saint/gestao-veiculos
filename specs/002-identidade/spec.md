@@ -225,9 +225,8 @@ o atual continua conectado e o aviso chega por e-mail.
 
 - Stack e regras de segurança seguem a constituição (v1.0.1): argon2, tokens guardados como hash, JWT de
   acesso curto + refresh em cookie httpOnly, Zod, Angular Material, e-mail só pela porta da 001.
-- O link de e-mail aponta para a interface (`APP_URL`), que envia o token ao servidor; a confirmação acontece
-  quando a tela de confirmação carrega e chama o servidor (não há pré-visualização que consuma tokens, porque
-  a abertura do link só carrega a interface).
+- O link de e-mail aponta para a interface (`APP_URL`), que mostra um botão "Confirmar e-mail"; só o clique
+  envia o token ao servidor, assim programas que abrem links automaticamente não consomem a confirmação.
 - Limitação de tentativas (rate limiting) e bloqueio de conta ficam fora desta etapa; o projeto roda local.
 - Convite e aceite de motorista, e o papel motorista em uso, ficam para a 004; a tabela de usuários já
   comporta os dois papéis.
