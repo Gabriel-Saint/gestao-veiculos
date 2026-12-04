@@ -24,6 +24,7 @@ import {
   type DadosExclusao,
 } from '../../components/confirmar-exclusao/confirmar-exclusao';
 import { EstadoDocumento } from '../../components/estado-documento/estado-documento';
+import { PlanosManutencao } from '../../components/planos-manutencao/planos-manutencao';
 import { type Leitura, NOME_DOCUMENTO } from '../../models/veiculo.model';
 import { codigoDoErro, mensagemDoErro } from '../../services/api-erro';
 import { AuthService } from '../../services/auth.service';
@@ -42,6 +43,7 @@ import { VeiculosService } from '../../services/veiculos.service';
     MatInputModule,
     MatProgressBarModule,
     EstadoDocumento,
+    PlanosManutencao,
   ],
   templateUrl: './veiculo-detalhe.html',
   styleUrl: './veiculo-detalhe.scss',

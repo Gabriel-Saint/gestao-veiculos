@@ -2,7 +2,7 @@ import { registerLocaleData } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import localePt from '@angular/common/locales/pt';
-import { LOCALE_ID, signal } from '@angular/core';
+import { Component, input, LOCALE_ID, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
 import { provideRouter, Router } from '@angular/router';
@@ -10,7 +10,15 @@ import { of } from 'rxjs';
 import type { Papel } from '../../models/usuario.model';
 import type { VeiculoDetalhe as Detalhe } from '../../models/veiculo.model';
 import { AuthService } from '../../services/auth.service';
+import { PlanosManutencao } from '../../components/planos-manutencao/planos-manutencao';
 import { VeiculoDetalhe } from './veiculo-detalhe';
+
+/** O cartão de manutenção tem os próprios testes. */
+@Component({ selector: 'app-planos-manutencao', template: '' })
+class PlanosFalsos {
+  readonly veiculoId = input<string>();
+  readonly kmAtual = input<number>();
+}
 
 registerLocaleData(localePt);
 
@@ -59,6 +67,10 @@ describe('VeiculoDetalhe', () => {
         { provide: LOCALE_ID, useValue: 'pt-BR' },
         { provide: AuthService, useValue: { papel } },
       ],
+    });
+    TestBed.overrideComponent(VeiculoDetalhe, {
+      remove: { imports: [PlanosManutencao] },
+      add: { imports: [PlanosFalsos] },
     });
     api = TestBed.inject(HttpTestingController);
   });
@@ -192,6 +204,7 @@ describe('VeiculoDetalhe', () => {
     const el: HTMLElement = (await abrir()).nativeElement;
     expect(el.textContent).toContain('Motoristas');
     expect(el.textContent).toContain('Carlos');
+    expect(el.querySelector('app-planos-manutencao')).toBeTruthy();
   });
 
   it('motorista não vê editar, excluir, vencimentos nem motoristas e volta para "Meus veículos"', async () => {
@@ -204,6 +217,7 @@ describe('VeiculoDetalhe', () => {
     expect(el.textContent).not.toContain('Excluir');
     expect(el.textContent).not.toContain('Vencimentos');
     expect(el.textContent).not.toContain('Motoristas');
+    expect(el.querySelector('app-planos-manutencao')).toBeNull();
     expect(el.querySelector('a.voltar')!.getAttribute('href')).toBe('/meus-veiculos');
   });
 });
