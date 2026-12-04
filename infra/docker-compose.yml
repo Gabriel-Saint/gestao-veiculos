@@ -1,0 +1,9 @@
+# Único container novo do projeto. O Postgres é o container que já existe na máquina.
+services:
+  mailpit:
+    image: axllent/mailpit
+    container_name: mailpit
+    restart: unless-stopped
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # painel web e API REST
