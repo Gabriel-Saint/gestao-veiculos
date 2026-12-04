@@ -64,9 +64,9 @@ não derruba nada.
 
 **Independent Test**: `git grep` não acha chaves; `.env.example` com campos vazios.
 
-- [ ] T007 [P] [US2] Atualizar `apps/api/.env.example` (`MAIL_DRIVER` `smtp | ses`, `AWS_REGION=us-east-2`,
+- [x] T007 [P] [US2] Atualizar `apps/api/.env.example` (`MAIL_DRIVER` `smtp | ses`, `AWS_REGION=us-east-2`,
       `AWS_ACCESS_KEY_ID=`, `AWS_SECRET_ACCESS_KEY=` vazios) e conferir `.env` no `.gitignore`
-- [ ] T008 [US2] README: seção "Ligar o envio real (SES)" com política IAM mínima (`ses:SendEmail`),
+- [x] T008 [US2] README: seção "Ligar o envio real (SES)" com política IAM mínima (`ses:SendEmail`),
       verificação do domínio, `.env`, teste com o simulador (`success@`, `bounce@`, `complaint@`) e com o
       próprio e-mail, critério de pronto e volta para `smtp`
 
