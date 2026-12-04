@@ -41,7 +41,7 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 - [x] T010 Criar `api/modules/fleet/testing/in-memory-vehicle.repository.ts` (filtra por `fleetId`, simula `PLATE_TAKEN` e o `UPDATE` condicional do hodômetro, resolve o nome do autor por um mapa `userNames`) e `fleet-test-kit.ts` (`FixedClock` em 2026-12-04T15:00:00Z, `SequentialIds`, repositório, duas frotas `fleet-a`/`fleet-b` e atores `donoA`/`donoB`)
 - [x] T011 Criar `api/modules/fleet/infrastructure/persistence/prisma-vehicle.repository.ts` (`create` em transação com a 1ª leitura; `P2002` → `PLATE_TAKEN`; `recordReading` com `updateMany({ where: { id, fleetId, currentKm: { lt: km } } })` + insert na mesma transação, 0 linhas → relê e lança `KM_NOT_INCREASING`; `listReadings` com `include` do autor, `orderBy km desc`, cursor `km < beforeKm`)
 - [x] T012 Criar `api/modules/fleet/infrastructure/fleet.module.ts` (liga `VEHICLE_REPOSITORY` ao Prisma, `FLEET_DEPS` e os casos de uso), `http/vehicles.controller.ts` vazio com `@Controller('vehicles') @Roles('OWNER')` e `http/vehicles.schemas.ts`; importar em `api/app.module.ts`; em `apps/api/test/create-test-app.ts` sobrepor `VEHICLE_REPOSITORY` pelo em memória e expor `vehicles` e um helper `tokenFor(actor)` que assina um access token
-- [ ] T013 [P] Criar `web/models/veiculo.model.ts` (tipos do contrato), `web/pipes/placa.pipe.ts` (formata a placa digitada no campo e normaliza para a busca; a exibição usa o `plateDisplay` da API) e `web/validators/placa.validator.ts` (mesmas regras do `Plate`) com `placa.pipe.spec.ts` e `placa.validator.spec.ts`; adicionar o link "Veículos" na toolbar de `web/layouts/layout-logado/`
+- [x] T013 [P] Criar `web/models/veiculo.model.ts` (tipos do contrato), `web/pipes/placa.pipe.ts` (formata a placa digitada no campo e normaliza para a busca; a exibição usa o `plateDisplay` da API) e `web/validators/placa.validator.ts` (mesmas regras do `Plate`) com `placa.pipe.spec.ts` e `placa.validator.spec.ts`; adicionar o link "Veículos" na toolbar de `web/layouts/layout-logado/`
 
 **Checkpoint**: `npm test` passa; `/api/vehicles` existe, exige login e papel de dono.
 
@@ -57,9 +57,9 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 - [x] T015 [P] [US1] Testar `ListVehicles` em `list-vehicles.spec.ts`: só os da frota do ator, ordenados por placa, no formato `VehicleSummary`
 - [x] T016 [US1] Implementar `CreateVehicle` e `ListVehicles` em `api/modules/fleet/application/use-cases/` até T014–T015 passarem
 - [x] T017 [US1] Adicionar `CreateVehicleBody` (Zod `strict`: `plate`, `model`, `year` int, `currentKm` int, datas `"YYYY-MM-DD"` opcionais/nulas) e as rotas `GET /vehicles` (200) e `POST /vehicles` (201 `VehicleDetail`) em `vehicles.controller.ts`, com os casos em `apps/api/test/vehicles.e2e-spec.ts` (401 sem token, 201, 409 placa repetida, 400 corpo inválido)
-- [ ] T018 [P] [US1] Criar `web/components/campo-placa/` (input com `mat-form-field`, maiúsculas e hífen automático no formato antigo enquanto digita, erros do `placaValidator`) com `campo-placa.spec.ts`
-- [ ] T019 [US1] Criar `web/services/veiculos.service.ts` (`lista = httpResource<VeiculoResumo[]>('/api/vehicles')`, `criar(dados)`), `web/pages/veiculos/` (tabela com `plateDisplay`, modelo, ano, km `number`; busca por `signal` + `computed` sem acento por placa ou modelo; estado vazio com "Cadastrar o primeiro veículo"; `mat-progress-bar` enquanto carrega; botão "Novo veículo") com `veiculos.spec.ts`
-- [ ] T020 [US1] Criar `web/pages/veiculo-form/` no modo novo (placa, modelo, ano, km inicial, 3 datas opcionais com `matDatepicker`; 409 → erro no campo placa; salvar → `/veiculos/:id`) com `veiculo-form.spec.ts`, e as rotas `/veiculos` e `/veiculos/novo` no layout logado em `web/app.routes.ts`
+- [x] T018 [P] [US1] Criar `web/components/campo-placa/` (input com `mat-form-field`, maiúsculas e hífen automático no formato antigo enquanto digita, erros do `placaValidator`) com `campo-placa.spec.ts`
+- [x] T019 [US1] Criar `web/services/veiculos.service.ts` (`lista = httpResource<VeiculoResumo[]>('/api/vehicles')`, `criar(dados)`), `web/pages/veiculos/` (tabela com `plateDisplay`, modelo, ano, km `number`; busca por `signal` + `computed` sem acento por placa ou modelo; estado vazio com "Cadastrar o primeiro veículo"; `mat-progress-bar` enquanto carrega; botão "Novo veículo") com `veiculos.spec.ts`
+- [x] T020 [US1] Criar `web/pages/veiculo-form/` no modo novo (placa, modelo, ano, km inicial, 3 datas opcionais com `matDatepicker`; 409 → erro no campo placa; salvar → `/veiculos/:id`) com `veiculo-form.spec.ts`, e as rotas `/veiculos` e `/veiculos/novo` no layout logado em `web/app.routes.ts`
 
 **Checkpoint**: US1 funciona sozinha pela interface e pela API.
 
@@ -76,7 +76,7 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 - [x] T023 [US2] Implementar `GetVehicle`, `RecordOdometerReading` e `ListOdometerReadings` até T021–T022 passarem
 - [x] T024 [US2] Adicionar `GET /vehicles/:id` (com `UuidParamPipe`), `POST /vehicles/:id/odometer` (201) e `GET /vehicles/:id/odometer?beforeKm&limit` (limite 1..100, padrão 50) em `vehicles.controller.ts`, com os casos em `vehicles.e2e-spec.ts` (201, 422 `KM_NOT_INCREASING`, 404 id malformado)
 - [x] T025 [US2] Criar `apps/api/test/vehicles.db-e2e-spec.ts` (banco `_test`): dois donos reais via API; cadastro com placa repetida concorrente → um 201 e um 409; 10 leituras simultâneas crescentes no mesmo veículo → histórico estritamente crescente e `currentKm` = maior aceita; truncar `vehicles` e `odometer_readings` no `test/global-setup.db.ts`
-- [ ] T026 [US2] Criar `web/pages/veiculo-detalhe/` (dados, histórico com km, data/hora `date:'short'` e autor, "Ver mais" com `nextBeforeKm`, formulário "Registrar leitura" com mínimo sugerido = atual + 1 e erro 422 exibido) com `veiculo-detalhe.spec.ts`; adicionar `detalhe(id)` (`httpResource` reativo ao id), `registrarLeitura` e `maisLeituras` ao `VeiculosService`; rota `/veiculos/:id`
+- [x] T026 [US2] Criar `web/pages/veiculo-detalhe/` (dados, histórico com km, data/hora `date:'short'` e autor, "Ver mais" com `nextBeforeKm`, formulário "Registrar leitura" com mínimo sugerido = atual + 1 e erro 422 exibido) com `veiculo-detalhe.spec.ts`; adicionar `detalhe(id)` (`httpResource` reativo ao id), `registrarLeitura` e `maisLeituras` ao `VeiculosService`; rota `/veiculos/:id`
 
 **Checkpoint**: critério de pronto parcial: cadastrar, registrar leituras e ver o histórico.
 
@@ -89,7 +89,7 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 **Independent Test**: dono B não vê o veículo de A na lista e recebe 404 em todas as rotas dele.
 
 - [x] T027 [US5] Adicionar em `vehicles.e2e-spec.ts` o bloco de isolamento: veículo do dono A; dono B não o vê em `GET /vehicles` e recebe 404 idêntico (mesmo corpo) em `GET`, `PATCH`, `DELETE`, `POST/GET odometer` dele, e o veículo de A continua igual; usuário `DRIVER` recebe 403 `FORBIDDEN_ROLE` em `GET /vehicles`
-- [ ] T028 [US5] Mostrar "Veículo não encontrado" com link para `/veiculos` quando a API responder 404 em `web/pages/veiculo-detalhe/` e `web/pages/veiculo-form/`, com caso no `veiculo-detalhe.spec.ts`
+- [x] T028 [US5] Mostrar "Veículo não encontrado" com link para `/veiculos` quando a API responder 404 em `web/pages/veiculo-detalhe/` e `web/pages/veiculo-form/`, com caso no `veiculo-detalhe.spec.ts`
 
 **Checkpoint**: MVP completo (US1 + US2 + US5) e critério de pronto atendido.
 
@@ -102,9 +102,9 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 **Independent Test**: seguro em 10 dias e IPVA vencido ontem aparecem destacados na lista com o texto certo.
 
 - [x] T029 [P] [US3] Testar em `list-vehicles.spec.ts` e `get-vehicle.spec.ts` que os estados chegam pela lista e pelo detalhe: seguro em 10 dias → `DUE_SOON` com `days` 10; IPVA de ontem → `OVERDUE` com `days` -1 e vira o `attention`; vencimentos a mais de 30 dias ou vazios → `attention` `null`
-- [ ] T030 [P] [US3] Criar `web/components/estado-documento/` (chip por estado: "venceu há N dias" com cor de erro, "vence em N dias"/"vence hoje" com cor terciária, "em dia", "não informado"; singular para 1 dia) com `estado-documento.spec.ts`
-- [ ] T031 [US3] Usar `estado-documento` na coluna "Vencimentos" de `web/pages/veiculos/` (chip do `attention` com o nome do documento) e na seção de vencimentos de `web/pages/veiculo-detalhe/` (os 3 documentos)
-- [ ] T032 [US3] Adicionar em `web/pages/painel/` o cartão "Veículos" (total, quantos com `OVERDUE`, quantos com `DUE_SOON`, link para `/veiculos`) lendo `VeiculosService.lista`, com `painel.spec.ts`
+- [x] T030 [P] [US3] Criar `web/components/estado-documento/` (chip por estado: "venceu há N dias" com cor de erro, "vence em N dias"/"vence hoje" com cor terciária, "em dia", "não informado"; singular para 1 dia) com `estado-documento.spec.ts`
+- [x] T031 [US3] Usar `estado-documento` na coluna "Vencimentos" de `web/pages/veiculos/` (chip do `attention` com o nome do documento) e na seção de vencimentos de `web/pages/veiculo-detalhe/` (os 3 documentos)
+- [x] T032 [US3] Adicionar em `web/pages/painel/` o cartão "Veículos" (total, quantos com `OVERDUE`, quantos com `DUE_SOON`, link para `/veiculos`) lendo `VeiculosService.lista`, com `painel.spec.ts`
 
 ---
 
@@ -117,15 +117,15 @@ P1, formam o MVP e o critério de pronto), US3 = vencimentos, US4 = editar e exc
 - [x] T033 [P] [US4] Testar `UpdateVehicle` em `update-vehicle.spec.ts`: altera placa/modelo/ano/datas; `null` limpa a data; placa de outro veículo da frota → `PLATE_TAKEN`; manter a própria placa é aceito; outra frota → `VEHICLE_NOT_FOUND`
 - [x] T034 [P] [US4] Testar `DeleteVehicle` em `delete-vehicle.spec.ts`: remove o veículo e as leituras; segunda vez → `VEHICLE_NOT_FOUND`
 - [x] T035 [US4] Implementar `UpdateVehicle` e `DeleteVehicle`, `UpdateVehicleBody` (Zod `strict`, parcial, sem `currentKm`) e as rotas `PATCH /vehicles/:id` (200) e `DELETE /vehicles/:id` (204), com os casos em `vehicles.e2e-spec.ts` (400 se enviar `currentKm`, 409, 204 e 404 depois)
-- [ ] T036 [US4] Modo edição em `web/pages/veiculo-form/` (rota `/veiculos/:id/editar`, carrega o veículo, km só leitura com a dica "muda por uma nova leitura", salvar → detalhe) e `web/components/confirmar-exclusao/` (`MatDialog` "Excluir o veículo {placa}? O histórico de leituras também será apagado.") usado em `veiculo-detalhe` (confirmar → `/veiculos` + snackbar), com casos nos specs
+- [x] T036 [US4] Modo edição em `web/pages/veiculo-form/` (rota `/veiculos/:id/editar`, carrega o veículo, km só leitura com a dica "muda por uma nova leitura", salvar → detalhe) e `web/components/confirmar-exclusao/` (`MatDialog` "Excluir o veículo {placa}? O histórico de leituras também será apagado.") usado em `veiculo-detalhe` (confirmar → `/veiculos` + snackbar), com casos nos specs
 
 ---
 
 ## Phase 8: Polish & Cross-Cutting Concerns
 
-- [ ] T037 [P] Atualizar `README.md`: rotas `/api/vehicles` e o roteiro manual de veículos
-- [ ] T038 [P] Rodar `npm run lint -w api` e `npx prettier --check .` e corrigir
-- [ ] T039 Rodar `npm test` na raiz e `ng build` do front, confirmando que passam sem Docker
+- [x] T037 [P] Atualizar `README.md`: rotas `/api/vehicles` e o roteiro manual de veículos
+- [x] T038 [P] Rodar `npm run lint -w api` e `npx prettier --check .` e corrigir
+- [x] T039 Rodar `npm test` na raiz e `ng build` do front, confirmando que passam sem Docker
 - [ ] T040 Com Docker, Postgres e Mailpit no ar: `npm run db:migrate`, `npm run test:e2e:db -w api` e o `quickstart.md` à mão, incluindo a lista com 200 veículos criados por script (SC-005); registrar o resultado na seção "Validação" do quickstart
 - [ ] T041 Mudar o status para `Implemented` em `specs/003-veiculos/spec.md`
 

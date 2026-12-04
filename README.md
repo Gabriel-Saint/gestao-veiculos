@@ -89,6 +89,20 @@ qualquer banco que não termine em `_test`, aplica as migrations, esvazia as tab
 Toda rota fora de `/api/auth`, `/api/health` e `/api/dev` exige `Authorization: Bearer <accessToken>`.
 O access token dura `JWT_ACCESS_TTL` segundos (15 min) e o cookie httpOnly `rt`, `JWT_REFRESH_DAYS` dias.
 
+### Veículos (`/api/vehicles`, só o dono da frota)
+
+| Método | Rota                    | Resposta                                                        |
+| ------ | ----------------------- | --------------------------------------------------------------- |
+| GET    | `/`                     | 200, veículos da frota com situação dos vencimentos             |
+| POST   | `/`                     | 201; 409 `PLATE_TAKEN` se a placa já existe na frota            |
+| GET    | `:id`                   | 200, detalhe com as 50 leituras mais recentes                   |
+| PATCH  | `:id`                   | 200; placa, modelo, ano e vencimentos (hodômetro não muda aqui) |
+| DELETE | `:id`                   | 204; apaga também o histórico                                   |
+| POST   | `:id/odometer`          | 201; 422 `KM_NOT_INCREASING` se não for maior que a atual       |
+| GET    | `:id/odometer?beforeKm` | 200, próxima página do histórico (`limit` 1–100, padrão 50)     |
+
+Veículo de outra frota, ou id inválido, responde 404 `VEHICLE_NOT_FOUND`; motorista recebe 403.
+
 ## Testar a identidade à mão
 
 Com `npm run dev` e o Mailpit no ar:
@@ -103,6 +117,16 @@ Com `npm run dev` e o Mailpit no ar:
 
 O mesmo fluxo de redefinição roda automático em `npm run test:e2e:db -w api`, que lê o link pela API do
 Mailpit.
+
+## Testar os veículos à mão
+
+1. Logado como dono, abra **Veículos** → **Novo veículo**. Digite `abc1d23`: o campo mostra `ABC1D23`;
+   `abc1234` vira `ABC-1234`. Salve com km inicial 45.000 e IPVA vencido ontem.
+2. Na lista, o veículo aparece com "IPVA venceu há 1 dia" em vermelho; a busca acha por placa ou modelo.
+3. No detalhe, registre 45.350: o histórico mostra a leitura com seu nome. Tente 45.000: o formulário barra.
+4. Repita o cadastro com a mesma placa: "Já existe um veículo com esta placa na sua frota".
+5. Crie outra conta (outra frota) e abra a URL do veículo: "Veículo não encontrado".
+6. Exclua o veículo: pede confirmação e volta para a lista.
 
 ## Commits
 
