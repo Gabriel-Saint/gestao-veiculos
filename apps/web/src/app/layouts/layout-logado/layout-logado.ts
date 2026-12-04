@@ -1,0 +1,17 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+
+@Component({
+  selector: 'app-layout-logado',
+  imports: [MatToolbarModule, MatButtonModule, MatMenuModule, RouterLink, RouterOutlet],
+  templateUrl: './layout-logado.html',
+  styleUrl: './layout-logado.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class LayoutLogado {
+  protected readonly auth = inject(AuthService);
+}

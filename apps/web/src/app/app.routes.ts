@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -7,9 +8,9 @@ export const routes: Routes = [
       import('./layouts/layout-publico/layout-publico').then((m) => m.LayoutPublico),
     children: [
       {
-        path: '',
-        title: 'Gestão de Veículos',
-        loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio),
+        path: 'login',
+        title: 'Entrar · Gestão de Veículos',
+        loadComponent: () => import('./pages/login/login').then((m) => m.Login),
       },
       {
         path: 'cadastro',
@@ -22,7 +23,26 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/confirmar-email/confirmar-email').then((m) => m.ConfirmarEmail),
       },
+      {
+        path: 'status',
+        title: 'Estado da API · Gestão de Veículos',
+        loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio),
+      },
     ],
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./layouts/layout-logado/layout-logado').then((m) => m.LayoutLogado),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'painel' },
+      {
+        path: 'painel',
+        title: 'Painel · Gestão de Veículos',
+        loadComponent: () => import('./pages/painel/painel').then((m) => m.Painel),
+      },
+    ],
+  },
+  { path: '**', redirectTo: 'painel' },
 ];

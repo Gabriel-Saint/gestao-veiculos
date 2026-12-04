@@ -106,11 +106,11 @@ US4 = alterar senha logado.
 - [x] T032 [US2] Implementar `SessionIssuer` em `api/modules/identity/application/session-issuer.ts` e os casos de uso `Login`, `RefreshSession`, `Logout`, `GetCurrentUser` até T029–T031 passarem
 - [x] T033 [US2] Criar `api/modules/identity/infrastructure/http/refresh-cookie.ts` (nome `rt`, `httpOnly`, `sameSite: 'lax'`, `path: '/api/auth'`, `secure` em produção, `maxAge` 7 dias; `set`/`clear`/`read`) e as rotas `POST /auth/login`, `/auth/refresh` (401 limpa o cookie), `/auth/logout` (204), `GET /auth/me` em `auth.controller.ts`
 - [x] T034 [US2] Ampliar `apps/api/test/auth.e2e-spec.ts`: login 200 com `Set-Cookie` httpOnly; refresh troca o cookie; logout 204 e refresh seguinte 401; `/auth/me` sem token 401 e com token 200
-- [ ] T035 [US2] Ampliar `web/services/auth.service.ts` com `usuario = signal<Usuario | null>`, token em memória, `entrar`, `renovar` (promise compartilhada), `sair`, `restaurarSessao` e registrar `provideAppInitializer(() => inject(AuthService).restaurarSessao())` em `web/app.config.ts`
-- [ ] T036 [P] [US2] Testar e implementar `web/interceptors/auth.interceptor.ts` (`auth.interceptor.spec.ts`): anexa Bearer em `/api/*` exceto rotas públicas de auth; no 401 faz um único refresh para chamadas simultâneas e repete; se o refresh falhar, limpa a sessão e navega para `/login?returnUrl=`
-- [ ] T037 [P] [US2] Testar e implementar `web/guards/auth.guard.ts` (`auth.guard.spec.ts`): logado passa; sem sessão redireciona para `/login?returnUrl=<url>`
-- [ ] T038 [US2] Criar `web/pages/login/` (e-mail, senha; erro 401 com a mensagem fixa; 403 com botão reenviar confirmação; volta ao `returnUrl`) com teste `login.spec.ts`
-- [ ] T039 [US2] Criar `web/layouts/layout-logado/` (toolbar com nome da frota e menu do usuário: Alterar senha, Sair) e `web/pages/painel/` ("Olá, {nome}" e frota), e reorganizar `web/app.routes.ts`: `/` → `/painel` (com `authGuard`), `/status` público para a página `inicio`
+- [x] T035 [US2] Ampliar `web/services/auth.service.ts` com `usuario = signal<Usuario | null>`, token em memória, `entrar`, `renovar` (promise compartilhada), `sair`, `restaurarSessao` e registrar `provideAppInitializer(() => inject(AuthService).restaurarSessao())` em `web/app.config.ts`
+- [x] T036 [P] [US2] Testar e implementar `web/interceptors/auth.interceptor.ts` (`auth.interceptor.spec.ts`): anexa Bearer em `/api/*` exceto rotas públicas de auth; no 401 faz um único refresh para chamadas simultâneas e repete; se o refresh falhar, limpa a sessão e navega para `/login?returnUrl=`
+- [x] T037 [P] [US2] Testar e implementar `web/guards/auth.guard.ts` (`auth.guard.spec.ts`): logado passa; sem sessão redireciona para `/login?returnUrl=<url>`
+- [x] T038 [US2] Criar `web/pages/login/` (e-mail, senha; erro 401 com a mensagem fixa; 403 com botão reenviar confirmação; volta ao `returnUrl`) com teste `login.spec.ts`
+- [x] T039 [US2] Criar `web/layouts/layout-logado/` (toolbar com nome da frota e menu do usuário: Alterar senha, Sair) e `web/pages/painel/` ("Olá, {nome}" e frota), e reorganizar `web/app.routes.ts`: `/` → `/painel` (com `authGuard`), `/status` público para a página `inicio`
 
 **Checkpoint**: entrar, recarregar, sair e área logada protegida funcionando.
 
