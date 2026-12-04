@@ -1,0 +1,116 @@
+@if (naoEncontrado()) {
+<mat-card appearance="outlined" class="cartao">
+  <mat-card-content>
+    <p class="aviso erro" role="alert">Motorista não encontrado</p>
+    <a mat-button routerLink="/motoristas">Voltar para a lista</a>
+  </mat-card-content>
+</mat-card>
+} @else {
+<mat-card appearance="outlined" class="cartao">
+  <mat-card-header>
+    <mat-card-title>{{ edicao() ? 'Editar motorista' : 'Convidar motorista' }}</mat-card-title>
+    @if (!edicao()) {
+    <mat-card-subtitle>
+      O motorista recebe um e-mail com um link para definir a senha (vale por 72 horas).
+    </mat-card-subtitle>
+    }
+  </mat-card-header>
+  @if (edicao() && atual.isLoading()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando motorista" />
+  }
+  <mat-card-content>
+    @if (atual.hasValue() && atual.value().status === 'PENDING') {
+    <div class="situacao">
+      <span class="dica">Convite pendente: o motorista ainda não definiu a senha.</span>
+      <button mat-stroked-button type="button" (click)="reenviar()">Reenviar convite</button>
+    </div>
+    }
+    <form [formGroup]="form" (ngSubmit)="salvar()" novalidate>
+      <mat-form-field appearance="outline">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="nome" autocomplete="off" />
+        @if (form.controls.nome.hasError('required')) {
+        <mat-error>Informe o nome</mat-error>
+        } @else if (form.controls.nome.hasError('maxlength')) {
+        <mat-error>Até 100 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="off" />
+        @if (edicao()) {
+        <mat-hint>O e-mail é o login do motorista e não muda</mat-hint>
+        } @if (form.controls.email.hasError('required')) {
+        <mat-error>Informe o e-mail</mat-error>
+        } @else if (form.controls.email.hasError('email')) {
+        <mat-error>E-mail inválido</mat-error>
+        } @else if (form.controls.email.hasError('emUso')) {
+        <mat-error>Já existe uma conta com este e-mail</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="linha">
+        <mat-form-field appearance="outline">
+          <mat-label>Número da CNH</mat-label>
+          <input matInput formControlName="cnh" inputmode="numeric" placeholder="11 dígitos" />
+          @if (form.controls.cnh.hasError('required')) {
+          <mat-error>Informe o número da CNH</mat-error>
+          } @else if (form.controls.cnh.hasError('cnh')) {
+          <mat-error>A CNH deve ter 11 dígitos</mat-error>
+          } @else if (form.controls.cnh.hasError('emUso')) {
+          <mat-error>Já existe um motorista com esta CNH na sua frota</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Validade da CNH</mat-label>
+          <input matInput type="date" formControlName="validade" />
+          @if (form.controls.validade.invalid) {
+          <mat-error>Informe a validade</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <fieldset>
+        <legend>Veículos que pode dirigir</legend>
+        @if (frota.hasValue()) { @if (frota.value().length === 0) {
+        <p class="dica">Cadastre veículos para atribuí-los ao motorista.</p>
+        } @else {
+        <div class="veiculos">
+          @for (v of frota.value(); track v.id) {
+          <mat-checkbox
+            [checked]="selecionados().has(v.id)"
+            (change)="alternar(v.id, $event.checked)"
+          >
+            <span class="placa">{{ v.plateDisplay }}</span> · {{ v.model }}
+          </mat-checkbox>
+          }
+        </div>
+        } } @else if (frota.isLoading()) {
+        <mat-progress-bar mode="indeterminate" aria-label="Carregando veículos" />
+        }
+      </fieldset>
+
+      @if (erro(); as mensagem) {
+      <p class="aviso erro" role="alert">{{ mensagem }}</p>
+      }
+      <div class="acoes">
+        @if (atual.hasValue()) {
+        <button
+          mat-button
+          type="button"
+          class="perigo esquerda"
+          (click)="remover(atual.value().name)"
+        >
+          Remover
+        </button>
+        }
+        <a mat-button routerLink="/motoristas">Cancelar</a>
+        <button mat-flat-button type="submit" [disabled]="enviando()">
+          {{ edicao() ? 'Salvar' : 'Enviar convite' }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
+}

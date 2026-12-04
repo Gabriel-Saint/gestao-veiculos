@@ -1,0 +1,66 @@
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.busca {
+  width: min(420px, 100%);
+}
+
+.placa {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.num {
+  text-align: right;
+}
+
+.linha {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mat-sys-surface-container-high);
+    outline: none;
+  }
+}
+
+.sem-resultado {
+  padding: 16px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.vazio mat-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px;
+
+  .material-symbols-outlined {
+    font-size: 48px;
+    color: var(--mat-sys-primary);
+  }
+}
+
+.placas {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.875rem;
+}
+
+.pendente {
+  color: var(--mat-sys-tertiary);
+  font-weight: 500;
+}
+
+.cnh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}

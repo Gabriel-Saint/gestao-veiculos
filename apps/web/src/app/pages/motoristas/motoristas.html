@@ -1,0 +1,74 @@
+<header class="topo">
+  <h1>Motoristas</h1>
+  <a mat-flat-button routerLink="/motoristas/novo">
+    <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+    Convidar motorista
+  </a>
+</header>
+
+@if (motoristas.isLoading()) {
+<mat-progress-bar mode="indeterminate" aria-label="Carregando motoristas" />
+} @if (erro(); as mensagem) {
+<p class="aviso erro" role="alert">{{ mensagem }}</p>
+} @else if (motoristas.hasValue() && todos().length === 0) {
+<mat-card appearance="outlined" class="vazio">
+  <mat-card-content>
+    <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+    <p>Sua frota ainda não tem motoristas.</p>
+    <a mat-flat-button routerLink="/motoristas/novo">Convidar motorista</a>
+  </mat-card-content>
+</mat-card>
+} @else if (motoristas.hasValue()) {
+<mat-form-field appearance="outline" class="busca">
+  <mat-label>Buscar por nome ou e-mail</mat-label>
+  <span matPrefix class="material-symbols-outlined" aria-hidden="true">search</span>
+  <input matInput [value]="busca()" (input)="busca.set($any($event.target).value)" />
+</mat-form-field>
+
+<table mat-table [dataSource]="filtrados()" class="mat-elevation-z0">
+  <ng-container matColumnDef="nome">
+    <th mat-header-cell *matHeaderCellDef>Motorista</th>
+    <td mat-cell *matCellDef="let m">
+      <strong>{{ m.name }}</strong><br />
+      <small>{{ m.email }}</small>
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="situacao">
+    <th mat-header-cell *matHeaderCellDef>Situação</th>
+    <td mat-cell *matCellDef="let m">
+      @if (m.status === 'PENDING') {
+      <span class="pendente">Pendente</span>
+      } @else { Ativo }
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="cnh">
+    <th mat-header-cell *matHeaderCellDef>Validade da CNH</th>
+    <td mat-cell *matCellDef="let m">
+      <span class="cnh">
+        {{ m.cnh.dueDate | date: 'dd/MM/yyyy' : 'UTC' }} @if (m.cnh.status !== 'OK') {
+        <app-estado-vencimento [estado]="m.cnh" rotulo="CNH" />
+        }
+      </span>
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="veiculos">
+    <th mat-header-cell *matHeaderCellDef>Veículos</th>
+    <td mat-cell *matCellDef="let m" class="placas">{{ placas(m) }}</td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+  <tr
+    mat-row
+    *matRowDef="let m; columns: colunas"
+    class="linha"
+    tabindex="0"
+    (click)="abrir(m)"
+    (keydown.enter)="abrir(m)"
+  ></tr>
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell sem-resultado" [attr.colspan]="colunas.length">
+      Nenhum motorista encontrado para "{{ busca() }}"
+    </td>
+  </tr>
+</table>
+}

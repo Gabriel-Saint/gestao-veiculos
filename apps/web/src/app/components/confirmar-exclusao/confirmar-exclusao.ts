@@ -2,8 +2,12 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 
+/** Sem `titulo`/`mensagem`, fala da exclusão do veículo da `placa`. */
 export interface DadosExclusao {
-  placa: string;
+  placa?: string;
+  titulo?: string;
+  mensagem?: string;
+  acao?: string;
 }
 
 /** Diálogo de confirmação. Fecha com `true` quando o usuário confirma. */
@@ -11,15 +15,19 @@ export interface DadosExclusao {
   selector: 'app-confirmar-exclusao',
   imports: [MatDialogModule, MatButtonModule],
   template: `
-    <h2 mat-dialog-title>Excluir veículo</h2>
+    <h2 mat-dialog-title>{{ dados.titulo ?? 'Excluir veículo' }}</h2>
     <mat-dialog-content>
-      Excluir o veículo <strong>{{ dados.placa }}</strong>? O histórico de leituras também será
-      apagado.
+      @if (dados.mensagem; as mensagem) {
+        {{ mensagem }}
+      } @else {
+        Excluir o veículo <strong>{{ dados.placa }}</strong>? O histórico de leituras também será
+        apagado.
+      }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
       <button mat-button type="button" [mat-dialog-close]="false">Cancelar</button>
       <button mat-flat-button type="button" class="perigo" [mat-dialog-close]="true">
-        Excluir
+        {{ dados.acao ?? 'Excluir' }}
       </button>
     </mat-dialog-actions>
   `,
