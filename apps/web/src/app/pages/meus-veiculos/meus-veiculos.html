@@ -1,0 +1,35 @@
+<h1>Meus veículos</h1>
+@if (auth.usuario(); as usuario) {
+<p class="frota">Olá, {{ usuario.name }} · frota <strong>{{ usuario.fleet.name }}</strong></p>
+} @if (veiculos.isLoading()) {
+<mat-progress-bar mode="indeterminate" aria-label="Carregando veículos" />
+} @if (erro(); as mensagem) {
+<p class="aviso erro" role="alert">{{ mensagem }}</p>
+} @else if (veiculos.hasValue()) { @if (veiculos.value().length === 0) {
+<mat-card appearance="outlined" class="vazio">
+  <mat-card-content>
+    <span class="material-symbols-outlined" aria-hidden="true">no_crash</span>
+    <p>Nenhum veículo atribuído a você. Fale com o dono da frota.</p>
+  </mat-card-content>
+</mat-card>
+} @else {
+<div class="cartoes">
+  @for (v of veiculos.value(); track v.id) {
+  <a class="cartao" [routerLink]="['/meus-veiculos', v.id]">
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <span mat-card-avatar class="material-symbols-outlined" aria-hidden="true"
+          >directions_car</span
+        >
+        <mat-card-title class="placa">{{ v.plateDisplay }}</mat-card-title>
+        <mat-card-subtitle>{{ v.model }} · {{ v.year }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="km">{{ v.currentKm | number }} km</p>
+        <p class="acao">Registrar leitura →</p>
+      </mat-card-content>
+    </mat-card>
+  </a>
+  }
+</div>
+} }

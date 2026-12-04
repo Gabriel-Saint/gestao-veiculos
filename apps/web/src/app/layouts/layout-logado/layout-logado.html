@@ -1,13 +1,28 @@
 <mat-toolbar>
   <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
-  <a class="titulo" routerLink="/painel"
+  <a class="titulo" [routerLink]="auth.inicio()"
     >{{ auth.usuario()?.fleet?.name ?? 'Gestão de Veículos' }}</a
   >
   <nav class="nav">
+    @if (auth.papel() === 'OWNER') {
+    <a mat-button routerLink="/painel" routerLinkActive="ativo">
+      <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+      Painel
+    </a>
     <a mat-button routerLink="/veiculos" routerLinkActive="ativo">
       <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
       Veículos
     </a>
+    <a mat-button routerLink="/motoristas" routerLinkActive="ativo">
+      <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+      Motoristas
+    </a>
+    } @else {
+    <a mat-button routerLink="/meus-veiculos" routerLinkActive="ativo">
+      <span class="material-symbols-outlined" aria-hidden="true">directions_car</span>
+      Meus veículos
+    </a>
+    }
   </nav>
   <span class="espaco"></span>
   <button mat-button [matMenuTriggerFor]="menuUsuario" aria-label="Menu do usuário">

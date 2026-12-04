@@ -26,6 +26,7 @@ import {
 import { EstadoDocumento } from '../../components/estado-documento/estado-documento';
 import { type Leitura, NOME_DOCUMENTO } from '../../models/veiculo.model';
 import { codigoDoErro, mensagemDoErro } from '../../services/api-erro';
+import { AuthService } from '../../services/auth.service';
 import { VeiculosService } from '../../services/veiculos.service';
 
 @Component({
@@ -52,8 +53,13 @@ export class VeiculoDetalhe {
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
 
-  /** Vem da rota `/veiculos/:id`. */
+  /** Vem da rota `/veiculos/:id` (dono) ou `/meus-veiculos/:id` (motorista). */
   readonly id = input.required<string>();
+
+  /** O motorista só vê dados, km e histórico; editar, excluir, vencimentos e motoristas são do dono. */
+  private readonly auth = inject(AuthService);
+  protected readonly dono = computed(() => this.auth.papel() === 'OWNER');
+  protected readonly lista = computed(() => (this.dono() ? '/veiculos' : '/meus-veiculos'));
 
   protected readonly veiculo = this.servico.detalhe(() => this.id());
   protected readonly nomeDocumento = NOME_DOCUMENTO;

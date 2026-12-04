@@ -2,7 +2,7 @@
 <mat-card appearance="outlined">
   <mat-card-content>
     <p class="aviso erro" role="alert">Veículo não encontrado</p>
-    <a mat-button routerLink="/veiculos">Voltar para a lista</a>
+    <a mat-button [routerLink]="lista()">Voltar para a lista</a>
   </mat-card-content>
 </mat-card>
 } @else if (erro(); as mensagem) {
@@ -10,14 +10,16 @@
 } @else if (veiculo.hasValue()) { @let v = veiculo.value();
 <header class="topo">
   <div>
-    <a mat-button routerLink="/veiculos" class="voltar">
-      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Veículos
+    <a mat-button [routerLink]="lista()" class="voltar">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      {{ dono() ? 'Veículos' : 'Meus veículos' }}
     </a>
     <h1>
       <span class="placa">{{ v.plateDisplay }}</span>
       <span class="modelo">{{ v.model }} · {{ v.year }}</span>
     </h1>
   </div>
+  @if (dono()) {
   <div class="acoes">
     <a mat-stroked-button [routerLink]="['/veiculos', v.id, 'editar']">
       <span class="material-symbols-outlined" aria-hidden="true">edit</span> Editar
@@ -26,23 +28,41 @@
       <span class="material-symbols-outlined" aria-hidden="true">delete</span> Excluir
     </button>
   </div>
+  }
 </header>
 
 <div class="grade">
-  <mat-card appearance="outlined">
-    <mat-card-header><mat-card-title>Vencimentos</mat-card-title></mat-card-header>
-    <mat-card-content>
-      <ul class="documentos">
-        @for (d of v.documents; track d.type) {
-        <li>
-          <span class="nome">{{ nomeDocumento[d.type] }}</span>
-          <span class="data">{{ d.dueDate ? (d.dueDate | date: 'dd/MM/yyyy' : 'UTC') : '—' }}</span>
-          <app-estado-documento [estado]="d" />
-        </li>
+  @if (dono()) {
+  <div class="coluna">
+    <mat-card appearance="outlined">
+      <mat-card-header><mat-card-title>Vencimentos</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <ul class="documentos">
+          @for (d of v.documents; track d.type) {
+          <li>
+            <span class="nome">{{ nomeDocumento[d.type] }}</span>
+            <span class="data"
+              >{{ d.dueDate ? (d.dueDate | date: 'dd/MM/yyyy' : 'UTC') : '—' }}</span
+            >
+            <app-estado-documento [estado]="d" />
+          </li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="motoristas">
+      <mat-card-header><mat-card-title>Motoristas</mat-card-title></mat-card-header>
+      <mat-card-content>
+        @for (m of v.drivers ?? []; track m.id) {
+        <span class="motorista">{{ m.name }}</span>
+        } @empty {
+        <p class="vazio">Nenhum motorista atribuído</p>
         }
-      </ul>
-    </mat-card-content>
-  </mat-card>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  }
 
   <mat-card appearance="outlined">
     <mat-card-header>

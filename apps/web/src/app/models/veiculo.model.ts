@@ -42,6 +42,8 @@ export interface VeiculoDetalhe extends VeiculoResumo {
   createdAt: string;
   updatedAt: string;
   readings: PaginaLeituras;
+  /** Motoristas atribuídos; só vem para o dono. */
+  drivers?: { id: string; name: string }[];
 }
 
 export interface VeiculoEntrada {

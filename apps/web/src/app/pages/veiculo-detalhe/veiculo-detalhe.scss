@@ -109,3 +109,28 @@ h3 {
     color: var(--mat-sys-on-surface-variant);
   }
 }
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.motoristas mat-card-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .motorista {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+    font: var(--mat-sys-label-large);
+  }
+
+  .vazio {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
