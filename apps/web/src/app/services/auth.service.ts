@@ -40,6 +40,22 @@ export class AuthService {
     return firstValueFrom(this.http.post<Mensagem>('/api/auth/resend-confirmation', { email }));
   }
 
+  esqueciSenha(email: string): Promise<Mensagem> {
+    return firstValueFrom(this.http.post<Mensagem>('/api/auth/forgot-password', { email }));
+  }
+
+  redefinirSenha(token: string, password: string): Promise<Mensagem> {
+    return firstValueFrom(
+      this.http.post<Mensagem>('/api/auth/reset-password', { token, password }),
+    );
+  }
+
+  alterarSenha(currentPassword: string, newPassword: string): Promise<void> {
+    return firstValueFrom(
+      this.http.post<void>('/api/auth/change-password', { currentPassword, newPassword }),
+    );
+  }
+
   async entrar(email: string, password: string): Promise<void> {
     this.iniciar(
       await firstValueFrom(this.http.post<Sessao>('/api/auth/login', { email, password })),

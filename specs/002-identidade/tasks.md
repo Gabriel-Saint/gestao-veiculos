@@ -132,7 +132,7 @@ US4 = alterar senha logado.
 - [x] T042 [US3] Implementar `RequestPasswordReset` e `ResetPassword` em `api/modules/identity/application/use-cases/` até T040–T041 passarem
 - [x] T043 [US3] Adicionar `ResetPasswordBody` e as rotas `POST /auth/forgot-password` (202) e `/auth/reset-password` (200) em `auth.controller.ts`, e os casos no `apps/api/test/auth.e2e-spec.ts` (mesma resposta para e-mail existente e inexistente)
 - [x] T044 [US3] Criar `apps/api/test/global-setup.db.ts` (aplica `prisma migrate deploy` no banco do `.env.test` e limpa as tabelas) registrado em `vitest.config.e2e-db.ts`, e `apps/api/test/reset-password.db-e2e-spec.ts`: cadastra e confirma via API, pede reset, busca a mensagem na API do Mailpit (`GET http://localhost:8025/api/v1/search?query=to:<email>` e `GET /api/v1/message/<id>`), extrai o token do link, redefine, confirma que a senha antiga falha e a nova entra, e que "Sua senha foi alterada" chegou
-- [ ] T045 [P] [US3] Criar `web/pages/esqueci-senha/` (e-mail; mensagem fixa) e `web/pages/redefinir-senha/` (token da query; senha + confirmação; sucesso → `/login`; `INVALID_TOKEN` → link para pedir outro) e as rotas públicas
+- [x] T045 [P] [US3] Criar `web/pages/esqueci-senha/` (e-mail; mensagem fixa) e `web/pages/redefinir-senha/` (token da query; senha + confirmação; sucesso → `/login`; `INVALID_TOKEN` → link para pedir outro) e as rotas públicas
 
 **Checkpoint**: critério de pronto da etapa atendido.
 

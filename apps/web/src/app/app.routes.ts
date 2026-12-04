@@ -24,6 +24,18 @@ export const routes: Routes = [
           import('./pages/confirmar-email/confirmar-email').then((m) => m.ConfirmarEmail),
       },
       {
+        path: 'esqueci-senha',
+        title: 'Esqueci a senha · Gestão de Veículos',
+        loadComponent: () =>
+          import('./pages/esqueci-senha/esqueci-senha').then((m) => m.EsqueciSenha),
+      },
+      {
+        path: 'redefinir-senha',
+        title: 'Redefinir senha · Gestão de Veículos',
+        loadComponent: () =>
+          import('./pages/redefinir-senha/redefinir-senha').then((m) => m.RedefinirSenha),
+      },
+      {
         path: 'status',
         title: 'Estado da API · Gestão de Veículos',
         loadComponent: () => import('./pages/inicio/inicio').then((m) => m.Inicio),
