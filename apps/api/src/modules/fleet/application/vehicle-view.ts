@@ -29,6 +29,8 @@ export interface VehicleDetail extends VehicleSummary {
   createdAt: string;
   updatedAt: string;
   readings: OdometerPage;
+  /** Motoristas atribuídos; só na visão do dono. */
+  drivers?: { id: string; name: string }[];
 }
 
 export const READINGS_PAGE = 50;

@@ -14,16 +14,23 @@ export class InMemoryVehicleRepository implements VehicleRepository {
   /** `nameOf` resolve autores fora do mapa (ex.: o repositório de usuários do app de teste). */
   constructor(private readonly nameOf?: (userId: string) => string | undefined) {}
 
-  async list(fleetId: string) {
+  /** Atribuições `vehicleId → userIds` de motoristas, como o join com `vehicle_drivers` faria. */
+  assignedUsers: (vehicleId: string) => string[] = () => [];
+
+  async list(fleetId: string, assignedTo?: string) {
     return [...this.vehicles.values()]
-      .filter((v) => v.fleetId === fleetId)
+      .filter((v) => v.fleetId === fleetId && this.visible(v.id, assignedTo))
       .sort((a, b) => a.plate.value.localeCompare(b.plate.value))
       .map(clone);
   }
 
-  async findById(fleetId: string, id: string) {
+  async findById(fleetId: string, id: string, assignedTo?: string) {
     const v = this.vehicles.get(id);
-    return v && v.fleetId === fleetId ? clone(v) : null;
+    return v && v.fleetId === fleetId && this.visible(id, assignedTo) ? clone(v) : null;
+  }
+
+  private visible(vehicleId: string, assignedTo?: string) {
+    return assignedTo === undefined || this.assignedUsers(vehicleId).includes(assignedTo);
   }
 
   async existsPlate(fleetId: string, plate: string, exceptId?: string) {

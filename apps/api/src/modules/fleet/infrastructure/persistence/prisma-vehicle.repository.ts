@@ -10,6 +10,10 @@ import { Vehicle } from '../../domain/vehicle.js';
 const isUniqueViolation = (e: unknown) =>
   typeof e === 'object' && e !== null && (e as { code?: string }).code === 'P2002';
 
+/** Filtro dos veículos atribuídos ao usuário motorista (sem filtro para o dono). */
+const assigned = (userId?: string) =>
+  userId ? { assignments: { some: { driver: { userId } } } } : {};
+
 /** `YYYY-MM-DD` ↔ coluna `DATE` (o Prisma usa meia-noite UTC). */
 const toDate = (d: string | null) => (d ? new Date(`${d}T00:00:00Z`) : null);
 const fromDate = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
@@ -18,16 +22,18 @@ const fromDate = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
 export class PrismaVehicleRepository implements VehicleRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async list(fleetId: string) {
+  async list(fleetId: string, assignedTo?: string) {
     const rows = await this.prisma.vehicle.findMany({
-      where: { fleetId },
+      where: { fleetId, ...assigned(assignedTo) },
       orderBy: { plate: 'asc' },
     });
     return rows.map(toDomain);
   }
 
-  async findById(fleetId: string, id: string) {
-    const row = await this.prisma.vehicle.findFirst({ where: { id, fleetId } });
+  async findById(fleetId: string, id: string, assignedTo?: string) {
+    const row = await this.prisma.vehicle.findFirst({
+      where: { id, fleetId, ...assigned(assignedTo) },
+    });
     return row ? toDomain(row) : null;
   }
 

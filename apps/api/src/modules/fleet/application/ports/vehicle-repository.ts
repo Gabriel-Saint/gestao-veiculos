@@ -13,9 +13,9 @@ export interface ReadingView {
  * Erros de domínio que o adaptador garante sob concorrência: `PLATE_TAKEN` e `KM_NOT_INCREASING`.
  */
 export interface VehicleRepository {
-  /** Veículos da frota, ordenados por placa. */
-  list(fleetId: string): Promise<Vehicle[]>;
-  findById(fleetId: string, id: string): Promise<Vehicle | null>;
+  /** Veículos da frota, ordenados por placa; com `assignedTo`, só os atribuídos a esse usuário motorista. */
+  list(fleetId: string, assignedTo?: string): Promise<Vehicle[]>;
+  findById(fleetId: string, id: string, assignedTo?: string): Promise<Vehicle | null>;
   existsPlate(fleetId: string, plate: string, exceptId?: string): Promise<boolean>;
   /** Grava o veículo e a leitura inicial juntos. */
   create(vehicle: Vehicle, firstReading: OdometerReading): Promise<void>;
