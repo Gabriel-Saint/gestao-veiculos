@@ -32,8 +32,8 @@ comando, US3 = padrão de commits).
 - [x] T004 Configurar `commitlint.config.mjs`, `.husky/commit-msg` e `.husky/pre-commit` com lint-staged (commit `f8fc9a8`)
 - [x] T005 [P] Criar `infra/docker-compose.yml` com o Mailpit nas portas 1025/8025 e `restart: unless-stopped` (commit `903746c`)
 - [x] T006 [P] Criar `infra/setup-db.sh <container> [superusuario]` idempotente, com o usuário `gestao` (`CREATEDB`) e os bancos `gestao_veiculos` e `gestao_veiculos_test` (commit `903746c`)
-- [ ] T007 [P] Criar `apps/api/.env.example` com `NODE_ENV=development`, `PORT=3000`, `DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos`, `JWT_SECRET=troque-isto-por-um-segredo-longo`, `APP_URL=http://localhost:4200`, `MAIL_DRIVER=smtp`, `MAIL_FROM=frota@gwcdigital.com.br`, `SMTP_HOST=localhost`, `SMTP_PORT=1025`
-- [ ] T008 [P] Criar `apps/web/proxy.conf.json` (`/api` → `http://localhost:3000`) e referenciar em `serve.options.proxyConfig` de `apps/web/angular.json`
+- [x] T007 [P] Criar `apps/api/.env.example` com `NODE_ENV=development`, `PORT=3000`, `DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos`, `JWT_SECRET=troque-isto-por-um-segredo-longo`, `APP_URL=http://localhost:4200`, `MAIL_DRIVER=smtp`, `MAIL_FROM=frota@gwcdigital.com.br`, `SMTP_HOST=localhost`, `SMTP_PORT=1025`
+- [x] T008 [P] Criar `apps/web/proxy.conf.json` (`/api` → `http://localhost:3000`) e referenciar em `serve.options.proxyConfig` de `apps/web/angular.json`
 
 ---
 
@@ -43,16 +43,16 @@ comando, US3 = padrão de commits).
 
 **⚠️ CRITICAL**: nenhuma história começa antes desta fase.
 
-- [ ] T009 [P] Criar `DomainError` (`code`, `message`, `kind`: `validation` | `not_found` | `conflict` | `unauthorized` | `forbidden` | `unprocessable`) em `apps/api/src/shared/domain/domain-error.ts`
-- [ ] T010 [P] Criar a porta `Clock` + símbolo `CLOCK` em `apps/api/src/shared/application/ports/clock.ts`, `SystemClock` em `apps/api/src/shared/infrastructure/system-clock.ts` e `FixedClock` em `apps/api/src/shared/testing/fixed-clock.ts`
-- [ ] T011 [P] Escrever `apps/api/src/shared/infrastructure/config.spec.ts`: aplica os padrões (`MAIL_DRIVER=smtp`, `SMTP_PORT=1025`), recusa `DATABASE_URL` ausente e `JWT_SECRET` com menos de 16 caracteres, e a mensagem cita o nome de cada variável inválida
-- [ ] T012 Implementar o schema Zod `validateEnv` e o tipo `Env` em `apps/api/src/shared/infrastructure/config.ts`, conforme a tabela "Env" do `data-model.md` (`MAIL_DRIVER` aceita só `smtp` nesta feature), até o T011 passar
-- [ ] T013 Implementar `PrismaService` (estende `PrismaClient` com `PrismaPg` a partir de `DATABASE_URL`, desconecta no `onModuleDestroy`) em `apps/api/src/shared/infrastructure/prisma.service.ts`
-- [ ] T014 [P] Implementar `DomainErrorFilter` (mapa `kind` → status do `contracts/http-api.md`, corpo `{ statusCode, code, message }`) em `apps/api/src/shared/infrastructure/domain-error.filter.ts`
-- [ ] T015 Criar o `SharedModule` global (exporta `PrismaService` e `CLOCK`) em `apps/api/src/shared/infrastructure/shared.module.ts`
-- [ ] T016 Ligar `ConfigModule.forRoot({ isGlobal: true, validate: validateEnv })` e `SharedModule` em `apps/api/src/app.module.ts`; em `apps/api/src/main.ts` usar o prefixo `api`, o `StandardSchemaValidationPipe` global, o `DomainErrorFilter` global e a porta lida do `ConfigService`
-- [ ] T017 [P] Aplicar o tema M3 com `mat.theme` (azure/blue, Roboto, densidade 0, `color-scheme: light dark`) em `apps/web/src/styles.scss` e carregar as fontes Roboto e Material Symbols em `apps/web/src/index.html`
-- [ ] T018 [P] Configurar `provideHttpClient(withFetch())` em `apps/web/src/app/app.config.ts` e criar `apps/web/src/app/layouts/layout-publico/` (`mat-toolbar` com o nome do sistema + `router-outlet`, `OnPush`)
+- [x] T009 [P] Criar `DomainError` (`code`, `message`, `kind`: `validation` | `not_found` | `conflict` | `unauthorized` | `forbidden` | `unprocessable`) em `apps/api/src/shared/domain/domain-error.ts`
+- [x] T010 [P] Criar a porta `Clock` + símbolo `CLOCK` em `apps/api/src/shared/application/ports/clock.ts`, `SystemClock` em `apps/api/src/shared/infrastructure/system-clock.ts` e `FixedClock` em `apps/api/src/shared/testing/fixed-clock.ts`
+- [x] T011 [P] Escrever `apps/api/src/shared/infrastructure/config.spec.ts`: aplica os padrões (`MAIL_DRIVER=smtp`, `SMTP_PORT=1025`), recusa `DATABASE_URL` ausente e `JWT_SECRET` com menos de 16 caracteres, e a mensagem cita o nome de cada variável inválida
+- [x] T012 Implementar o schema Zod `validateEnv` e o tipo `Env` em `apps/api/src/shared/infrastructure/config.ts`, conforme a tabela "Env" do `data-model.md` (`MAIL_DRIVER` aceita só `smtp` nesta feature), até o T011 passar
+- [x] T013 Implementar `PrismaService` (estende `PrismaClient` com `PrismaPg` a partir de `DATABASE_URL`, desconecta no `onModuleDestroy`) em `apps/api/src/shared/infrastructure/prisma.service.ts`
+- [x] T014 [P] Implementar `DomainErrorFilter` (mapa `kind` → status do `contracts/http-api.md`, corpo `{ statusCode, code, message }`) em `apps/api/src/shared/infrastructure/domain-error.filter.ts`
+- [x] T015 Criar o `SharedModule` global (exporta `PrismaService` e `CLOCK`) em `apps/api/src/shared/infrastructure/shared.module.ts`
+- [x] T016 Ligar `ConfigModule.forRoot({ isGlobal: true, validate: validateEnv })` e `SharedModule` em `apps/api/src/app.module.ts`; em `apps/api/src/main.ts` usar o prefixo `api`, o `StandardSchemaValidationPipe` global, o `DomainErrorFilter` global e a porta lida do `ConfigService`
+- [x] T017 [P] Aplicar o tema M3 com `mat.theme` (azure/blue, Roboto, densidade 0, `color-scheme: light dark`) em `apps/web/src/styles.scss` e carregar as fontes Roboto e Material Symbols em `apps/web/src/index.html`
+- [x] T018 [P] Configurar `provideHttpClient(withFetch())` em `apps/web/src/app/app.config.ts` e criar `apps/web/src/app/layouts/layout-publico/` (`mat-toolbar` com o nome do sistema + `router-outlet`, `OnPush`)
 
 **Checkpoint**: API sobe e valida a config; front abre com o tema.
 

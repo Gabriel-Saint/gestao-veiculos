@@ -1,0 +1,11 @@
+mat-toolbar {
+  gap: 12px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
