@@ -46,13 +46,13 @@ não derruba nada.
 
 **Independent Test**: cliente falso recebe `FromEmailAddress`, destinatário, assunto, HTML e texto em UTF-8.
 
-- [ ] T004 [P] [US1] Testar `SesMailSender` em `api/modules/mail/infrastructure/ses-mail-sender.spec.ts`
+- [x] T004 [P] [US1] Testar `SesMailSender` em `api/modules/mail/infrastructure/ses-mail-sender.spec.ts`
       com cliente falso: manda um `SendEmailCommand` com `FromEmailAddress = from`,
       `Destination.ToAddresses = [to]`, `Content.Simple` com `Subject`, `Body.Html` e `Body.Text` e
       `Charset: 'UTF-8'` (acentos preservados); erro do cliente é repassado
-- [ ] T005 [US1] Criar `api/modules/mail/infrastructure/ses-mail-sender.ts` (recebe `{ send(command) }` e o
+- [x] T005 [US1] Criar `api/modules/mail/infrastructure/ses-mail-sender.ts` (recebe `{ send(command) }` e o
       remetente) até T004 passar
-- [ ] T006 [US1] Em `mail-sender.factory.ts`, `case 'ses'` monta `SESv2Client({ region, credentials })` e
+- [x] T006 [US1] Em `mail-sender.factory.ts`, `case 'ses'` monta `SESv2Client({ region, credentials })` e
       devolve `SafeMailSender(SesMailSender)`; caso novo em `mail-sender.factory.spec.ts`; repassar `AWS_*` em
       `mail.module.ts`
 
@@ -78,7 +78,7 @@ não derruba nada.
 
 **Independent Test**: `SafeMailSender(SesMailSender)` com cliente que rejeita devolve `false` após 2 tentativas.
 
-- [ ] T009 [US3] Caso em `ses-mail-sender.spec.ts`: `SafeMailSender` envolvendo `SesMailSender` com cliente
+- [x] T009 [US3] Caso em `ses-mail-sender.spec.ts`: `SafeMailSender` envolvendo `SesMailSender` com cliente
       que rejeita (`MessageRejected`) devolve `false`, tenta 2 vezes e não lança; a mensagem de log traz o motivo e não contém a chave de
       acesso nem o corpo do e-mail (FR-006)
 
