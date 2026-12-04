@@ -3,6 +3,8 @@ import type { ErroApi } from '../models/usuario.model';
 
 /** Código de erro de domínio da API (ex.: INVALID_TOKEN), se houver. */
 export function codigoDoErro(erro: unknown): string | undefined {
+  // `resource()` embrulha erros que não são `Error` (como o HttpErrorResponse) num `cause`
+  if (erro instanceof Error && erro.cause instanceof HttpErrorResponse) erro = erro.cause;
   return erro instanceof HttpErrorResponse ? (erro.error as ErroApi | null)?.code : undefined;
 }
 

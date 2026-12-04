@@ -2,7 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import type { Sessao, Usuario } from '../models/usuario.model';
+import type { InfoConvite } from '../models/motorista.model';
+import type { Papel, Sessao, Usuario } from '../models/usuario.model';
+
+/** Tela inicial de cada papel. */
+export function rotaInicial(papel: Papel | undefined): string {
+  return papel === 'DRIVER' ? '/meus-veiculos' : '/painel';
+}
 
 interface Mensagem {
   message: string;
@@ -23,6 +29,9 @@ export class AuthService {
 
   readonly usuario = this._usuario.asReadonly();
   readonly logado = computed(() => this._usuario() !== null);
+  readonly papel = computed(() => this._usuario()?.role);
+  /** Para onde ir depois de entrar, conforme o papel. */
+  readonly inicio = computed(() => rotaInicial(this.papel()));
 
   get token(): string | null {
     return this.accessToken;
@@ -53,6 +62,17 @@ export class AuthService {
   alterarSenha(currentPassword: string, newPassword: string): Promise<void> {
     return firstValueFrom(
       this.http.post<void>('/api/auth/change-password', { currentPassword, newPassword }),
+    );
+  }
+
+  infoConvite(token: string): Promise<InfoConvite> {
+    return firstValueFrom(this.http.post<InfoConvite>('/api/auth/invite-info', { token }));
+  }
+
+  /** Define a senha do motorista convidado e já abre a sessão. */
+  async aceitarConvite(token: string, password: string): Promise<void> {
+    this.iniciar(
+      await firstValueFrom(this.http.post<Sessao>('/api/auth/accept-invite', { token, password })),
     );
   }
 
