@@ -69,22 +69,22 @@ comando, US3 = padrão de commits).
 
 > Escrever antes da implementação e ver falhar.
 
-- [ ] T019 [P] [US1] Testar o `SafeMailSender` em `apps/api/src/modules/mail/infrastructure/safe-mail-sender.spec.ts`: entrega depois de uma falha; nunca rejeita mesmo falhando sempre; chama o adaptador exatamente 2 vezes
-- [ ] T020 [P] [US1] Testar `createMailSender` em `apps/api/src/modules/mail/infrastructure/mail-sender.factory.spec.ts`: `MAIL_DRIVER=smtp` → `SafeMailSender` envolvendo `SmtpMailSender`
-- [ ] T021 [P] [US1] Testar os templates em `apps/api/src/modules/mail/application/templates/templates.spec.ts`: `testMail(to)` tem assunto "E-mail de teste" e corpos HTML e texto; `escapeHtml` neutraliza `<script>`
-- [ ] T022 [P] [US1] Testar a rota em `apps/api/test/dev-mail.e2e-spec.ts` (Supertest, `MAIL_SENDER` trocado por `FakeMailSender`, `PrismaService` simulado): `{to}` válido → 202 e a mensagem é registrada; sem corpo → 202 para `dev@localhost`; `to` inválido → 400; `NODE_ENV=production` → 404
+- [x] T019 [P] [US1] Testar o `SafeMailSender` em `apps/api/src/modules/mail/infrastructure/safe-mail-sender.spec.ts`: entrega depois de uma falha; nunca rejeita mesmo falhando sempre; chama o adaptador exatamente 2 vezes
+- [x] T020 [P] [US1] Testar `createMailSender` em `apps/api/src/modules/mail/infrastructure/mail-sender.factory.spec.ts`: `MAIL_DRIVER=smtp` → `SafeMailSender` envolvendo `SmtpMailSender`
+- [x] T021 [P] [US1] Testar os templates em `apps/api/src/modules/mail/application/templates/templates.spec.ts`: `testMail(to)` tem assunto "E-mail de teste" e corpos HTML e texto; `escapeHtml` neutraliza `<script>`
+- [x] T022 [P] [US1] Testar a rota em `apps/api/test/dev-mail.e2e-spec.ts` (Supertest, `MAIL_SENDER` trocado por `FakeMailSender`, `PrismaService` simulado): `{to}` válido → 202 e a mensagem é registrada; sem corpo → 202 para `dev@localhost`; `to` inválido → 400; `NODE_ENV=production` → 404
 
 ### Implementation for User Story 1
 
-- [ ] T023 [P] [US1] Criar a porta `MailSender`, `MailMessage` (`to`, `subject`, `html`, `text`) e o símbolo `MAIL_SENDER` em `apps/api/src/modules/mail/application/ports/mail-sender.ts`, conforme `contracts/mail-sender.md`
-- [ ] T024 [P] [US1] Criar `escapeHtml`, `layout` e `button` em `apps/api/src/modules/mail/application/templates/layout.ts` e `testMail(to)` em `apps/api/src/modules/mail/application/templates/test-mail.ts`
-- [ ] T025 [P] [US1] Implementar `SmtpMailSender` (Nodemailer, `secure: false`, remetente `MAIL_FROM`) em `apps/api/src/modules/mail/infrastructure/smtp-mail-sender.ts`
-- [ ] T026 [P] [US1] Implementar `FakeMailSender` (`sent[]`, `failNext`, `last()`, `tokenFor(to)`) em `apps/api/src/modules/mail/infrastructure/fake-mail-sender.ts`
-- [ ] T027 [US1] Implementar `SafeMailSender` (2 tentativas, intervalo configurável com padrão de 1000 ms, `Logger('Mail')` no sucesso e na falha, nunca lança) em `apps/api/src/modules/mail/infrastructure/safe-mail-sender.ts`
-- [ ] T028 [US1] Implementar `createMailSender(env)` em `apps/api/src/modules/mail/infrastructure/mail-sender.factory.ts`, sempre devolvendo o adaptador envolto em `SafeMailSender`
-- [ ] T029 [P] [US1] Implementar `DevOnlyGuard` (lança `NotFoundException` quando `NODE_ENV !== 'development'`) em `apps/api/src/shared/infrastructure/dev-only.guard.ts`
-- [ ] T030 [US1] Implementar `DevMailController` (`POST /dev/test-mail`, `@HttpCode(202)`, `@UseGuards(DevOnlyGuard)`, corpo `z.object({ to: z.string().email().default('dev@localhost') })`, resposta `{ sent: true, to }`) em `apps/api/src/modules/mail/infrastructure/dev-mail.controller.ts`
-- [ ] T031 [US1] Criar o `MailModule` global (provider `MAIL_SENDER` via `createMailSender` com `ConfigService`, controller de dev) em `apps/api/src/modules/mail/infrastructure/mail.module.ts` e importar em `apps/api/src/app.module.ts`
+- [x] T023 [P] [US1] Criar a porta `MailSender`, `MailMessage` (`to`, `subject`, `html`, `text`) e o símbolo `MAIL_SENDER` em `apps/api/src/modules/mail/application/ports/mail-sender.ts`, conforme `contracts/mail-sender.md`
+- [x] T024 [P] [US1] Criar `escapeHtml`, `layout` e `button` em `apps/api/src/modules/mail/application/templates/layout.ts` e `testMail(to)` em `apps/api/src/modules/mail/application/templates/test-mail.ts`
+- [x] T025 [P] [US1] Implementar `SmtpMailSender` (Nodemailer, `secure: false`, remetente `MAIL_FROM`) em `apps/api/src/modules/mail/infrastructure/smtp-mail-sender.ts`
+- [x] T026 [P] [US1] Implementar `FakeMailSender` (`sent[]`, `failNext`, `last()`, `tokenFor(to)`) em `apps/api/src/modules/mail/infrastructure/fake-mail-sender.ts`
+- [x] T027 [US1] Implementar `SafeMailSender` (2 tentativas, intervalo configurável com padrão de 1000 ms, `Logger('Mail')` no sucesso e na falha, nunca lança) em `apps/api/src/modules/mail/infrastructure/safe-mail-sender.ts`
+- [x] T028 [US1] Implementar `createMailSender(env)` em `apps/api/src/modules/mail/infrastructure/mail-sender.factory.ts`, sempre devolvendo o adaptador envolto em `SafeMailSender`
+- [x] T029 [P] [US1] Implementar `DevOnlyGuard` (lança `NotFoundException` quando `NODE_ENV !== 'development'`) em `apps/api/src/shared/infrastructure/dev-only.guard.ts`
+- [x] T030 [US1] Implementar `DevMailController` (`POST /dev/test-mail`, `@HttpCode(202)`, `@UseGuards(DevOnlyGuard)`, corpo `z.object({ to: z.string().email().default('dev@localhost') })`, resposta `{ sent: true, to }`) em `apps/api/src/modules/mail/infrastructure/dev-mail.controller.ts`
+- [x] T031 [US1] Criar o `MailModule` global (provider `MAIL_SENDER` via `createMailSender` com `ConfigService`, controller de dev) em `apps/api/src/modules/mail/infrastructure/mail.module.ts` e importar em `apps/api/src/app.module.ts`
 
 **Checkpoint**: US1 testável sozinha. `npm test -w api` e `npm run test:e2e -w api` passam sem banco e sem Mailpit.
 
