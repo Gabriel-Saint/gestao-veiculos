@@ -1,5 +1,6 @@
 import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
 import type { Response } from 'express';
+import { Public } from './http/public.decorator.js';
 import { PrismaService } from './prisma.service.js';
 
 export interface Health {
@@ -7,6 +8,7 @@ export interface Health {
   database: 'up' | 'down';
 }
 
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(private readonly prisma: PrismaService) {}
