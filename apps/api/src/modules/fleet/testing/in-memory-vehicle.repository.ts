@@ -11,6 +11,9 @@ export class InMemoryVehicleRepository implements VehicleRepository {
   /** Nomes dos autores, como o join com `users` faria. */
   readonly userNames = new Map<string, string>();
 
+  /** `nameOf` resolve autores fora do mapa (ex.: o repositório de usuários do app de teste). */
+  constructor(private readonly nameOf?: (userId: string) => string | undefined) {}
+
   async list(fleetId: string) {
     return [...this.vehicles.values()]
       .filter((v) => v.fleetId === fleetId)
@@ -81,7 +84,9 @@ export class InMemoryVehicleRepository implements VehicleRepository {
       .map((r) => ({
         km: r.km,
         readAt: r.readAt,
-        author: r.readBy ? { id: r.readBy, name: this.userNames.get(r.readBy) ?? '' } : null,
+        author: r.readBy
+          ? { id: r.readBy, name: this.userNames.get(r.readBy) ?? this.nameOf?.(r.readBy) ?? '' }
+          : null,
       }));
   }
 }

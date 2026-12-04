@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { FleetModule } from './modules/fleet/infrastructure/fleet.module.js';
 import { IdentityModule } from './modules/identity/infrastructure/identity.module.js';
 import { MailModule } from './modules/mail/infrastructure/mail.module.js';
 import { validateEnv } from './shared/infrastructure/config.js';
@@ -11,6 +12,7 @@ import { SharedModule } from './shared/infrastructure/shared.module.js';
     SharedModule,
     MailModule,
     IdentityModule,
+    FleetModule,
   ],
 })
 export class AppModule {}
