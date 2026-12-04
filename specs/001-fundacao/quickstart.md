@@ -53,4 +53,9 @@ Ver a tabela completa em [contracts/commit-message.md](./contracts/commit-messag
 npm test -w api            # unitários: sem banco e sem Mailpit
 npm run test:e2e -w api    # rotas com FakeMailSender e Prisma simulado
 npm test -w web -- --watch=false
+npm run test:e2e:db -w api # integração: exige o Postgres no ar e apps/api/.env.test
 ```
+
+## Validação
+
+_Preencher no T044: data, resultado de cada seção e tempo até o e-mail aparecer (SC-001)._

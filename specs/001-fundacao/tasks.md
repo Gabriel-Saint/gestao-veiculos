@@ -108,6 +108,8 @@ comando, US3 = padrão de commits).
 - [ ] T036 [US2] Criar `SaudeService` com `httpResource<Saude>(() => '/api/health')` em `apps/web/src/app/services/saude.service.ts`
 - [ ] T037 [US2] Criar a página `inicio` (`mat-card`, `@if`/`@else` para carregando, ok e erro, `OnPush`) em `apps/web/src/app/pages/inicio/inicio.ts` e `inicio.html`
 - [ ] T038 [US2] Configurar as rotas com lazy loading (`''` → `layout-publico` com filho `inicio` via `loadComponent`) em `apps/web/src/app/app.routes.ts`
+- [ ] T046 [P] [US2] Criar `apps/api/vitest.config.e2e-db.ts` (inclui `**/*.db-e2e-spec.ts` e carrega `apps/api/.env.test`), `apps/api/.env.test.example` com `DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos_test` e o script `test:e2e:db` em `apps/api/package.json`; ignorar `*.db-e2e-spec.ts` em `apps/api/vitest.config.e2e.ts`
+- [ ] T047 [US2] Testar `GET /api/health` contra o banco real em `apps/api/test/health.db-e2e-spec.ts`: 200 `{ status: 'ok', database: 'up' }` (depende de T034 e T046; princípio V)
 
 **Checkpoint**: US1 e US2 funcionam juntas; `npm run dev` mostra a tela inicial com o estado da API.
 
@@ -121,7 +123,7 @@ comando, US3 = padrão de commits).
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T039 [US3] Criar `scripts/test-commitlint.mjs`, que roda o `@commitlint/lint` com `commitlint.config.mjs` sobre cada linha da tabela de `contracts/commit-message.md` (aceitas e recusadas, incluindo `Co-Authored-By`) e sai com código 1 se algum resultado divergir
+- [ ] T039 [US3] Instalar `@commitlint/lint` e `@commitlint/load` em `devDependencies` da raiz e criar `scripts/test-commitlint.mjs`, que roda o `@commitlint/lint` com `commitlint.config.mjs` sobre cada linha da tabela de `contracts/commit-message.md` (aceitas e recusadas, incluindo `Co-Authored-By` e linha de corpo com mais de 100 caracteres) e sai com código 1 se algum resultado divergir
 
 ### Implementation for User Story 3
 
@@ -136,7 +138,7 @@ comando, US3 = padrão de commits).
 - [ ] T041 [P] Escrever o `README.md` da raiz: pré-requisitos, `npm install`, `infra/setup-db.sh`, `npm run mailpit`, `.env`, `npm run dev`, e-mail de teste, como liberar as portas 1025/8025 se estiverem ocupadas e os comandos de teste (FR-015)
 - [ ] T042 [P] Rodar `npm run lint -w api` e `npx prettier --check .` e corrigir o que aparecer
 - [ ] T043 Rodar `npm test` na raiz (API unit + e2e, web, commits) e confirmar que passa sem Docker (SC-006)
-- [ ] T044 Validar à mão o `quickstart.md` (seções 1 a 4) com Docker, Postgres e Mailpit no ar e registrar o resultado em `specs/001-fundacao/quickstart.md`
+- [ ] T044 Com Docker, Postgres e Mailpit no ar, rodar `npm run test:e2e:db -w api` e validar à mão o `quickstart.md` (seções 1 a 4), registrando o resultado na seção "Validação" no fim de `specs/001-fundacao/quickstart.md`
 - [ ] T045 Mudar o status para `Implemented` em `specs/001-fundacao/spec.md`
 
 ---
@@ -151,10 +153,11 @@ comando, US3 = padrão de commits).
 - **US2 (Phase 4)**: depende da Phase 2 (T013, T015, T017, T018); não depende da US1.
 - **US3 (Phase 5)**: depende só do T004; pode rodar em paralelo com tudo.
 - **Polish (Phase 6)**: depois das histórias. O T044 exige o Docker ligado.
+- **T046/T047**: dentro da US2; o T047 só roda com o Postgres no ar (fora do `npm test` padrão).
 
 ### Within Each User Story
 
-- Testes primeiro, falhando (T019–T022, T032–T033, T039).
+- Testes primeiro, falhando (T019–T022, T032–T033, T047, T039).
 - Porta e templates → adaptadores → decorador → fábrica → controller → módulo.
 - Um commit por tarefa ou grupo lógico (`test(mail): ...`, `feat(mail): ...`, `feat(web): ...`).
 

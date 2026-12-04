@@ -116,7 +116,7 @@ funcionamento do sistema.
   usuário próprio e dois bancos (desenvolvimento e testes), recebendo o nome do servidor e, opcionalmente, o
   superusuário.
 - **FR-004**: O projeto MUST fornecer a definição de um serviço local de captura de e-mails, com caixa de envio
-  e painel web, que reinicia junto com a máquina.
+  e painel web, que reinicia sozinho sempre que o Docker estiver em execução.
 - **FR-005**: Todo envio de e-mail do servidor MUST passar por um único ponto de abstração, cuja implementação
   concreta é escolhida por configuração; nesta feature existem a implementação para a caixa de captura local e
   uma implementação em memória para testes.
@@ -157,7 +157,8 @@ funcionamento do sistema.
 - **SC-004**: Executar o preparo do banco duas vezes seguidas termina sem erro nas duas vezes.
 - **SC-005**: Com a caixa de captura desligada, disparar o e-mail de teste não derruba o servidor: a operação
   responde e o servidor continua atendendo.
-- **SC-006**: A suíte de testes automatizados da fundação roda sem depender de banco nem de caixa de e-mail.
+- **SC-006**: Os testes unitários e de rotas (com dublês) rodam sem depender de banco nem de caixa de
+  e-mail; os testes de integração rodam contra o banco de testes, sem tocar no banco de desenvolvimento.
 
 ## Assumptions
 

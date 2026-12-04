@@ -24,7 +24,8 @@ commitlint 21, lint-staged 16, prettier 3, concurrently 9.
 **Storage**: PostgreSQL no container existente; bancos `gestao_veiculos` e `gestao_veiculos_test`, usuário
 `gestao`. Nenhuma tabela nesta feature (só conexão).
 
-**Testing**: Vitest (API, unitários `*.spec.ts` e e2e `*.e2e-spec.ts` com Supertest); Vitest via
+**Testing**: Vitest (API, unitários `*.spec.ts` e e2e `*.e2e-spec.ts` com Supertest e dublês; e2e de
+integração `*.db-e2e-spec.ts` contra `gestao_veiculos_test` com `npm run test:e2e:db`); Vitest via
 `@angular/build:unit-test` no front.
 
 **Target Platform**: máquina local Windows 11 com Docker Desktop; navegador moderno.
@@ -33,8 +34,8 @@ commitlint 21, lint-staged 16, prettier 3, concurrently 9.
 
 **Performance Goals**: e-mail de teste visível no Mailpit em ≤ 5 s (SC-001).
 
-**Constraints**: nada sai da máquina com `MAIL_DRIVER=smtp`; testes unitários sem banco e sem Mailpit
-(SC-006); nenhum serviço externo de telemetria.
+**Constraints**: nada sai da máquina com `MAIL_DRIVER=smtp`; testes unitários e de rotas sem banco e sem
+Mailpit; integração só no banco `_test` (SC-006); nenhum serviço externo de telemetria.
 
 **Scale/Scope**: um desenvolvedor; 2 apps; 2 rotas HTTP nesta feature.
 
@@ -42,16 +43,16 @@ commitlint 21, lint-staged 16, prettier 3, concurrently 9.
 
 _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-| Princípio                | Como o plano atende                                                                                                                                                    | Status |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| I. Backend hexagonal     | `modules/mail/{application,infrastructure}`; porta `MailSender` em `application/ports`; `shared/domain` sem imports de framework; Nest só faz o wiring no `MailModule` | ✅     |
-| II. Frontend moderno     | Angular 22 zoneless (padrão do v22), standalone, `OnPush`, `inject()`, pastas por tipo, tema via `mat.theme`                                                           | ✅     |
-| III. Dados por frota     | Sem dados de negócio nesta feature                                                                                                                                     | N/A    |
-| IV. E-mail só pela porta | Rota de teste usa `MAIL_SENDER`; `SafeMailSender` garante que falha vira log; Mailpit no dev                                                                           | ✅     |
-| V. Testes obrigatórios   | Testes do `SafeMailSender`, da fábrica de adaptadores, da validação de config e dos templates; e2e das rotas com `FakeMailSender`                                      | ✅     |
-| VI. Segurança            | `.env` fora do Git, só `.env.example` versionado; `JWT_SECRET` validado (≥ 16 caracteres)                                                                              | ✅     |
-| VII. Simplicidade/local  | Sem Nx/Turbo; telemetria do template Nest (`@nestjs/observe`) removida; health check sem `@nestjs/terminus`                                                            | ✅     |
-| Fluxo (commits)          | commitlint com escopos do projeto, 72 caracteres e regra local `sem-coautoria`                                                                                         | ✅     |
+| Princípio                | Como o plano atende                                                                                                                                                                      | Status |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| I. Backend hexagonal     | `modules/mail/{application,infrastructure}`; porta `MailSender` em `application/ports`; `shared/domain` sem imports de framework; Nest só faz o wiring no `MailModule`                   | ✅     |
+| II. Frontend moderno     | Angular 22 zoneless (padrão do v22), standalone, `OnPush`, `inject()`, pastas por tipo, tema via `mat.theme`                                                                             | ✅     |
+| III. Dados por frota     | Sem dados de negócio nesta feature                                                                                                                                                       | N/A    |
+| IV. E-mail só pela porta | Rota de teste usa `MAIL_SENDER`; `SafeMailSender` garante que falha vira log; Mailpit no dev                                                                                             | ✅     |
+| V. Testes obrigatórios   | Testes do `SafeMailSender`, da fábrica de adaptadores, da validação de config e dos templates; e2e das rotas com `FakeMailSender`; `health.db-e2e-spec.ts` contra `gestao_veiculos_test` | ✅     |
+| VI. Segurança            | `.env` fora do Git, só `.env.example` versionado; `JWT_SECRET` validado (≥ 16 caracteres)                                                                                                | ✅     |
+| VII. Simplicidade/local  | Sem Nx/Turbo; telemetria do template Nest (`@nestjs/observe`) removida; health check sem `@nestjs/terminus`                                                                              | ✅     |
+| Fluxo (commits)          | commitlint com escopos do projeto, 72 caracteres e regra local `sem-coautoria`                                                                                                           | ✅     |
 
 **Pós-design (Phase 1)**: reavaliado após `data-model.md` e `contracts/`; nenhuma violação nova.
 
@@ -87,6 +88,8 @@ apps/api/
 ├── prisma.config.ts
 ├── prisma/schema.prisma  # só generator + datasource nesta feature
 ├── .env.example
+├── .env.test.example     # DATABASE_URL do gestao_veiculos_test
+├── vitest.config.e2e-db.ts
 ├── src/
 │   ├── main.ts           # prefixo /api, filtro de erros, StandardSchemaValidationPipe
 │   ├── app.module.ts
@@ -116,7 +119,8 @@ apps/api/
 │           └── mail.module.ts
 └── test/
     ├── dev-mail.e2e-spec.ts
-    └── health.e2e-spec.ts
+    ├── health.e2e-spec.ts
+    └── health.db-e2e-spec.ts   # contra o banco de testes real
 
 apps/web/
 ├── proxy.conf.json       # /api → http://localhost:3000
