@@ -25,6 +25,11 @@ import { ResendConfirmation } from '../application/use-cases/resend-confirmation
 import { RequestPasswordReset } from '../application/use-cases/request-password-reset.js';
 import { ResetPassword } from '../application/use-cases/reset-password.js';
 import { ChangePassword } from '../application/use-cases/change-password.js';
+import { AcceptInvite } from '../application/use-cases/accept-invite.js';
+import { GetInvite } from '../application/use-cases/get-invite.js';
+import { SendDriverInvite } from '../application/use-cases/send-driver-invite.js';
+import { DRIVER_INVITATIONS } from '../../fleet/application/ports/driver-invitations.js';
+import { IdentityDriverInvitations } from './identity-driver-invitations.js';
 import { AuthController } from './http/auth.controller.js';
 import { JwtAuthGuard } from './http/jwt-auth.guard.js';
 import { PrismaAuthTokenRepository } from './persistence/prisma-auth-token.repository.js';
@@ -124,6 +129,9 @@ const useCases = [
   RequestPasswordReset,
   ResetPassword,
   ChangePassword,
+  GetInvite,
+  AcceptInvite,
+  SendDriverInvite,
 ];
 const useCaseProviders: Provider[] = useCases.map((UseCase) => ({
   provide: UseCase,
@@ -143,9 +151,11 @@ const useCaseProviders: Provider[] = useCases.map((UseCase) => ({
     ...ports,
     depsProvider,
     ...useCaseProviders,
+    { provide: DRIVER_INVITATIONS, useClass: IdentityDriverInvitations },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     // roda depois do JWT, que põe o actor na requisição
     { provide: APP_GUARD, useClass: RolesGuard },
   ],
+  exports: [DRIVER_INVITATIONS],
 })
 export class IdentityModule {}

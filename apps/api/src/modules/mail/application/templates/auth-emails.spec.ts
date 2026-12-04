@@ -1,6 +1,7 @@
 import {
   accountExistsMail,
   confirmEmailMail,
+  driverInviteMail,
   passwordChangedMail,
   resetPasswordMail,
 } from './auth-emails.js';
@@ -34,5 +35,13 @@ describe('e-mails de autenticação', () => {
     expect(msg.subject).toBe('Sua senha foi alterada');
     expect(msg.html).not.toContain('<a ');
     expect(msg.html).toContain('&lt;b&gt;Ana&lt;/b&gt;');
+  });
+
+  it('"Convite de motorista" leva frota, link e validade de 72 horas', () => {
+    const msg = driverInviteMail({ to: 'c@b.com', name: 'Carlos', fleetName: 'Frota <Ana>', link });
+    expect(msg.subject).toBe('Convite de motorista');
+    expect(msg.text).toContain(link);
+    expect(msg.text).toContain('72 horas');
+    expect(msg.html).toContain('Frota &lt;Ana&gt;');
   });
 });

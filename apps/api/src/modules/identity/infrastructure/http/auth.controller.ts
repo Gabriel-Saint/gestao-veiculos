@@ -18,6 +18,8 @@ import { ResendConfirmation } from '../../application/use-cases/resend-confirmat
 import { RequestPasswordReset } from '../../application/use-cases/request-password-reset.js';
 import { ResetPassword } from '../../application/use-cases/reset-password.js';
 import { ChangePassword } from '../../application/use-cases/change-password.js';
+import { AcceptInvite } from '../../application/use-cases/accept-invite.js';
+import { GetInvite } from '../../application/use-cases/get-invite.js';
 import {
   ChangePasswordBody,
   EmailBody,
@@ -44,6 +46,8 @@ export class AuthController {
     private readonly requestPasswordReset: RequestPasswordReset,
     private readonly resetPassword: ResetPassword,
     private readonly changePassword: ChangePassword,
+    private readonly getInvite: GetInvite,
+    private readonly acceptInvite: AcceptInvite,
     @Inject(IDENTITY_CONFIG) private readonly identity: IdentityConfig,
     config: ConfigService<Env, true>,
   ) {
@@ -82,6 +86,23 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ) {
     return this.respondWithSession(res, await this.login.execute(body));
+  }
+
+  @Public()
+  @Post('invite-info')
+  @HttpCode(200)
+  inviteInfo(@Body({ schema: TokenBody }) body: TokenBody) {
+    return this.getInvite.execute(body);
+  }
+
+  @Public()
+  @Post('accept-invite')
+  @HttpCode(200)
+  async accept(
+    @Body({ schema: ResetPasswordBody }) body: ResetPasswordBody,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    return this.respondWithSession(res, await this.acceptInvite.execute(body));
   }
 
   @Public()

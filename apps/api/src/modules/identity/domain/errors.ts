@@ -8,6 +8,12 @@ export const IdentityErrors = {
     new DomainError('WEAK_PASSWORD', `Senha fraca: ${reason}`, 'validation'),
   invalidToken: () =>
     new DomainError('INVALID_TOKEN', 'Link inválido ou expirado. Peça um novo.', 'validation'),
+  invalidInvite: () =>
+    new DomainError(
+      'INVALID_TOKEN',
+      'Link inválido ou expirado. Peça um novo ao dono da frota.',
+      'validation',
+    ),
   invalidCredentials: () =>
     new DomainError('INVALID_CREDENTIALS', 'E-mail ou senha inválidos', 'unauthorized'),
   invalidSession: () =>

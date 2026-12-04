@@ -68,3 +68,21 @@ export function passwordChangedMail({ to, name }: { to: string; name: string }):
     text: `Olá, ${name}!\n\nA senha da sua conta acabou de ser alterada e as outras sessões foram encerradas.\nSe não foi você, redefina a senha imediatamente pela opção "Esqueci minha senha".\n`,
   };
 }
+
+export function driverInviteMail({
+  to,
+  name,
+  fleetName,
+  link,
+}: LinkMail & { fleetName: string }): MailMessage {
+  const subject = 'Convite de motorista';
+  return {
+    to,
+    subject,
+    html: layout(
+      subject,
+      `<p>Olá, ${escapeHtml(name)}!</p><p>Você foi convidado para dirigir na frota <strong>${escapeHtml(fleetName)}</strong>. Defina sua senha para entrar; o link vale por 72 horas e só pode ser usado uma vez.</p>${button(link, 'Definir senha')}`,
+    ),
+    text: `Olá, ${name}!\n\nVocê foi convidado para dirigir na frota ${fleetName}.\nDefina sua senha para entrar (válido por 72 horas, uso único):\n${link}\n`,
+  };
+}
