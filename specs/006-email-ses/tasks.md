@@ -86,8 +86,8 @@ não derruba nada.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T010 [P] Rodar `npm run lint -w api` e `npx prettier --check .` sem erros
-- [ ] T011 Rodar `npm test` na raiz e `ng build` do front, tudo verde
+- [x] T010 [P] Rodar `npm run lint -w api` e `npx prettier --check .` sem erros
+- [x] T011 Rodar `npm test` na raiz e `ng build` do front, tudo verde
 - [ ] T012 Com o SES configurado: roteiro de `quickstart.md` (simulador, próprio e-mail, reset de senha via SES,
       chave inválida), anotando o resultado em "Validação"
 - [ ] T013 Mudar o status para `Implemented` em `specs/006-email-ses/spec.md` depois da T012
