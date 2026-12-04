@@ -21,7 +21,7 @@ export class InMemoryVehicleRepository implements VehicleRepository {
     return [...this.vehicles.values()]
       .filter((v) => v.fleetId === fleetId && this.visible(v.id, assignedTo))
       .sort((a, b) => a.plate.value.localeCompare(b.plate.value))
-      .map(clone);
+      .map((v) => clone(v));
   }
 
   async findById(fleetId: string, id: string, assignedTo?: string) {
