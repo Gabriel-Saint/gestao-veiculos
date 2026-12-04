@@ -15,7 +15,7 @@ export default async function setup() {
   await client.connect();
   try {
     await client.query(
-      'TRUNCATE TABLE odometer_readings, vehicles, refresh_tokens, auth_tokens, users, fleets RESTART IDENTITY CASCADE',
+      'TRUNCATE TABLE vehicle_drivers, drivers, odometer_readings, vehicles, refresh_tokens, auth_tokens, users, fleets RESTART IDENTITY CASCADE',
     );
   } finally {
     await client.end();

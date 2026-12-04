@@ -41,6 +41,7 @@ model User {
   authTokens    AuthToken[]
   refreshTokens RefreshToken[]
   readings      OdometerReading[]
+  driver        Driver?
 
   @@map("users")
 }
@@ -55,6 +56,7 @@ model Fleet {
   owner    User      @relation("FleetOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   members  User[]    @relation("FleetMembers")
   vehicles Vehicle[]
+  drivers  Driver[]
 
   @@map("fleets")
 }
@@ -105,7 +107,8 @@ model Vehicle {
   updatedAt    DateTime  @updatedAt @map("updated_at")
 
   fleet    Fleet             @relation(fields: [fleetId], references: [id], onDelete: Cascade)
-  readings OdometerReading[]
+  readings    OdometerReading[]
+  assignments VehicleDriver[]
 
   @@unique([fleetId, plate])
   @@map("vehicles")
@@ -125,4 +128,36 @@ model OdometerReading {
 
   @@unique([vehicleId, km])
   @@map("odometer_readings")
+}
+
+model Driver {
+  id        String   @id @db.Uuid
+  userId    String   @unique @map("user_id") @db.Uuid
+  fleetId   String   @map("fleet_id") @db.Uuid
+  cnhNumber String   @map("cnh_number")
+  cnhDue    DateTime @map("cnh_due") @db.Date
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fleet       Fleet           @relation(fields: [fleetId], references: [id], onDelete: Cascade)
+  assignments VehicleDriver[]
+
+  @@unique([fleetId, cnhNumber])
+  @@map("drivers")
+}
+
+model VehicleDriver {
+  id        String   @id @db.Uuid
+  vehicleId String   @map("vehicle_id") @db.Uuid
+  driverId  String   @map("driver_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  driver  Driver  @relation(fields: [driverId], references: [id], onDelete: Cascade)
+
+  @@unique([vehicleId, driverId])
+  @@index([driverId])
+  @@map("vehicle_drivers")
 }
