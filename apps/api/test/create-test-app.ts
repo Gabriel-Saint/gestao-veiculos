@@ -4,6 +4,7 @@ import type { FakeMailSender } from '../src/modules/mail/infrastructure/fake-mai
 import type { InMemorySessionRepository } from '../src/modules/identity/testing/in-memory-session.repository.js';
 import type { InMemoryUserRepository } from '../src/modules/identity/testing/in-memory-user.repository.js';
 import type { InMemoryVehicleRepository } from '../src/modules/fleet/testing/in-memory-vehicle.repository.js';
+import type { InMemoryDriverRepository } from '../src/modules/fleet/testing/in-memory-driver.repository.js';
 import type { Actor } from '../src/shared/application/actor.js';
 
 export interface TestApp {
@@ -13,6 +14,7 @@ export interface TestApp {
   users: InMemoryUserRepository;
   sessions: InMemorySessionRepository;
   vehicles: InMemoryVehicleRepository;
+  drivers: InMemoryDriverRepository;
   /** Access token válido para qualquer ator (ex.: um motorista, que ainda não tem cadastro). */
   tokenFor(actor: Actor): string;
 }
@@ -47,6 +49,11 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
     await import('../src/modules/fleet/application/ports/vehicle-repository.js');
   const { InMemoryVehicleRepository } =
     await import('../src/modules/fleet/testing/in-memory-vehicle.repository.js');
+  const { DRIVER_REPOSITORY } =
+    await import('../src/modules/fleet/application/ports/driver-repository.js');
+  const { InMemoryDriverRepository } =
+    await import('../src/modules/fleet/testing/in-memory-driver.repository.js');
+  const { User } = await import('../src/modules/identity/domain/user.js');
   const { JwtService } = await import('@nestjs/jwt');
 
   const { FakeMailSender } = await import('../src/modules/mail/infrastructure/fake-mail-sender.js');
@@ -62,6 +69,33 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
   const users = new InMemoryUserRepository();
   const sessions = new InMemorySessionRepository();
   const vehicles = new InMemoryVehicleRepository((id) => users.users.get(id)?.name);
+  // o motorista também é uma conta: convite cria o usuário, remoção apaga, aceite ativa
+  const drivers = new InMemoryDriverRepository(new Set(), undefined, {
+    emailTaken: (email) => [...users.users.values()].some((u) => u.email === email),
+    add: (d) =>
+      users.users.set(
+        d.userId,
+        User.restore({
+          id: d.userId,
+          name: d.name,
+          email: d.email,
+          passwordHash: null,
+          role: 'DRIVER',
+          status: 'PENDING',
+          fleetId: d.fleetId,
+        }),
+      ),
+    rename: (userId, name) => {
+      const u = users.users.get(userId);
+      if (u) users.users.set(userId, User.restore({ ...props(u), name }));
+    },
+    remove: (userId) => {
+      users.users.delete(userId);
+      void sessions.revokeAllForUser(userId, new Date());
+    },
+    statusOf: (userId) => users.users.get(userId)?.status,
+  });
+  vehicles.assignedUsers = (vehicleId) => drivers.assignedUsers(vehicleId);
   const prisma = {
     $queryRaw: vi.fn().mockResolvedValue([{ '?column?': 1 }]),
     $disconnect: vi.fn(),
@@ -81,6 +115,8 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
     .useValue(new FakeHasher())
     .overrideProvider(VEHICLE_REPOSITORY)
     .useValue(vehicles)
+    .overrideProvider(DRIVER_REPOSITORY)
+    .useValue(drivers)
     .compile();
 
   const app = moduleRef.createNestApplication({ logger: false });
@@ -89,5 +125,18 @@ export async function createTestApp(nodeEnv = 'development'): Promise<TestApp> {
   const jwt = app.get(JwtService);
   const tokenFor = (a: Actor) =>
     jwt.sign({ sub: a.userId, role: a.role, fleetId: a.fleetId, sid: a.sessionId });
-  return { app, mail, prisma, users, sessions, vehicles, tokenFor };
+  return { app, mail, prisma, users, sessions, vehicles, drivers, tokenFor };
+}
+
+function props(u: {
+  id: string;
+  name: string;
+  email: string;
+  passwordHash: string | null;
+  role: 'OWNER' | 'DRIVER';
+  status: 'PENDING' | 'ACTIVE';
+  fleetId: string | null;
+}) {
+  const { id, name, email, passwordHash, role, status, fleetId } = u;
+  return { id, name, email, passwordHash, role, status, fleetId };
 }

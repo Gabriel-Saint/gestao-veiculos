@@ -1,7 +1,24 @@
 import { Module, type Provider } from '@nestjs/common';
 import { CLOCK, type Clock } from '../../../shared/application/ports/clock.js';
 import { ID_GENERATOR, type IdGenerator } from '../../../shared/application/ports/id-generator.js';
+import { IdentityModule } from '../../identity/infrastructure/identity.module.js';
 import { FLEET_DEPS, type FleetDeps } from '../application/fleet-deps.js';
+import {
+  DRIVER_INVITATIONS,
+  type DriverInvitations,
+} from '../application/ports/driver-invitations.js';
+import {
+  DRIVER_REPOSITORY,
+  type DriverRepository,
+} from '../application/ports/driver-repository.js';
+import { GetDriver } from '../application/use-cases/get-driver.js';
+import { InviteDriver } from '../application/use-cases/invite-driver.js';
+import { ListDrivers } from '../application/use-cases/list-drivers.js';
+import { RemoveDriver } from '../application/use-cases/remove-driver.js';
+import { ResendInvite } from '../application/use-cases/resend-invite.js';
+import { UpdateDriver } from '../application/use-cases/update-driver.js';
+import { DriversController } from './http/drivers.controller.js';
+import { PrismaDriverRepository } from './persistence/prisma-driver.repository.js';
 import {
   VEHICLE_REPOSITORY,
   type VehicleRepository,
@@ -18,12 +35,14 @@ import { PrismaVehicleRepository } from './persistence/prisma-vehicle.repository
 
 const depsProvider: Provider = {
   provide: FLEET_DEPS,
-  inject: [VEHICLE_REPOSITORY, CLOCK, ID_GENERATOR],
-  useFactory: (vehicles: VehicleRepository, clock: Clock, ids: IdGenerator): FleetDeps => ({
-    vehicles,
-    clock,
-    ids,
-  }),
+  inject: [VEHICLE_REPOSITORY, DRIVER_REPOSITORY, DRIVER_INVITATIONS, CLOCK, ID_GENERATOR],
+  useFactory: (
+    vehicles: VehicleRepository,
+    drivers: DriverRepository,
+    invitations: DriverInvitations,
+    clock: Clock,
+    ids: IdGenerator,
+  ): FleetDeps => ({ vehicles, drivers, invitations, clock, ids }),
 };
 
 const useCases = [
@@ -34,12 +53,20 @@ const useCases = [
   DeleteVehicle,
   RecordOdometerReading,
   ListOdometerReadings,
+  ListDrivers,
+  InviteDriver,
+  GetDriver,
+  UpdateDriver,
+  RemoveDriver,
+  ResendInvite,
 ];
 
 @Module({
-  controllers: [VehiclesController],
+  imports: [IdentityModule],
+  controllers: [VehiclesController, DriversController],
   providers: [
     { provide: VEHICLE_REPOSITORY, useClass: PrismaVehicleRepository },
+    { provide: DRIVER_REPOSITORY, useClass: PrismaDriverRepository },
     depsProvider,
     ...useCases.map((UseCase): Provider => ({
       provide: UseCase,

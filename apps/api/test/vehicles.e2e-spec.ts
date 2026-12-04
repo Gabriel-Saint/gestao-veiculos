@@ -158,15 +158,17 @@ describe('/api/vehicles', () => {
       expect(intacto.body).toMatchObject({ model: 'Fiat Strada', currentKm: 45_000 });
     });
 
-    it('motorista recebe 403 FORBIDDEN_ROLE', async () => {
+    it('motorista não cadastra (403) e, sem perfil na frota, tem a sessão encerrada (401)', async () => {
       const motorista = t.tokenFor({
         userId: '00000000-0000-4000-8000-00000000d001',
         role: 'DRIVER',
         fleetId: '00000000-0000-4000-8000-00000000f001',
         sessionId: 's-motorista',
       });
-      const res = await as(motorista).get('/api/vehicles').expect(403);
+      const res = await as(motorista).post('/api/vehicles').send(strada).expect(403);
       expect(res.body.code).toBe('FORBIDDEN_ROLE');
+      const lista = await as(motorista).get('/api/vehicles').expect(401);
+      expect(lista.body.code).toBe('SESSION_ENDED');
     });
   });
 

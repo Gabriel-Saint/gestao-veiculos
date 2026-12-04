@@ -21,8 +21,8 @@ import {
 /** Id malformado responde igual a veículo inexistente (FR-016). */
 const vehicleId = new UuidParamPipe(FleetErrors.vehicleNotFound);
 
+/** Listar, ver e registrar leitura: dono e motorista (escopo nos casos de uso). O resto: só o dono. */
 @Controller('vehicles')
-@Roles('OWNER')
 export class VehiclesController {
   constructor(
     private readonly listVehicles: ListVehicles,
@@ -40,6 +40,7 @@ export class VehiclesController {
   }
 
   @Post()
+  @Roles('OWNER')
   @HttpCode(201)
   create(
     @CurrentActor() actor: Actor,
@@ -54,6 +55,7 @@ export class VehiclesController {
   }
 
   @Patch(':id')
+  @Roles('OWNER')
   update(
     @CurrentActor() actor: Actor,
     @Param('id', vehicleId) id: string,
@@ -63,6 +65,7 @@ export class VehiclesController {
   }
 
   @Delete(':id')
+  @Roles('OWNER')
   @HttpCode(204)
   async remove(@CurrentActor() actor: Actor, @Param('id', vehicleId) id: string) {
     await this.deleteVehicle.execute(actor, id);
