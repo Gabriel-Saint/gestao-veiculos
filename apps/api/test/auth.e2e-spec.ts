@@ -176,4 +176,45 @@ describe('/api/auth', () => {
       expect(res.body.code).toBe('WEAK_PASSWORD');
     });
   });
+
+  describe('alterar senha (US4)', () => {
+    const entrar = async (agent: ReturnType<typeof request.agent>, password: string) =>
+      (await agent.post('/api/auth/login').send({ email: ana.email, password }).expect(200)).body
+        .accessToken as string;
+
+    it('change-password sem token responde 401', async () => {
+      await http()
+        .post('/api/auth/change-password')
+        .send({ currentPassword: 'a', newPassword: 'b' })
+        .expect(401);
+    });
+
+    it('senha atual errada responde 400 WRONG_CURRENT_PASSWORD', async () => {
+      const token = await entrar(request.agent(t.app.getHttpServer()), ana.password);
+      const res = await http()
+        .post('/api/auth/change-password')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ currentPassword: 'errada123', newPassword: 'outraSenha2' })
+        .expect(400);
+      expect(res.body.code).toBe('WRONG_CURRENT_PASSWORD');
+    });
+
+    it('troca a senha (204), mantém esta sessão e derruba as outras', async () => {
+      const atual = request.agent(t.app.getHttpServer());
+      const outra = request.agent(t.app.getHttpServer());
+      const token = await entrar(atual, ana.password);
+      await entrar(outra, ana.password);
+
+      await atual
+        .post('/api/auth/change-password')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ currentPassword: ana.password, newPassword: 'outraSenha2' })
+        .expect(204);
+
+      expect(t.mail.last()!.subject).toBe('Sua senha foi alterada');
+      await atual.post('/api/auth/refresh').expect(200);
+      await outra.post('/api/auth/refresh').expect(401);
+      ana.password = 'outraSenha2';
+    });
+  });
 });

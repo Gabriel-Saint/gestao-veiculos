@@ -17,7 +17,9 @@ import { RegisterOwner } from '../../application/use-cases/register-owner.js';
 import { ResendConfirmation } from '../../application/use-cases/resend-confirmation.js';
 import { RequestPasswordReset } from '../../application/use-cases/request-password-reset.js';
 import { ResetPassword } from '../../application/use-cases/reset-password.js';
+import { ChangePassword } from '../../application/use-cases/change-password.js';
 import {
+  ChangePasswordBody,
   EmailBody,
   LoginBody,
   MESSAGES,
@@ -41,6 +43,7 @@ export class AuthController {
     private readonly getCurrentUser: GetCurrentUser,
     private readonly requestPasswordReset: RequestPasswordReset,
     private readonly resetPassword: ResetPassword,
+    private readonly changePassword: ChangePassword,
     @Inject(IDENTITY_CONFIG) private readonly identity: IdentityConfig,
     config: ConfigService<Env, true>,
   ) {
@@ -116,6 +119,15 @@ export class AuthController {
   async reset(@Body({ schema: ResetPasswordBody }) body: ResetPasswordBody) {
     await this.resetPassword.execute(body);
     return { message: MESSAGES.passwordReset };
+  }
+
+  @Post('change-password')
+  @HttpCode(204)
+  async change(
+    @CurrentActor() actor: Actor,
+    @Body({ schema: ChangePasswordBody }) body: ChangePasswordBody,
+  ) {
+    await this.changePassword.execute(actor, body);
   }
 
   @Get('me')
