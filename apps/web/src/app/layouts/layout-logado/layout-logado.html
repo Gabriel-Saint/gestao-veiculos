@@ -1,8 +1,8 @@
 <mat-toolbar>
-  <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
-  <a class="titulo" [routerLink]="auth.inicio()"
-    >{{ auth.usuario()?.fleet?.name ?? 'Gestão de Veículos' }}</a
-  >
+  <a class="marca" [routerLink]="auth.inicio()">
+    <span class="logo material-symbols-outlined" aria-hidden="true">local_shipping</span>
+    <span class="titulo">{{ auth.usuario()?.fleet?.name ?? 'Gestão de Veículos' }}</span>
+  </a>
   <nav class="nav">
     @if (auth.papel() === 'OWNER') {
     <a mat-button routerLink="/painel" routerLinkActive="ativo">
@@ -25,9 +25,10 @@
     }
   </nav>
   <span class="espaco"></span>
-  <button mat-button [matMenuTriggerFor]="menuUsuario" aria-label="Menu do usuário">
-    <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
-    {{ auth.usuario()?.name }}
+  <button mat-button class="usuario" [matMenuTriggerFor]="menuUsuario" aria-label="Menu do usuário">
+    <span class="avatar" aria-hidden="true">{{ inicial() }}</span>
+    <span class="nome">{{ auth.usuario()?.name }}</span>
+    <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
   </button>
   <mat-menu #menuUsuario="matMenu" xPosition="before">
     <a mat-menu-item routerLink="/alterar-senha">

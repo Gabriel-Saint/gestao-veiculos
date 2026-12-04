@@ -82,7 +82,7 @@ description: 'Lista de tarefas da feature 007-visual-profissional'
 
 ## Phase 6: User Story 4 - Área logada no mesmo padrão (Priority: P2)
 
-- [ ] T013 [US4] `web/layouts/layout-logado/`: barra branca com borda, logo na cor da marca, item ativo com
+- [x] T013 [US4] `web/layouts/layout-logado/`: barra branca com borda, logo na cor da marca, item ativo com
       texto da marca e fundo a 10%; `web/pages/alterar-senha/` no padrão (`h1`, sem confirmação, checklist);
       `layout-logado.spec.ts` verde
 
@@ -90,9 +90,9 @@ description: 'Lista de tarefas da feature 007-visual-profissional'
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T014 [P] Varredura: todo `span.material-symbols-outlined` decorativo com `aria-hidden="true"` em `web/`
-- [ ] T015 [P] Rodar `npm run lint -w api` e `npx prettier --check .`
-- [ ] T016 Rodar `npm test` na raiz e `ng build`, tudo verde
+- [x] T014 [P] Varredura: todo `span.material-symbols-outlined` decorativo com `aria-hidden="true"` em `web/`
+- [x] T015 [P] Rodar `npm run lint -w api` e `npx prettier --check .`
+- [x] T016 Rodar `npm test` na raiz e `ng build`, tudo verde
 - [ ] T017 Roteiro manual de `quickstart.md` (1440px e 390px), anotando em "Validação"
 - [ ] T018 Mudar o status para `Implemented` em `spec.md` depois da T017
 
