@@ -18,6 +18,8 @@ export interface RegisterOwnerInput {
   name: string;
   email: string;
   password: string;
+  /** Nome da empresa; sem ele a frota vira "Frota de {nome}". */
+  fleetName?: string;
 }
 
 /**
@@ -31,6 +33,8 @@ export class RegisterOwner {
     const email = Email.create(input.email);
     const name = User.validName(input.name);
     PasswordPolicy.check(input.password);
+    // valida antes de qualquer efeito; a frota de verdade é criada abaixo
+    Fleet.forOwner('', { id: '', name }, input.fleetName);
 
     const existing = await this.deps.users.findByEmail(email.value);
     if (existing) return this.handleExisting(existing);
@@ -42,7 +46,10 @@ export class RegisterOwner {
       passwordHash: await this.deps.hasher.hash(input.password),
       fleetId: this.deps.ids.next(),
     });
-    await this.deps.users.createOwnerWithFleet(user, Fleet.forOwner(user.fleetId!, user));
+    await this.deps.users.createOwnerWithFleet(
+      user,
+      Fleet.forOwner(user.fleetId!, user, input.fleetName),
+    );
     await this.sendConfirmation(user);
   }
 

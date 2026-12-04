@@ -4,6 +4,12 @@ export const IdentityErrors = {
   invalidEmail: () => new DomainError('INVALID_EMAIL', 'E-mail inválido', 'validation'),
   invalidName: () =>
     new DomainError('INVALID_NAME', 'O nome precisa ter de 1 a 100 caracteres', 'validation'),
+  invalidFleetName: () =>
+    new DomainError(
+      'INVALID_FLEET_NAME',
+      'Informe o nome da empresa (até 100 caracteres)',
+      'validation',
+    ),
   weakPassword: (reason: string) =>
     new DomainError('WEAK_PASSWORD', `Senha fraca: ${reason}`, 'validation'),
   invalidToken: () =>

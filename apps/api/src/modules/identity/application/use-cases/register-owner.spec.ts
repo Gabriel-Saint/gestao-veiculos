@@ -27,6 +27,23 @@ describe('RegisterOwner', () => {
     expect(saved).toMatchObject({ type: 'CONFIRM_EMAIL', userId: user!.id });
   });
 
+  it('com nome da empresa, a frota recebe esse nome sem espaços nas pontas', async () => {
+    await register.execute({ ...input, fleetName: '  Transportes Silva ' });
+    const user = await kit.users.findByEmail('ana@exemplo.com');
+    expect(await kit.users.findFleetName(user!.fleetId!)).toBe('Transportes Silva');
+  });
+
+  it.each(['   ', 'x'.repeat(101)])(
+    'nome da empresa inválido (%s) é recusado sem criar nada',
+    async (fleetName) => {
+      await expect(register.execute({ ...input, fleetName })).rejects.toThrow(
+        expect.objectContaining({ code: 'INVALID_FLEET_NAME' }),
+      );
+      expect(kit.users.users.size).toBe(0);
+      expect(kit.mail.sent).toHaveLength(0);
+    },
+  );
+
   it('trata e-mail com maiúsculas e espaços como o mesmo', async () => {
     await register.execute(input);
     await register.execute({ ...input, email: '  ANA@exemplo.com ' });

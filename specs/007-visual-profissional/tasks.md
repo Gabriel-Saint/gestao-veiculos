@@ -70,13 +70,13 @@ description: 'Lista de tarefas da feature 007-visual-profissional'
 
 ## Phase 5: User Story 3 - Nome da empresa (Priority: P2)
 
-- [ ] T010 [P] [US3] Testar em `api/modules/identity/...` (`register-owner.spec.ts` ou equivalente): com
+- [x] T010 [P] [US3] Testar em `api/modules/identity/...` (`register-owner.spec.ts` ou equivalente): com
       `fleetName` " Transportes Silva " → frota "Transportes Silva"; sem → "Frota de {nome}"; vazio ou 101
       caracteres → `INVALID_FLEET_NAME`
-- [ ] T011 [US3] `Fleet.forOwner(id, owner, name?)` e erro `INVALID_FLEET_NAME` (400) no domínio,
+- [x] T011 [US3] `Fleet.forOwner(id, owner, name?)` e erro `INVALID_FLEET_NAME` (400) no domínio,
       `RegisterOwner` repassando `fleetName`, `RegisterBody.fleetName` opcional (máx. 200 na forma) até T010
       passar; caso em `apps/api/test/auth.e2e-spec.ts`
-- [ ] T012 [US3] `AuthService.cadastrar` aceita `fleetName` em `web/services/auth.service.ts`
+- [x] T012 [US3] `AuthService.cadastrar` aceita `fleetName` em `web/services/auth.service.ts`
 
 ---
 

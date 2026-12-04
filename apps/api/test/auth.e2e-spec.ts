@@ -30,6 +30,23 @@ describe('/api/auth', () => {
       expect(res.body.code).toBe('WEAK_PASSWORD');
     });
 
+    it('register com nome da empresa vazio responde 400 INVALID_FLEET_NAME', async () => {
+      const res = await http()
+        .post('/api/auth/register')
+        .send({ ...ana, email: 'c@exemplo.com', fleetName: '   ' })
+        .expect(400);
+      expect(res.body.code).toBe('INVALID_FLEET_NAME');
+    });
+
+    it('register com nome da empresa cria a frota com ele', async () => {
+      await http()
+        .post('/api/auth/register')
+        .send({ ...ana, email: 'd@exemplo.com', fleetName: 'Transportes Silva' })
+        .expect(202);
+      const user = await t.users.findByEmail('d@exemplo.com');
+      expect(await t.users.findFleetName(user!.fleetId!)).toBe('Transportes Silva');
+    });
+
     it('register recusa corpo sem campos com 400', async () => {
       await http().post('/api/auth/register').send({}).expect(400);
     });

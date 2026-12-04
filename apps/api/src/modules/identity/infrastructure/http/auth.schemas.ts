@@ -5,7 +5,12 @@ const email = z.string().max(254);
 const password = z.string().min(1).max(200);
 const token = z.string().min(1).max(200);
 
-export const RegisterBody = z.object({ name: z.string().max(200), email, password });
+export const RegisterBody = z.object({
+  name: z.string().max(200),
+  email,
+  password,
+  fleetName: z.string().max(200).optional(),
+});
 export type RegisterBody = z.infer<typeof RegisterBody>;
 
 export const LoginBody = z.object({ email, password });
