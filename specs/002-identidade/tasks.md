@@ -22,8 +22,8 @@ US4 = alterar senha logado.
 
 ## Phase 1: Setup
 
-- [ ] T001 Conferir em `apps/api/package.json` as dependências `@nestjs/jwt`, `argon2`, `cookie-parser` e `@types/cookie-parser` (instaladas no scaffold) e reinstalar nas versões do plan.md se faltarem
-- [ ] T002 [P] Adicionar `JWT_ACCESS_TTL` (inteiro > 0, padrão 900 s) e `JWT_REFRESH_DAYS` (inteiro > 0, padrão 7) em `api/shared/infrastructure/config.ts`, com casos em `config.spec.ts`, e documentar em `apps/api/.env.example`
+- [x] T001 Conferir em `apps/api/package.json` as dependências `@nestjs/jwt`, `argon2`, `cookie-parser` e `@types/cookie-parser` (instaladas no scaffold) e reinstalar nas versões do plan.md se faltarem
+- [x] T002 [P] Adicionar `JWT_ACCESS_TTL` (inteiro > 0, padrão 900 s) e `JWT_REFRESH_DAYS` (inteiro > 0, padrão 7) em `api/shared/infrastructure/config.ts`, com casos em `config.spec.ts`, e documentar em `apps/api/.env.example`
 
 ---
 
@@ -33,31 +33,31 @@ US4 = alterar senha logado.
 
 ### Banco
 
-- [ ] T003 Adicionar ao `apps/api/prisma/schema.prisma` os modelos `User`, `Fleet`, `AuthToken`, `RefreshToken` e os enums `Role`, `UserStatus`, `AuthTokenType` conforme `data-model.md` (`users.email` único; `fleets.owner_id` único; `auth_tokens.token_hash` único; índice `(user_id, type)`; `refresh_tokens.replaced_by_id uuid` nulo; colunas `snake_case` via `@map`; `@@map` nas tabelas) e gerar `apps/api/prisma/migrations/20261204120000_identidade/migration.sql` + `migration_lock.toml` com `prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script`
+- [x] T003 Adicionar ao `apps/api/prisma/schema.prisma` os modelos `User`, `Fleet`, `AuthToken`, `RefreshToken` e os enums `Role`, `UserStatus`, `AuthTokenType` conforme `data-model.md` (`users.email` único; `fleets.owner_id` único; `auth_tokens.token_hash` único; índice `(user_id, type)`; `refresh_tokens.replaced_by_id uuid` nulo; colunas `snake_case` via `@map`; `@@map` nas tabelas) e gerar `apps/api/prisma/migrations/20261204120000_identidade/migration.sql` + `migration_lock.toml` com `prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script`
 
 ### Núcleo compartilhado
 
-- [ ] T004 [P] Criar o tipo `Actor { userId, role: 'OWNER' | 'DRIVER', fleetId, sessionId }` em `api/shared/application/actor.ts`, a porta `IdGenerator` + `ID_GENERATOR` em `api/shared/application/ports/id-generator.ts`, `UuidGenerator` em `api/shared/infrastructure/uuid-generator.ts` (registrado no `SharedModule`) e `SequentialIds` em `api/shared/testing/sequential-ids.ts`
-- [ ] T005 [P] Criar `@Public()` em `api/shared/infrastructure/http/public.decorator.ts` e `@CurrentActor()` (lê `request.actor`) em `api/shared/infrastructure/http/current-actor.decorator.ts`
-- [ ] T006 Marcar `HealthController` (`api/shared/infrastructure/health.controller.ts`) e `DevMailController` (`api/modules/mail/infrastructure/dev-mail.controller.ts`) com `@Public()`
+- [x] T004 [P] Criar o tipo `Actor { userId, role: 'OWNER' | 'DRIVER', fleetId, sessionId }` em `api/shared/application/actor.ts`, a porta `IdGenerator` + `ID_GENERATOR` em `api/shared/application/ports/id-generator.ts`, `UuidGenerator` em `api/shared/infrastructure/uuid-generator.ts` (registrado no `SharedModule`) e `SequentialIds` em `api/shared/testing/sequential-ids.ts`
+- [x] T005 [P] Criar `@Public()` em `api/shared/infrastructure/http/public.decorator.ts` e `@CurrentActor()` (lê `request.actor`) em `api/shared/infrastructure/http/current-actor.decorator.ts`
+- [x] T006 Marcar `HealthController` (`api/shared/infrastructure/health.controller.ts`) e `DevMailController` (`api/modules/mail/infrastructure/dev-mail.controller.ts`) com `@Public()`
 
 ### Domínio de identidade (testes primeiro)
 
-- [ ] T007 [P] Testar `Email` em `api/modules/identity/domain/email.spec.ts`: normaliza `"  Ana@Exemplo.COM "` → `ana@exemplo.com`; recusa sem `@`, vazio e > 254 caracteres com `INVALID_EMAIL`
-- [ ] T008 [P] Testar `PasswordPolicy` em `api/modules/identity/domain/password-policy.spec.ts`: aceita `segredo123`; recusa `curto1` (< 8), `somenteletras`, `12345678` com `WEAK_PASSWORD` e motivo
-- [ ] T009 [P] Testar `AuthToken` e `Session` em `api/modules/identity/domain/auth-token.spec.ts` e `session.spec.ts` com `FixedClock`: token utilizável antes de expirar e não usado; `use()` em token usado/expirado lança `INVALID_TOKEN`; sessão ativa até 7 dias; `revoke()`; `rotate()` grava `replacedById`; `canBeReplayed(now)` só se rotacionada há < 10 s e nunca se revogada por logout
-- [ ] T010 [P] Testar `User` em `api/modules/identity/domain/user.spec.ts`: `registerOwner` nasce `OWNER`/`PENDING` com nome sem espaços nas pontas (1 a 100 caracteres, senão `INVALID_NAME`); `activate()` é idempotente; `changePassword(hash)` troca o hash
-- [ ] T011 Implementar `api/modules/identity/domain/{errors.ts, email.ts, password-policy.ts, auth-token.ts, session.ts, user.ts, fleet.ts}` até T007–T010 passarem (erros: `INVALID_EMAIL`, `INVALID_NAME`, `WEAK_PASSWORD` → validation; `INVALID_TOKEN` → validation; `INVALID_CREDENTIALS`, `INVALID_SESSION` → unauthorized; `EMAIL_NOT_CONFIRMED` → forbidden; `WRONG_CURRENT_PASSWORD`, `SAME_PASSWORD` → validation)
+- [x] T007 [P] Testar `Email` em `api/modules/identity/domain/email.spec.ts`: normaliza `"  Ana@Exemplo.COM "` → `ana@exemplo.com`; recusa sem `@`, vazio e > 254 caracteres com `INVALID_EMAIL`
+- [x] T008 [P] Testar `PasswordPolicy` em `api/modules/identity/domain/password-policy.spec.ts`: aceita `segredo123`; recusa `curto1` (< 8), `somenteletras`, `12345678` com `WEAK_PASSWORD` e motivo
+- [x] T009 [P] Testar `AuthToken` e `Session` em `api/modules/identity/domain/auth-token.spec.ts` e `session.spec.ts` com `FixedClock`: token utilizável antes de expirar e não usado; `use()` em token usado/expirado lança `INVALID_TOKEN`; sessão ativa até 7 dias; `revoke()`; `rotate()` grava `replacedById`; `canBeReplayed(now)` só se rotacionada há < 10 s e nunca se revogada por logout
+- [x] T010 [P] Testar `User` em `api/modules/identity/domain/user.spec.ts`: `registerOwner` nasce `OWNER`/`PENDING` com nome sem espaços nas pontas (1 a 100 caracteres, senão `INVALID_NAME`); `activate()` é idempotente; `changePassword(hash)` troca o hash
+- [x] T011 Implementar `api/modules/identity/domain/{errors.ts, email.ts, password-policy.ts, auth-token.ts, session.ts, user.ts, fleet.ts}` até T007–T010 passarem (erros: `INVALID_EMAIL`, `INVALID_NAME`, `WEAK_PASSWORD` → validation; `INVALID_TOKEN` → validation; `INVALID_CREDENTIALS`, `INVALID_SESSION` → unauthorized; `EMAIL_NOT_CONFIRMED` → forbidden; `WRONG_CURRENT_PASSWORD`, `SAME_PASSWORD` → validation)
 
 ### Portas, adaptadores e kit de teste
 
-- [ ] T012 Criar as portas em `api/modules/identity/application/ports/`: `user-repository.ts` (`findById`, `findByEmail`, `save`, `createOwnerWithFleet(user, fleet)`, `findFleetName(fleetId)`), `auth-token-repository.ts` (`save`, `findByHash`, `invalidateActive(userId, type, now)`), `session-repository.ts` (`save`, `findById`, `revokeAllForUser(userId, now, exceptId?)`), `password-hasher.ts` (`hash`, `verify`), `token-generator.ts` (`generate(): { value, hash }`, `hash(value)`), `access-token-issuer.ts` (`issue(actor): { token, expiresIn }`), e `api/modules/identity/application/identity-config.ts` (`appUrl`, `accessTtlSeconds`, `refreshDays`)
-- [ ] T013 [P] Criar o kit de teste em `api/modules/identity/testing/`: `in-memory-user.repository.ts`, `in-memory-auth-token.repository.ts`, `in-memory-session.repository.ts`, `fake-hasher.ts` (`hash(x) = 'hash:' + x`), `fake-access-token-issuer.ts` e `identity-test-kit.ts` (monta tudo com `FixedClock`, `SequentialIds`, `FakeMailSender`, `CryptoTokenGenerator`)
-- [ ] T014 [P] Implementar `Argon2Hasher` (`argon2id`), `CryptoTokenGenerator` (32 bytes `randomBytes` base64url, `sha256` hex) com teste em `crypto-token-generator.spec.ts`, e `JwtAccessTokenIssuer` (`JwtService.sign({ sub, role, fleetId, sid }, { expiresIn: JWT_ACCESS_TTL })`) em `api/modules/identity/infrastructure/security/`
-- [ ] T015 Implementar `PrismaUserRepository` (com `createOwnerWithFleet` numa `$transaction`: insert user sem frota → insert fleet → update `users.fleet_id`), `PrismaAuthTokenRepository` e `PrismaSessionRepository` em `api/modules/identity/infrastructure/persistence/`
-- [ ] T016 Testar o `JwtAuthGuard` em `api/modules/identity/infrastructure/http/jwt-auth.guard.spec.ts` (rota `@Public()` passa sem token; sem token/expirado/assinatura errada → `401 UNAUTHENTICATED`; token válido põe `Actor` em `request.actor`) e implementar em `jwt-auth.guard.ts`
-- [ ] T017 Criar `IdentityModule` em `api/modules/identity/infrastructure/identity.module.ts` (`JwtModule.registerAsync` com `JWT_SECRET`, `APP_GUARD` → `JwtAuthGuard`, providers das portas e casos de uso), importar no `AppModule` e adicionar `cookie-parser` em `api/shared/infrastructure/configure-app.ts`
-- [ ] T018 [P] Criar `confirmEmailMail`, `accountExistsMail`, `resetPasswordMail`, `passwordChangedMail` em `api/modules/mail/application/templates/auth-emails.ts` (assuntos do `contracts/auth-api.md`, HTML escapado + texto) com testes em `auth-emails.spec.ts`
+- [x] T012 Criar as portas em `api/modules/identity/application/ports/`: `user-repository.ts` (`findById`, `findByEmail`, `save`, `createOwnerWithFleet(user, fleet)`, `findFleetName(fleetId)`), `auth-token-repository.ts` (`save`, `findByHash`, `invalidateActive(userId, type, now)`), `session-repository.ts` (`save`, `findById`, `revokeAllForUser(userId, now, exceptId?)`), `password-hasher.ts` (`hash`, `verify`), `token-generator.ts` (`generate(): { value, hash }`, `hash(value)`), `access-token-issuer.ts` (`issue(actor): { token, expiresIn }`), e `api/modules/identity/application/identity-config.ts` (`appUrl`, `accessTtlSeconds`, `refreshDays`)
+- [x] T013 [P] Criar o kit de teste em `api/modules/identity/testing/`: `in-memory-user.repository.ts`, `in-memory-auth-token.repository.ts`, `in-memory-session.repository.ts`, `fake-hasher.ts` (`hash(x) = 'hash:' + x`), `fake-access-token-issuer.ts` e `identity-test-kit.ts` (monta tudo com `FixedClock`, `SequentialIds`, `FakeMailSender`, `CryptoTokenGenerator`)
+- [x] T014 [P] Implementar `Argon2Hasher` (`argon2id`), `CryptoTokenGenerator` (32 bytes `randomBytes` base64url, `sha256` hex) com teste em `crypto-token-generator.spec.ts`, e `JwtAccessTokenIssuer` (`JwtService.sign({ sub, role, fleetId, sid }, { expiresIn: JWT_ACCESS_TTL })`) em `api/modules/identity/infrastructure/security/`
+- [x] T015 Implementar `PrismaUserRepository` (com `createOwnerWithFleet` numa `$transaction`: insert user sem frota → insert fleet → update `users.fleet_id`), `PrismaAuthTokenRepository` e `PrismaSessionRepository` em `api/modules/identity/infrastructure/persistence/`
+- [x] T016 Testar o `JwtAuthGuard` em `api/modules/identity/infrastructure/http/jwt-auth.guard.spec.ts` (rota `@Public()` passa sem token; sem token/expirado/assinatura errada → `401 UNAUTHENTICATED`; token válido põe `Actor` em `request.actor`) e implementar em `jwt-auth.guard.ts`
+- [x] T017 Criar `IdentityModule` em `api/modules/identity/infrastructure/identity.module.ts` (`JwtModule.registerAsync` com `JWT_SECRET`, `APP_GUARD` → `JwtAuthGuard`, providers das portas e casos de uso), importar no `AppModule` e adicionar `cookie-parser` em `api/shared/infrastructure/configure-app.ts`
+- [x] T018 [P] Criar `confirmEmailMail`, `accountExistsMail`, `resetPasswordMail`, `passwordChangedMail` em `api/modules/mail/application/templates/auth-emails.ts` (assuntos do `contracts/auth-api.md`, HTML escapado + texto) com testes em `auth-emails.spec.ts`
 
 **Checkpoint**: domínio testado, migration gerada, rotas não públicas já exigem login.
 
