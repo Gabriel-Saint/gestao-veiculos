@@ -118,6 +118,31 @@ O dono vê `drivers` no detalhe. Motorista removido com token ainda válido rece
 | DELETE | `:id`        | 204; apaga a conta, as atribuições e as sessões; leituras ficam sem autor         |
 | POST   | `:id/invite` | 202; novo link (o anterior para de valer); 409 `DRIVER_ALREADY_ACTIVE`            |
 
+### Manutenção (só o dono da frota)
+
+| Método | Rota                                  | Resposta                                                                          |
+| ------ | ------------------------------------- | --------------------------------------------------------------------------------- |
+| GET    | `/api/vehicles/:id/maintenance-plans` | 200, planos com próxima, km restantes e situação, do mais urgente para o menos    |
+| POST   | `/api/vehicles/:id/maintenance-plans` | 201; `{ type, intervalKm, lastDoneKm, lastDoneAt? }`; 409 `PLAN_TYPE_TAKEN`       |
+| PATCH  | `/api/maintenance-plans/:id`          | 200; `{ intervalKm }` (500 a 200.000)                                             |
+| DELETE | `/api/maintenance-plans/:id`          | 204; 404 `PLAN_NOT_FOUND`                                                         |
+| POST   | `/api/maintenance-plans/:id/done`     | 200; `{ km, date? }`, km entre a última execução e o atual; 400 `INVALID_DONE_KM` |
+
+Tipos: `OIL_CHANGE` (troca de óleo), `TIRES` (pneus), `REVIEW` (revisão). A situação fica "próxima" quando
+faltam 500 km ou menos e "atrasada" quando o hodômetro passa da próxima.
+
+### Alertas
+
+| Método | Rota                  | Resposta                                                                          |
+| ------ | --------------------- | --------------------------------------------------------------------------------- |
+| GET    | `/api/alerts`         | 200, alertas abertos da frota (só o dono), vencidos primeiro                      |
+| POST   | `/api/dev/run-alerts` | 200 `{ fleets, emails, alerts }`; roda a verificação na hora (só desenvolvimento) |
+
+A verificação roda sozinha todo dia às 7h (horário de Brasília). Para cada frota com dono ativo, manda um
+"Resumo de alertas" com o que é novo: documentos e CNH a 30, 15 e 7 dias do vencimento e quando vencem;
+manutenção quando fica próxima e quando atrasa. Cada marco é avisado uma vez; se o envio falhar, tenta de novo
+no dia seguinte.
+
 ## Testar a identidade à mão
 
 Com `npm run dev` e o Mailpit no ar:
@@ -157,6 +182,18 @@ Mailpit.
 6. Como dono, remova Carlos: a leitura fica com "usuário removido" e Carlos perde o acesso.
 
 O fluxo convite → aceite → leitura também roda automático em `npm run test:e2e:db -w api`.
+
+## Testar manutenção e alertas à mão
+
+1. Como dono, cadastre a Strada com km 49.600 e seguro daqui a 10 dias. No detalhe, em **Manutenção →
+   Novo plano**, crie "Troca de óleo" a cada 10.000 km, última aos 40.000: aparece "faltam 400 km".
+2. Registre uma leitura de 50.100: o plano passa a "atrasada há 100 km".
+3. No painel, o cartão **Alertas** mostra o óleo atrasado e o seguro vencendo, com link para o veículo.
+4. Rode `curl -X POST http://localhost:3000/api/dev/run-alerts`: chega no Mailpit um "Resumo de alertas"
+   com os dois itens. Rode de novo: a resposta traz `emails: 0` e nada novo chega.
+5. Em **Registrar execução**, informe 50.100: a próxima vira 60.100 e o alerta de óleo some do painel.
+
+O passo 4 também roda automático em `npm run test:e2e:db -w api`.
 
 ## Commits
 

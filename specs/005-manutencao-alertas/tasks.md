@@ -94,9 +94,9 @@ US4 = alertas no painel (P2).
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T025 [P] Atualizar `README.md`: rotas de planos, `/api/alerts`, `/api/dev/run-alerts`, horário do job e o roteiro "Testar manutenção e alertas à mão"
-- [ ] T026 [P] Rodar `npm run lint -w api` e `npx prettier --check .` sem erros
-- [ ] T027 Rodar `npm test` na raiz e `ng build` do front, tudo verde
+- [x] T025 [P] Atualizar `README.md`: rotas de planos, `/api/alerts`, `/api/dev/run-alerts`, horário do job e o roteiro "Testar manutenção e alertas à mão"
+- [x] T026 [P] Rodar `npm run lint -w api` e `npx prettier --check .` sem erros
+- [x] T027 Rodar `npm test` na raiz e `ng build` do front, tudo verde
 - [ ] T028 Com Docker, Postgres e Mailpit no ar: `npm run db:migrate -w api`, `npm run test:e2e:db -w api` e o roteiro manual de `quickstart.md`, anotando o resultado em "Validação"
 - [ ] T029 Mudar o status para `Implemented` em `specs/005-manutencao-alertas/spec.md` depois da T028
 
