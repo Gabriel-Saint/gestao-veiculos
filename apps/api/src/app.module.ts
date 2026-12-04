@@ -1,4 +1,9 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import { validateEnv } from './shared/infrastructure/config.js';
+import { SharedModule } from './shared/infrastructure/shared.module.js';
 
-@Module({})
+@Module({
+  imports: [ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }), SharedModule],
+})
 export class AppModule {}
