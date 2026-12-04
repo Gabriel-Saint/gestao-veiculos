@@ -1,0 +1,98 @@
+@if (naoEncontrado()) {
+<mat-card appearance="outlined">
+  <mat-card-content>
+    <p class="aviso erro" role="alert">Veículo não encontrado</p>
+    <a mat-button routerLink="/veiculos">Voltar para a lista</a>
+  </mat-card-content>
+</mat-card>
+} @else if (erro(); as mensagem) {
+<p class="aviso erro" role="alert">{{ mensagem }}</p>
+} @else if (veiculo.hasValue()) { @let v = veiculo.value();
+<header class="topo">
+  <div>
+    <a mat-button routerLink="/veiculos" class="voltar">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span> Veículos
+    </a>
+    <h1>
+      <span class="placa">{{ v.plateDisplay }}</span>
+      <span class="modelo">{{ v.model }} · {{ v.year }}</span>
+    </h1>
+  </div>
+  <div class="acoes">
+    <a mat-stroked-button [routerLink]="['/veiculos', v.id, 'editar']">
+      <span class="material-symbols-outlined" aria-hidden="true">edit</span> Editar
+    </a>
+    <button mat-stroked-button type="button" class="perigo" (click)="excluir(v.plateDisplay)">
+      <span class="material-symbols-outlined" aria-hidden="true">delete</span> Excluir
+    </button>
+  </div>
+</header>
+
+<div class="grade">
+  <mat-card appearance="outlined">
+    <mat-card-header><mat-card-title>Vencimentos</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <ul class="documentos">
+        @for (d of v.documents; track d.type) {
+        <li>
+          <span class="nome">{{ nomeDocumento[d.type] }}</span>
+          <span class="data">{{ d.dueDate ? (d.dueDate | date: 'dd/MM/yyyy' : 'UTC') : '—' }}</span>
+          <app-estado-documento [estado]="d" />
+        </li>
+        }
+      </ul>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Hodômetro</mat-card-title>
+      <mat-card-subtitle>Atual: {{ v.currentKm | number }} km</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form class="leitura" (submit)="$event.preventDefault(); registrarLeitura()" novalidate>
+        <mat-form-field appearance="outline">
+          <mat-label>Nova leitura</mat-label>
+          <input
+            matInput
+            type="number"
+            [formControl]="km"
+            [min]="minimo()"
+            step="1"
+            [placeholder]="(minimo() | number) ?? ''"
+          />
+          <span matTextSuffix>km</span>
+          <mat-hint>Mínimo {{ minimo() | number }} km</mat-hint>
+          @if (km.hasError('required')) {
+          <mat-error>Informe a quilometragem</mat-error>
+          } @else if (km.hasError('min')) {
+          <mat-error>Deve ser maior que a atual ({{ v.currentKm | number }} km)</mat-error>
+          }
+        </mat-form-field>
+        <button mat-flat-button type="submit" [disabled]="registrando()">Registrar leitura</button>
+      </form>
+      @if (erroLeitura(); as mensagem) {
+      <p class="aviso erro" role="alert">{{ mensagem }}</p>
+      }
+
+      <h3>Histórico</h3>
+      <ol class="historico">
+        @for (l of leituras(); track l.km) {
+        <li>
+          <strong>{{ l.km | number }} km</strong>
+          <span>{{ l.readAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+          <span class="autor">{{ l.author?.name ?? 'usuário removido' }}</span>
+        </li>
+        }
+      </ol>
+      @if (proximo() !== null) {
+      <button mat-button type="button" (click)="verMais()" [disabled]="carregandoMais()">
+        Ver mais
+      </button>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
+} @else {
+<mat-progress-bar mode="indeterminate" aria-label="Carregando veículo" />
+}
