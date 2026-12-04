@@ -28,7 +28,7 @@ describe('validateEnv', () => {
   it('cita cada variável inválida na mesma mensagem', () => {
     let message = '';
     try {
-      validateEnv({ MAIL_DRIVER: 'ses', SMTP_PORT: 'abc' });
+      validateEnv({ MAIL_DRIVER: 'outro', SMTP_PORT: 'abc' });
     } catch (e) {
       message = (e as Error).message;
     }
@@ -40,5 +40,49 @@ describe('validateEnv', () => {
   it('recusa duração de sessão inválida', () => {
     expect(() => validateEnv({ ...base, JWT_ACCESS_TTL: '0' })).toThrow(/JWT_ACCESS_TTL/);
     expect(() => validateEnv({ ...base, JWT_REFRESH_DAYS: 'sete' })).toThrow(/JWT_REFRESH_DAYS/);
+  });
+
+  describe('envio pelo SES', () => {
+    const ses = { ...base, MAIL_DRIVER: 'ses' };
+    const chaves = {
+      AWS_ACCESS_KEY_ID: 'AKIAEXEMPLO',
+      AWS_SECRET_ACCESS_KEY: 'segredo/Exemplo+123',
+    };
+
+    it('com smtp as chaves da AWS são opcionais e a região tem padrão', () => {
+      const env = validateEnv(base);
+      expect(env.AWS_REGION).toBe('us-east-2');
+      expect(env.AWS_ACCESS_KEY_ID).toBeUndefined();
+    });
+
+    it('com ses exige chave e segredo, listando os dois na mesma mensagem', () => {
+      expect(() => validateEnv(ses)).toThrow(
+        /AWS_ACCESS_KEY_ID: obrigatória com MAIL_DRIVER=ses[\s\S]*AWS_SECRET_ACCESS_KEY: obrigatória com MAIL_DRIVER=ses/,
+      );
+    });
+
+    it('junta a falta das chaves com outros erros', () => {
+      expect(() => validateEnv({ ...ses, SMTP_PORT: 'abc' })).toThrow(
+        /SMTP_PORT[\s\S]*AWS_ACCESS_KEY_ID/,
+      );
+    });
+
+    it('aceita ses completo', () => {
+      const env = validateEnv({ ...ses, ...chaves, AWS_REGION: 'us-east-2' });
+      expect(env).toMatchObject({ MAIL_DRIVER: 'ses', ...chaves });
+    });
+
+    it('recusa chave com espaço ou quebra de linha', () => {
+      expect(() => validateEnv({ ...ses, ...chaves, AWS_ACCESS_KEY_ID: 'AKIA X' })).toThrow(
+        /AWS_ACCESS_KEY_ID/,
+      );
+      expect(() => validateEnv({ ...ses, ...chaves, AWS_SECRET_ACCESS_KEY: 'abc\n' })).toThrow(
+        /AWS_SECRET_ACCESS_KEY/,
+      );
+    });
+
+    it('recusa MAIL_DRIVER desconhecido', () => {
+      expect(() => validateEnv({ ...base, MAIL_DRIVER: 'outro' })).toThrow(/MAIL_DRIVER/);
+    });
   });
 });

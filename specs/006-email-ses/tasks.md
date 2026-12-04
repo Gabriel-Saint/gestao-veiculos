@@ -22,17 +22,17 @@ não derruba nada.
 
 ## Phase 1: Setup
 
-- [ ] T001 Conferir `@aws-sdk/client-sesv2` em `apps/api/package.json` (já instalado na fundação); nenhuma
+- [x] T001 Conferir `@aws-sdk/client-sesv2` em `apps/api/package.json` (já instalado na fundação); nenhuma
       dependência nova
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-- [ ] T002 Testar em `api/shared/infrastructure/config.spec.ts`: `MAIL_DRIVER=ses` sem `AWS_ACCESS_KEY_ID` e
+- [x] T002 Testar em `api/shared/infrastructure/config.spec.ts`: `MAIL_DRIVER=ses` sem `AWS_ACCESS_KEY_ID` e
       `AWS_SECRET_ACCESS_KEY` recusa listando as duas ("obrigatória com MAIL_DRIVER=ses"); `smtp` sem elas
       sobe; `AWS_REGION` padrão `us-east-2`; chave com espaço é recusada; `MAIL_DRIVER=outro` é recusado
-- [ ] T003 Implementar em `api/shared/infrastructure/config.ts`: `MAIL_DRIVER` `smtp|ses`, `AWS_REGION`
+- [x] T003 Implementar em `api/shared/infrastructure/config.ts`: `MAIL_DRIVER` `smtp|ses`, `AWS_REGION`
       (padrão `us-east-2`), `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` opcionais sem espaço e obrigatórias com
       `ses` (`superRefine`), até T002 passar
 
@@ -79,7 +79,8 @@ não derruba nada.
 **Independent Test**: `SafeMailSender(SesMailSender)` com cliente que rejeita devolve `false` após 2 tentativas.
 
 - [ ] T009 [US3] Caso em `ses-mail-sender.spec.ts`: `SafeMailSender` envolvendo `SesMailSender` com cliente
-      que rejeita (`MessageRejected`) devolve `false`, tenta 2 vezes e não lança
+      que rejeita (`MessageRejected`) devolve `false`, tenta 2 vezes e não lança; a mensagem de log traz o motivo e não contém a chave de
+      acesso nem o corpo do e-mail (FR-006)
 
 ---
 
