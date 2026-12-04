@@ -3,6 +3,22 @@
 <p class="frota">Frota: <strong>{{ usuario.fleet.name }}</strong></p>
 }
 
+<mat-card appearance="outlined" class="alertas">
+  <mat-card-header>
+    <span mat-card-avatar class="material-symbols-outlined" aria-hidden="true">notifications</span>
+    <mat-card-title>Alertas</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (alertas.hasValue()) {
+    <app-lista-alertas [alertas]="alertas.value()" />
+    } @else if (alertas.error()) {
+    <p>Não foi possível carregar os alertas.</p>
+    } @else {
+    <p>Carregando…</p>
+    }
+  </mat-card-content>
+</mat-card>
+
 <div class="cartoes">
   <mat-card appearance="outlined" class="veiculos">
     <mat-card-header>

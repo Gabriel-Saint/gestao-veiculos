@@ -37,12 +37,25 @@ describe('Painel', () => {
     api
       .expectOne('/api/drivers')
       .flush([{ cnh: cnh('OVERDUE') }, { cnh: cnh('DUE_SOON') }, { cnh: cnh('OK') }]);
+    api.expectOne('/api/alerts').flush([
+      {
+        kind: 'DOCUMENT',
+        severity: 'OVERDUE',
+        title: 'IPVA · ABC1D23',
+        detail: 'venceu há 1 dia (03/12/2026)',
+        link: '/veiculos/v1',
+      },
+    ]);
     await fixture.whenStable();
 
     const numeros = [...fixture.nativeElement.querySelectorAll('dd')].map((d: Element) =>
       d.textContent?.trim(),
     );
     expect(numeros).toEqual(['4', '1', '2', '3', '1', '1']);
+    const alertas = fixture.nativeElement.querySelector('.alertas') as HTMLElement;
+    expect(alertas.textContent).toContain('Alertas');
+    expect(alertas.textContent).toContain('IPVA · ABC1D23');
+    expect(alertas.textContent).toContain('venceu há 1 dia');
     api.verify();
   });
 });

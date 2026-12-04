@@ -88,7 +88,7 @@ US4 = alertas no painel (P2).
 
 - [x] T022 [P] [US4] Testar `ListOpenAlerts` em `list-open-alerts.spec.ts` (só a frota do ator; ordem por gravidade e urgência; inclui já avisados; resolve ao renovar/registrar) e implementar em `api/modules/alerts/application/use-cases/list-open-alerts.ts`
 - [x] T023 [US4] Criar `api/modules/alerts/infrastructure/http/alerts.controller.ts` (`GET /alerts`, `@Roles('OWNER')`) com casos em `alerts.e2e-spec.ts` (200 ordenado, 403 motorista, isolamento entre frotas)
-- [ ] T024 [US4] Criar `web/models/alerta.model.ts`, `web/services/alertas.service.ts` e `web/components/lista-alertas/` (chip de gravidade, título, detalhe, link; vazio "Nenhum alerta. Tudo em dia.") com `lista-alertas.spec.ts`; cartão "Alertas" no topo de `web/pages/painel/` com caso em `painel.spec.ts`
+- [x] T024 [US4] Criar `web/models/alerta.model.ts`, `web/services/alertas.service.ts` e `web/components/lista-alertas/` (chip de gravidade, título, detalhe, link; vazio "Nenhum alerta. Tudo em dia.") com `lista-alertas.spec.ts`; cartão "Alertas" no topo de `web/pages/painel/` com caso em `painel.spec.ts`
 
 ---
 

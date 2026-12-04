@@ -2,20 +2,23 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
+import { ListaAlertas } from '../../components/lista-alertas/lista-alertas';
+import { AlertasService } from '../../services/alertas.service';
 import { AuthService } from '../../services/auth.service';
 import { MotoristasService } from '../../services/motoristas.service';
 import { VeiculosService } from '../../services/veiculos.service';
 
-/** Painel do dono: resumo dos veículos e dos motoristas. Alertas entram na 005. */
+/** Painel do dono: alertas abertos e resumo dos veículos e dos motoristas. */
 @Component({
   selector: 'app-painel',
-  imports: [MatCardModule, MatButtonModule, RouterLink],
+  imports: [MatCardModule, MatButtonModule, RouterLink, ListaAlertas],
   templateUrl: './painel.html',
   styleUrl: './painel.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Painel {
   protected readonly auth = inject(AuthService);
+  protected readonly alertas = inject(AlertasService).abertos();
   private readonly veiculos = inject(VeiculosService).lista();
   private readonly motoristas = inject(MotoristasService).lista();
 
