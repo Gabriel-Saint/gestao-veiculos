@@ -152,9 +152,9 @@ US4 = alterar senha logado.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T049 [P] Atualizar `README.md`: `npm run db:migrate`, `.env` com `JWT_*`, rotas de auth e o fluxo de teste da identidade
-- [ ] T050 [P] Rodar `npm run lint -w api` e `npx prettier --check .` e corrigir
-- [ ] T051 Rodar `npm test` na raiz e confirmar que passa sem Docker
+- [x] T049 [P] Atualizar `README.md`: `npm run db:migrate`, `.env` com `JWT_*`, rotas de auth e o fluxo de teste da identidade
+- [x] T050 [P] Rodar `npm run lint -w api` e `npx prettier --check .` e corrigir
+- [x] T051 Rodar `npm test` na raiz e confirmar que passa sem Docker
 - [ ] T052 Com Docker, Postgres e Mailpit no ar: `npm run db:migrate`, `npm run test:e2e:db -w api` e o `quickstart.md` à mão; registrar o resultado na seção "Validação" do quickstart
 - [ ] T053 Mudar o status para `Implemented` em `specs/002-identidade/spec.md`
 

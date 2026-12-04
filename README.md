@@ -29,10 +29,13 @@ npm install
 # 3. Mailpit (único container novo): SMTP em 1025, painel em http://localhost:8025
 npm run mailpit
 
-# 4. Configuração local
+# 4. Configuração local (troque o JWT_SECRET por um valor longo e aleatório)
 cp apps/api/.env.example apps/api/.env
 
-# 5. API (http://localhost:3000) e front (http://localhost:4200) juntos
+# 5. Tabelas do banco (migrations do Prisma)
+npm run db:migrate
+
+# 6. API (http://localhost:3000) e front (http://localhost:4200) juntos
 npm run dev
 ```
 
@@ -45,7 +48,7 @@ curl -X POST http://localhost:3000/api/dev/test-mail \
 
 Abra http://localhost:8025: o "E-mail de teste" aparece na caixa do Mailpit. Nada sai da máquina.
 
-O front em http://localhost:4200 mostra **API: ok · banco: up** quando tudo está no ar.
+A tela http://localhost:4200/status mostra **API: ok · banco: up** quando tudo está no ar.
 
 ## Scripts
 
@@ -53,12 +56,13 @@ O front em http://localhost:4200 mostra **API: ok · banco: up** quando tudo est
 | ---------------------------- | ------------------------------------------------------------------- |
 | `npm run dev`                | API e front juntos (`dev:api` e `dev:web` sobem só um)              |
 | `npm run mailpit`            | Sobe o Mailpit via `infra/docker-compose.yml`                       |
+| `npm run db:migrate`         | Aplica as migrations no banco `gestao_veiculos`                     |
 | `npm test`                   | Regras de commit + testes unitários e e2e da API + testes do front  |
 | `npm run test:e2e:db -w api` | Integração contra o banco `gestao_veiculos_test` (exige o Postgres) |
 | `npm run build`              | Build de produção dos dois apps                                     |
 
 Para o `test:e2e:db`, crie `apps/api/.env.test` a partir de `apps/api/.env.test.example`. O script recusa
-qualquer banco que não termine em `_test`.
+qualquer banco que não termine em `_test`, aplica as migrations, esvazia as tabelas e precisa do Mailpit no ar.
 
 ## Rotas da API
 
@@ -66,6 +70,39 @@ qualquer banco que não termine em `_test`.
 | ------ | -------------------- | ----------------------------------------------------------- |
 | GET    | `/api/health`        | 200 com o banco no ar, 503 sem ele                          |
 | POST   | `/api/dev/test-mail` | E-mail de teste; só existe com `NODE_ENV=development` (404) |
+
+### Autenticação (`/api/auth`)
+
+| Método | Rota                  | Acesso  | Resposta                                                  |
+| ------ | --------------------- | ------- | --------------------------------------------------------- |
+| POST   | `register`            | público | 202, sempre a mesma mensagem; envia "Confirme seu e-mail" |
+| POST   | `confirm-email`       | público | 200; token do link, válido por 24 h e de uso único        |
+| POST   | `resend-confirmation` | público | 202, sempre a mesma mensagem                              |
+| POST   | `login`               | público | 200 `{ accessToken, expiresIn, user }` + cookie `rt`      |
+| POST   | `refresh`             | cookie  | 200, nova sessão e novo cookie (rotação)                  |
+| POST   | `logout`              | cookie  | 204, encerra a sessão do cookie                           |
+| POST   | `forgot-password`     | público | 202 "Se o e-mail existir, enviamos um link" (30 min)      |
+| POST   | `reset-password`      | público | 200; troca a senha e encerra todas as sessões             |
+| GET    | `me`                  | logado  | 200, usuário e frota                                      |
+| POST   | `change-password`     | logado  | 204; mantém a sessão atual e encerra as outras            |
+
+Toda rota fora de `/api/auth`, `/api/health` e `/api/dev` exige `Authorization: Bearer <accessToken>`.
+O access token dura `JWT_ACCESS_TTL` segundos (15 min) e o cookie httpOnly `rt`, `JWT_REFRESH_DAYS` dias.
+
+## Testar a identidade à mão
+
+Com `npm run dev` e o Mailpit no ar:
+
+1. Em http://localhost:4200/cadastro, crie uma conta. O e-mail "Confirme seu e-mail" chega em
+   http://localhost:8025; abra o link e clique em **Confirmar e-mail**.
+2. Entre em `/login`: o painel mostra "Olá, {nome}" e a frota. Recarregue a página: a sessão continua.
+3. Em **Sair**, a sessão acaba; `/painel` volta a pedir login.
+4. Em `/esqueci-senha`, peça o link. Abra "Redefinir senha" no Mailpit, defina a nova senha e entre com
+   ela. Chega também "Sua senha foi alterada".
+5. Logado, use o menu **Alterar senha**: outras abas/navegadores perdem a sessão, esta continua.
+
+O mesmo fluxo de redefinição roda automático em `npm run test:e2e:db -w api`, que lê o link pela API do
+Mailpit.
 
 ## Commits
 
