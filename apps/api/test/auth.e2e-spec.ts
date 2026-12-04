@@ -124,4 +124,56 @@ describe('/api/auth', () => {
       expect(res.body.code).toBe('EMAIL_NOT_CONFIRMED');
     });
   });
+
+  describe('esqueci a senha (US3)', () => {
+    it('forgot-password responde 202 igual para e-mail existente e inexistente', async () => {
+      const existe = await http()
+        .post('/api/auth/forgot-password')
+        .send({ email: ana.email })
+        .expect(202);
+      const naoExiste = await http()
+        .post('/api/auth/forgot-password')
+        .send({ email: 'ninguem@exemplo.com' })
+        .expect(202);
+
+      expect(existe.body).toEqual({ message: 'Se o e-mail existir, enviamos um link' });
+      expect(naoExiste.body).toEqual(existe.body);
+      expect(t.mail.sent.some((m) => m.to === 'ninguem@exemplo.com')).toBe(false);
+    });
+
+    it('reset-password troca a senha com o token do e-mail e recusa o reuso', async () => {
+      await http().post('/api/auth/forgot-password').send({ email: ana.email }).expect(202);
+      const token = t.mail.tokenFor(ana.email)!;
+
+      await http()
+        .post('/api/auth/reset-password')
+        .send({ token, password: 'novaSenha1' })
+        .expect(200);
+      const reuso = await http()
+        .post('/api/auth/reset-password')
+        .send({ token, password: 'outraSenha2' })
+        .expect(400);
+      expect(reuso.body.code).toBe('INVALID_TOKEN');
+      expect(t.mail.last()!.subject).toBe('Sua senha foi alterada');
+
+      await http()
+        .post('/api/auth/login')
+        .send({ email: ana.email, password: ana.password })
+        .expect(401);
+      await http()
+        .post('/api/auth/login')
+        .send({ email: ana.email, password: 'novaSenha1' })
+        .expect(200);
+      ana.password = 'novaSenha1';
+    });
+
+    it('reset-password com senha fraca responde 400 WEAK_PASSWORD', async () => {
+      await http().post('/api/auth/forgot-password').send({ email: ana.email }).expect(202);
+      const res = await http()
+        .post('/api/auth/reset-password')
+        .send({ token: t.mail.tokenFor(ana.email), password: 'curta' })
+        .expect(400);
+      expect(res.body.code).toBe('WEAK_PASSWORD');
+    });
+  });
 });

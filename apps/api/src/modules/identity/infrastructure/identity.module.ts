@@ -21,6 +21,8 @@ import { Logout } from '../application/use-cases/logout.js';
 import { RefreshSession } from '../application/use-cases/refresh-session.js';
 import { RegisterOwner } from '../application/use-cases/register-owner.js';
 import { ResendConfirmation } from '../application/use-cases/resend-confirmation.js';
+import { RequestPasswordReset } from '../application/use-cases/request-password-reset.js';
+import { ResetPassword } from '../application/use-cases/reset-password.js';
 import { AuthController } from './http/auth.controller.js';
 import { JwtAuthGuard } from './http/jwt-auth.guard.js';
 import { PrismaAuthTokenRepository } from './persistence/prisma-auth-token.repository.js';
@@ -117,6 +119,8 @@ const useCases = [
   RefreshSession,
   Logout,
   GetCurrentUser,
+  RequestPasswordReset,
+  ResetPassword,
 ];
 const useCaseProviders: Provider[] = useCases.map((UseCase) => ({
   provide: UseCase,

@@ -17,6 +17,9 @@ export type TokenBody = z.infer<typeof TokenBody>;
 export const EmailBody = z.object({ email });
 export type EmailBody = z.infer<typeof EmailBody>;
 
+export const ResetPasswordBody = z.object({ token, password });
+export type ResetPasswordBody = z.infer<typeof ResetPasswordBody>;
+
 export const MESSAGES = {
   confirmationSent: 'Enviamos um link de confirmação para o seu e-mail',
   emailConfirmed: 'E-mail confirmado. Você já pode entrar.',

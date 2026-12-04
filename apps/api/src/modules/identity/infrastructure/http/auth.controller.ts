@@ -15,7 +15,16 @@ import { Logout } from '../../application/use-cases/logout.js';
 import { RefreshSession } from '../../application/use-cases/refresh-session.js';
 import { RegisterOwner } from '../../application/use-cases/register-owner.js';
 import { ResendConfirmation } from '../../application/use-cases/resend-confirmation.js';
-import { EmailBody, LoginBody, MESSAGES, RegisterBody, TokenBody } from './auth.schemas.js';
+import { RequestPasswordReset } from '../../application/use-cases/request-password-reset.js';
+import { ResetPassword } from '../../application/use-cases/reset-password.js';
+import {
+  EmailBody,
+  LoginBody,
+  MESSAGES,
+  RegisterBody,
+  ResetPasswordBody,
+  TokenBody,
+} from './auth.schemas.js';
 import { refreshCookie } from './refresh-cookie.js';
 
 @Controller('auth')
@@ -30,6 +39,8 @@ export class AuthController {
     private readonly refreshSession: RefreshSession,
     private readonly logout: Logout,
     private readonly getCurrentUser: GetCurrentUser,
+    private readonly requestPasswordReset: RequestPasswordReset,
+    private readonly resetPassword: ResetPassword,
     @Inject(IDENTITY_CONFIG) private readonly identity: IdentityConfig,
     config: ConfigService<Env, true>,
   ) {
@@ -89,6 +100,22 @@ export class AuthController {
   async signOut(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     await this.logout.execute({ refreshToken: refreshCookie.read(req) });
     refreshCookie.clear(res, this.secureCookie);
+  }
+
+  @Public()
+  @Post('forgot-password')
+  @HttpCode(202)
+  async forgot(@Body({ schema: EmailBody }) body: EmailBody) {
+    await this.requestPasswordReset.execute(body);
+    return { message: MESSAGES.resetSent };
+  }
+
+  @Public()
+  @Post('reset-password')
+  @HttpCode(200)
+  async reset(@Body({ schema: ResetPasswordBody }) body: ResetPasswordBody) {
+    await this.resetPassword.execute(body);
+    return { message: MESSAGES.passwordReset };
   }
 
   @Get('me')

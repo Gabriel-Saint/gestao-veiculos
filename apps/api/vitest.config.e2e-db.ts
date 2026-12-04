@@ -14,6 +14,9 @@ if (!env.DATABASE_URL?.includes('_test')) {
   throw new Error('DATABASE_URL do .env.test precisa apontar para um banco *_test');
 }
 
+// O global setup (migrations + limpeza) roda neste processo e lê o mesmo .env.test.
+Object.assign(process.env, env);
+
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
@@ -21,5 +24,8 @@ export default defineConfig({
     root: './',
     include: ['**/*.db-e2e-spec.ts'],
     env,
+    globalSetup: ['./test/global-setup.db.ts'],
+    fileParallelism: false,
+    testTimeout: 20_000,
   },
 });
