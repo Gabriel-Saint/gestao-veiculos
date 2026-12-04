@@ -85,11 +85,13 @@ qualquer banco que não termine em `_test`, aplica as migrations, esvazia as tab
 | POST   | `reset-password`      | público | 200; troca a senha e encerra todas as sessões             |
 | GET    | `me`                  | logado  | 200, usuário e frota                                      |
 | POST   | `change-password`     | logado  | 204; mantém a sessão atual e encerra as outras            |
+| POST   | `invite-info`         | público | 200 `{ name, fleetName }` do convite, sem consumir o link |
+| POST   | `accept-invite`       | público | 200 igual ao `login`; define a senha do motorista         |
 
 Toda rota fora de `/api/auth`, `/api/health` e `/api/dev` exige `Authorization: Bearer <accessToken>`.
 O access token dura `JWT_ACCESS_TTL` segundos (15 min) e o cookie httpOnly `rt`, `JWT_REFRESH_DAYS` dias.
 
-### Veículos (`/api/vehicles`, só o dono da frota)
+### Veículos (`/api/vehicles`)
 
 | Método | Rota                    | Resposta                                                        |
 | ------ | ----------------------- | --------------------------------------------------------------- |
@@ -101,7 +103,20 @@ O access token dura `JWT_ACCESS_TTL` segundos (15 min) e o cookie httpOnly `rt`,
 | POST   | `:id/odometer`          | 201; 422 `KM_NOT_INCREASING` se não for maior que a atual       |
 | GET    | `:id/odometer?beforeKm` | 200, próxima página do histórico (`limit` 1–100, padrão 50)     |
 
-Veículo de outra frota, ou id inválido, responde 404 `VEHICLE_NOT_FOUND`; motorista recebe 403.
+Veículo de outra frota, ou id inválido, responde 404 `VEHICLE_NOT_FOUND`. O motorista só lista, vê e
+registra leitura nos veículos atribuídos a ele (os outros respondem 404); criar, editar e excluir dão 403.
+O dono vê `drivers` no detalhe. Motorista removido com token ainda válido recebe 401 `SESSION_ENDED`.
+
+### Motoristas (`/api/drivers`, só o dono da frota)
+
+| Método | Rota         | Resposta                                                                          |
+| ------ | ------------ | --------------------------------------------------------------------------------- |
+| GET    | `/`          | 200, motoristas com situação, CNH (estado da validade) e veículos                 |
+| POST   | `/`          | 201; convida e envia "Convite de motorista" (72 h); 409 `EMAIL_TAKEN`/`CNH_TAKEN` |
+| GET    | `:id`        | 200; 404 `DRIVER_NOT_FOUND`                                                       |
+| PATCH  | `:id`        | 200; nome, CNH e `vehicleIds` (conjunto inteiro); e-mail não muda                 |
+| DELETE | `:id`        | 204; apaga a conta, as atribuições e as sessões; leituras ficam sem autor         |
+| POST   | `:id/invite` | 202; novo link (o anterior para de valer); 409 `DRIVER_ALREADY_ACTIVE`            |
 
 ## Testar a identidade à mão
 
@@ -127,6 +142,21 @@ Mailpit.
 4. Repita o cadastro com a mesma placa: "Já existe um veículo com esta placa na sua frota".
 5. Crie outra conta (outra frota) e abra a URL do veículo: "Veículo não encontrado".
 6. Exclua o veículo: pede confirmação e volta para a lista.
+
+## Testar os motoristas à mão
+
+1. Como dono, cadastre a Strada e o Gol. Em **Motoristas → Convidar motorista**, preencha Carlos, um
+   e-mail de teste, CNH `123.456.789-01`, validade daqui a 10 dias, e marque só a Strada.
+2. A lista mostra Carlos "Pendente", "CNH · vence em 10 dias" e a placa da Strada.
+3. No Mailpit, abra "Convite de motorista": o link leva a `/aceitar-convite` com o nome de Carlos e da frota.
+   Defina a senha: "Meus veículos" abre já conectado, só com a Strada.
+4. Abra a Strada e registre uma leitura maior que a atual. Saia, entre como dono e abra a Strada: a leitura
+   aparece com o autor "Carlos" e Carlos está em "Motoristas".
+5. Como Carlos, `/veiculos` e `/motoristas` voltam para "Meus veículos"; a URL do Gol dá "Veículo não
+   encontrado".
+6. Como dono, remova Carlos: a leitura fica com "usuário removido" e Carlos perde o acesso.
+
+O fluxo convite → aceite → leitura também roda automático em `npm run test:e2e:db -w api`.
 
 ## Commits
 
