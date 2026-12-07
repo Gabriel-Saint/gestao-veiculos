@@ -8,10 +8,10 @@ npm test -w api        # SesMailSender com cliente falso, fábrica e validação
 
 ## Manual (envio real)
 
-Pré-requisitos: domínio `gwcdigital.com.br` verificado no SES em `us-east-2`; usuário IAM com a política de
+Pré-requisitos: domínio `example.com` verificado no SES em `us-east-2`; usuário IAM com a política de
 [contracts/mail-config.md](./contracts/mail-config.md) e uma chave de acesso.
 
-1. Em `apps/api/.env`: `MAIL_DRIVER=ses`, `MAIL_FROM=frota@gwcdigital.com.br`, `AWS_REGION=us-east-2`,
+1. Em `apps/api/.env`: `MAIL_DRIVER=ses`, `MAIL_FROM=frota@example.com`, `AWS_REGION=us-east-2`,
    `AWS_ACCESS_KEY_ID=…`, `AWS_SECRET_ACCESS_KEY=…`. Suba com `npm run dev`.
 2. Sem a chave: a API não sobe e lista as variáveis faltantes.
 3. `curl -X POST localhost:3000/api/dev/test-mail -H 'content-type: application/json' -d '{"to":"success@simulator.amazonses.com"}'`

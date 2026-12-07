@@ -7,7 +7,7 @@ describe('createMailSender', () => {
   it('com MAIL_DRIVER=smtp entrega um SafeMailSender envolvendo o SmtpMailSender', () => {
     const sender = createMailSender({
       MAIL_DRIVER: 'smtp',
-      MAIL_FROM: 'frota@gwcdigital.com.br',
+      MAIL_FROM: 'frota@example.com',
       SMTP_HOST: 'localhost',
       SMTP_PORT: 1025,
       AWS_REGION: 'us-east-2',
@@ -20,7 +20,7 @@ describe('createMailSender', () => {
   it('com MAIL_DRIVER=ses entrega um SafeMailSender envolvendo o SesMailSender na região pedida', async () => {
     const sender = createMailSender({
       MAIL_DRIVER: 'ses',
-      MAIL_FROM: 'frota@gwcdigital.com.br',
+      MAIL_FROM: 'frota@example.com',
       SMTP_HOST: 'localhost',
       SMTP_PORT: 1025,
       AWS_REGION: 'us-east-2',

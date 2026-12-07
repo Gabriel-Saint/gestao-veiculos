@@ -164,7 +164,7 @@ export interface MailSender {
 
 - `SmtpMailSender` (Nodemailer → Mailpit em `localhost:1025`): padrão no desenvolvimento, nada sai da máquina
 - `SesMailSender` (`SendEmailCommand` do SESv2, us-east-2): liga com `MAIL_DRIVER=ses`
-- Remetente: endereço no domínio verificado no SES, por exemplo `frota@gwcdigital.com.br`
+- Remetente: endereço no domínio verificado no SES, por exemplo `frota@example.com`
 - Templates em HTML simples com versão texto; os casos de uso montam só os dados, o adaptador não sabe de regra
 
 **Cuidados com o SES em produção**
@@ -310,7 +310,7 @@ DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos
 JWT_SECRET=troque-isto
 APP_URL=http://localhost:4200
 MAIL_DRIVER=smtp          # smtp (Mailpit) | ses
-MAIL_FROM=frota@gwcdigital.com.br
+MAIL_FROM=frota@example.com
 SMTP_HOST=localhost
 SMTP_PORT=1025
 AWS_REGION=us-east-2

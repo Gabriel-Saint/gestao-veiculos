@@ -22,7 +22,7 @@ domínio verificado.
 **Why this priority**: é o objetivo da etapa; sem ele os avisos só existem na caixa de testes local.
 
 **Independent Test**: com o envio real ligado, pedir "Esqueci minha senha" para o próprio e-mail; a mensagem
-"Redefinir senha" chega na caixa de entrada, vinda de `frota@gwcdigital.com.br`, e o link funciona.
+"Redefinir senha" chega na caixa de entrada, vinda de `frota@example.com`, e o link funciona.
 
 **Acceptance Scenarios**:
 
@@ -135,7 +135,7 @@ mostra "Falha ao enviar" com o motivo do serviço.
 
 ## Assumptions
 
-- A conta do serviço já está fora do modo restrito e o domínio `gwcdigital.com.br` já pode ser verificado pelo
+- A conta do serviço já está fora do modo restrito e o domínio `example.com` já pode ser verificado pelo
   responsável (registro DNS fora do sistema).
 - Região fixa `us-east-2`, configurável por variável, padrão `us-east-2`.
 - Rejeições e reclamações posteriores ao aceite (bounce, complaint) não são tratadas nesta etapa; só o aceite

@@ -32,7 +32,7 @@ comando, US3 = padrão de commits).
 - [x] T004 Configurar `commitlint.config.mjs`, `.husky/commit-msg` e `.husky/pre-commit` com lint-staged (commit `f8fc9a8`)
 - [x] T005 [P] Criar `infra/docker-compose.yml` com o Mailpit nas portas 1025/8025 e `restart: unless-stopped` (commit `903746c`)
 - [x] T006 [P] Criar `infra/setup-db.sh <container> [superusuario]` idempotente, com o usuário `gestao` (`CREATEDB`) e os bancos `gestao_veiculos` e `gestao_veiculos_test` (commit `903746c`)
-- [x] T007 [P] Criar `apps/api/.env.example` com `NODE_ENV=development`, `PORT=3000`, `DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos`, `JWT_SECRET=troque-isto-por-um-segredo-longo`, `APP_URL=http://localhost:4200`, `MAIL_DRIVER=smtp`, `MAIL_FROM=frota@gwcdigital.com.br`, `SMTP_HOST=localhost`, `SMTP_PORT=1025`
+- [x] T007 [P] Criar `apps/api/.env.example` com `NODE_ENV=development`, `PORT=3000`, `DATABASE_URL=postgresql://gestao:gestao@localhost:5432/gestao_veiculos`, `JWT_SECRET=troque-isto-por-um-segredo-longo`, `APP_URL=http://localhost:4200`, `MAIL_DRIVER=smtp`, `MAIL_FROM=frota@example.com`, `SMTP_HOST=localhost`, `SMTP_PORT=1025`
 - [x] T008 [P] Criar `apps/web/proxy.conf.json` (`/api` → `http://localhost:3000`) e referenciar em `serve.options.proxyConfig` de `apps/web/angular.json`
 
 ---

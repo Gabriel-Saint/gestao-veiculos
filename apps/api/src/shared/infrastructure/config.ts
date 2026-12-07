@@ -12,7 +12,7 @@ const envSchema = z.object({
   APP_URL: z.url().default('http://localhost:4200'),
   // smtp = Mailpit (padrão, nada sai da máquina); ses = Amazon SES
   MAIL_DRIVER: z.enum(['smtp', 'ses']).default('smtp'),
-  MAIL_FROM: z.email().default('frota@gwcdigital.com.br'),
+  MAIL_FROM: z.email().default('frota@example.com'),
   SMTP_HOST: z.string().min(1).default('localhost'),
   SMTP_PORT: z.coerce.number().int().positive().default(1025),
   AWS_REGION: z.string().regex(noSpaces, 'sem espaços').default('us-east-2'),

@@ -13,13 +13,13 @@ describe('SesMailSender', () => {
   it('manda um SendEmailCommand com remetente, destinatário, assunto, HTML e texto em UTF-8', async () => {
     const client = { send: vi.fn().mockResolvedValue({ MessageId: 'm-1' }) };
 
-    await new SesMailSender(client, 'frota@gwcdigital.com.br').send(msg);
+    await new SesMailSender(client, 'frota@example.com').send(msg);
 
     expect(client.send).toHaveBeenCalledTimes(1);
     const command = client.send.mock.calls[0][0] as SendEmailCommand;
     expect(command).toBeInstanceOf(SendEmailCommand);
     expect(command.input).toEqual({
-      FromEmailAddress: 'frota@gwcdigital.com.br',
+      FromEmailAddress: 'frota@example.com',
       Destination: { ToAddresses: ['ana@exemplo.com'] },
       Content: {
         Simple: {
@@ -35,7 +35,7 @@ describe('SesMailSender', () => {
 
   it('repassa o erro do SES', async () => {
     const client = { send: vi.fn().mockRejectedValue(new Error('Email address is not verified')) };
-    await expect(new SesMailSender(client, 'frota@gwcdigital.com.br').send(msg)).rejects.toThrow(
+    await expect(new SesMailSender(client, 'frota@example.com').send(msg)).rejects.toThrow(
       'Email address is not verified',
     );
   });
@@ -45,7 +45,7 @@ describe('SesMailSender', () => {
       name: 'MessageRejected',
     });
     const client = { send: vi.fn().mockRejectedValue(rejected) };
-    const safe = new SafeMailSender(new SesMailSender(client, 'frota@gwcdigital.com.br'), 0);
+    const safe = new SafeMailSender(new SesMailSender(client, 'frota@example.com'), 0);
     const logs: string[] = [];
     const logger = (safe as unknown as { logger: Record<string, (m: string) => void> }).logger;
     for (const level of ['log', 'warn', 'error']) {

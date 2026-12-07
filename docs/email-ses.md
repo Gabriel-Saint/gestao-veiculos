@@ -6,7 +6,7 @@ Mudou o `.env`? Reinicie a API: ele só é lido na subida.
 
 Por padrão os e-mails vão só para o Mailpit. Para mandar de verdade pelo SES (região `us-east-2`):
 
-1. **Domínio**: no console do SES (`us-east-2`), em _Identities_, verifique `gwcdigital.com.br` (registros DKIM
+1. **Domínio**: no console do SES (`us-east-2`), em _Identities_, verifique `example.com` (registros DKIM
    no DNS). A conta precisa estar fora do sandbox para enviar a qualquer destinatário.
 2. **Usuário IAM só para enviar**: crie um usuário sem acesso ao console, com esta política, e gere uma chave
    de acesso:
@@ -22,7 +22,7 @@ Por padrão os e-mails vão só para o Mailpit. Para mandar de verdade pelo SES 
 
    ```bash
    MAIL_DRIVER=ses
-   MAIL_FROM=frota@gwcdigital.com.br
+   MAIL_FROM=frota@example.com
    AWS_REGION=us-east-2
    AWS_ACCESS_KEY_ID=<chave>
    AWS_SECRET_ACCESS_KEY=<segredo>
@@ -44,7 +44,7 @@ Por padrão os e-mails vão só para o Mailpit. Para mandar de verdade pelo SES 
    O log da API mostra `Enviado "E-mail de teste" para …` em cada um.
 
 5. **Pronto quando**: em http://localhost:4200/esqueci-senha, peça com o seu e-mail; "Redefinir senha" chega na
-   caixa de entrada vindo de `frota@gwcdigital.com.br` e o link troca a senha.
+   caixa de entrada vindo de `frota@example.com` e o link troca a senha.
 
 Se o SES recusar (credencial errada, remetente fora do domínio), a tela responde normal, o sistema tenta mais uma
 vez e o log mostra `Falha ao enviar "<assunto>" para <destinatário>: <motivo>`, sem a chave. O resumo de alertas
