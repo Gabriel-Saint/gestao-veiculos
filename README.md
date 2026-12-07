@@ -24,7 +24,6 @@ vencimento por e-mail.
 
 - Node.js 22 ou superior
 - Docker
-- Um container PostgreSQL em execução
 
 ## Instalação
 
@@ -33,13 +32,12 @@ git clone https://github.com/Gabriel-Saint/gestao-veiculos.git
 cd gestao-veiculos
 npm install
 
-# cria o usuário e os bancos no container PostgreSQL
-./infra/setup-db.sh <container> [superusuario]
-
+npm run infra                              # sobe PostgreSQL e Mailpit
 cp apps/api/.env.example apps/api/.env   # defina o JWT_SECRET
 npm run db:migrate
-npm run mailpit
 ```
+
+Se a porta 5432 já estiver ocupada, use `POSTGRES_PORT=5433 npm run infra` e ajuste a `DATABASE_URL`.
 
 ## Execução
 
@@ -60,6 +58,13 @@ npm test                      # unitários, e2e da API e front
 npm run test:e2e:db -w api    # integração (requer apps/api/.env.test, PostgreSQL e Mailpit)
 ```
 
+## Arquitetura
+
+A API segue a arquitetura hexagonal, dividida em quatro módulos: `identity` (contas, autenticação e convites),
+`fleet` (veículos, motoristas e manutenção), `alerts` (vencimentos e resumo diário) e `mail` (envio por SMTP ou SES).
+Em cada módulo, `infrastructure` depende de `application`, que depende de `domain`; o acesso a banco e serviços
+externos passa por interfaces (ports), o que permite testar os casos de uso com implementações em memória.
+
 ## Estrutura
 
 ```
@@ -67,7 +72,7 @@ apps/api    API (módulos identity, fleet, alerts e mail)
 apps/web    Front-end
 specs       Especificação, plano e tarefas de cada funcionalidade
 docs        Documentação complementar
-infra       Mailpit e script do banco
+infra       Docker Compose (PostgreSQL e Mailpit)
 ```
 
 ## Documentação

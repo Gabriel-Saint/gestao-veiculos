@@ -1,5 +1,22 @@
-# Único container novo do projeto. O Postgres é o container que já existe na máquina.
 services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gestao
+      POSTGRES_PASSWORD: gestao
+      POSTGRES_DB: gestao_veiculos
+    ports:
+      - '${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U gestao -d gestao_veiculos']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   mailpit:
     image: axllent/mailpit
     container_name: mailpit
@@ -7,3 +24,6 @@ services:
     ports:
       - '1025:1025' # SMTP
       - '8025:8025' # painel web e API REST
+
+volumes:
+  pgdata:

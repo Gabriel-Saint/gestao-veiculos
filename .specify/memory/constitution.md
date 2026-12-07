@@ -85,8 +85,8 @@ Prisma por outro ORM muda só um adaptador.
 
 ### VII. Simplicidade e execução local
 
-- Tudo roda na máquina local: API e front com `npm run dev`, Postgres no container Docker
-  já existente, Mailpit em container próprio. Nenhum outro serviço externo além do SES.
+- Tudo roda na máquina local: API e front com `npm run dev`, Postgres e Mailpit em
+  containers do `infra/docker-compose.yml`. Nenhum outro serviço externo além do SES.
 - Fora do MVP: consulta ao Detran, deploy do backend, app mobile, GPS, abastecimento.
 - Nada de abstração ou dependência que nenhuma spec pediu (YAGNI).
 
@@ -97,7 +97,7 @@ Prisma por outro ORM muda só um adaptador.
 | Monorepo | npm workspaces: `apps/api`, `apps/web` |
 | Front | Angular 22 + Angular Material (M3) |
 | Back | NestJS 12 (ESM), arquitetura hexagonal |
-| Banco | PostgreSQL no container existente; bancos `gestao_veiculos` e `gestao_veiculos_test` |
+| Banco | PostgreSQL em container (Docker Compose); bancos `gestao_veiculos` e `gestao_veiculos_test` |
 | ORM | Prisma, só em `infrastructure/` |
 | Auth | JWT curto + refresh em cookie httpOnly; argon2 |
 | E-mail | Mailpit no dev; SES v2 (us-east-2) com `MAIL_DRIVER=ses` |

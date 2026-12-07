@@ -14,7 +14,8 @@
     "test:e2e": "npm run test:e2e -w api",
     "db:migrate": "npm run db:migrate -w api",
     "db:generate": "npm run db:generate -w api",
-    "mailpit": "docker compose -f infra/docker-compose.yml up -d",
+    "infra": "docker compose -f infra/docker-compose.yml up -d --wait",
+    "mailpit": "docker compose -f infra/docker-compose.yml up -d mailpit",
     "format": "prettier --write .",
     "prepare": "husky",
     "test:commits": "node scripts/test-commitlint.mjs"
